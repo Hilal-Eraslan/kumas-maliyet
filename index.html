@@ -340,7 +340,7 @@
     var kutu = el("kurBilgiKutu"), b = el("kurBtn");
     if(kurMod === "oto"){
       kutu.className = "kurbilgi";
-      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış · <b>' + tcmb.tarih + '</b> kuru' : "TCMB kuru alınıyor…";
+      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış · <b>' + tcmb.tarih + '</b> (son açıklanan)' : "TCMB kuru alınıyor…";
       b.textContent = "Manuel gir";
     } else {
       kutu.className = "kurbilgi manuel";
