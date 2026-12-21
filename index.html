@@ -2,12 +2,12 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
 <meta name="theme-color" content="#375623">
 <meta name="description" content="Kumaş maliyet hesaplama uygulaması">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Kumaş Maliyet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -16,12 +16,15 @@
 <style>
   :root{--y:#375623;--ay:#A9D08E;--k:#FFF2CC;--z:#f2f4ef;--g:#6b7563;--c:#e1e6db;--r:#b3261e}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;background:var(--z);color:#1d2a14;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  header{position:sticky;top:0;z-index:10;background:var(--y);color:#fff;display:flex;align-items:center;gap:6px;
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;inset:0;display:flex;flex-direction:column;margin:0;background:var(--z);color:#1d2a14;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  header{flex:0 0 auto;z-index:10;background:var(--y);color:#fff;display:flex;align-items:center;gap:6px;
     padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
   header h1{flex:1;margin:0;font-size:17px}
-  header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
-  main{max-width:560px;margin:0 auto;padding:8px 8px 170px}
+  header button{background:#fff;color:var(--y);border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  header button:active{background:#e3eedb}
+  main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .icerik{max-width:560px;margin:0 auto;padding:8px 8px 16px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
   .kurbilgi b{color:#1d2a14}
@@ -41,7 +44,8 @@
     padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
   .sekmeler button{background:none;border:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px}
   .sekmeler button span{font-size:19px;line-height:1}
-  .sekmeler button.aktif{color:var(--y)}
+  .sekmeler button{color:#8a9283;border-radius:10px}
+  .sekmeler button.aktif{color:var(--y);background:#e6f0de}
   .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
   .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -60,7 +64,7 @@
   .uyari{color:var(--r)!important}
   .satir{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--c);font-size:14px}
   .satir:last-child{border:0}.satir span{color:var(--g)}
-  .alt{position:fixed;left:0;right:0;bottom:0;z-index:20}
+  .alt{flex:0 0 auto;z-index:20}
   #sonucCubuk{background:var(--y);color:#fff;padding:8px 12px}
   .alt-ic{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
   .alt-ic .bl{flex:1}
@@ -68,7 +72,7 @@
   .alt .d{font-size:22px;font-weight:800}
   .alt .d2{font-size:15px;font-weight:700}
   .alt button{border:0;border-radius:8px;padding:9px 10px;font-size:13px;font-weight:700;background:#fff;color:var(--y)}
-  .alt button.s{background:rgba(255,255,255,.18);color:#fff}
+  .alt button.s{background:#5b8a3c;color:#fff}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
   .cekmece{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:14px 14px 0 0;max-height:75vh;overflow:auto;
     padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);transform:translateY(100%);transition:transform .2s}
@@ -89,7 +93,7 @@
 </head>
 <body>
 <header><h1>Kumaş Maliyet</h1><button id="kayitlarBtn">Geçmiş</button><button id="yeniBtn">Yeni</button><button id="yenileBtn">↻ Yenile</button></header>
-<main>
+<main id="kaydirma"><div class="icerik">
   <input id="ad" type="hidden">
 
   <!-- ===== MALİYET SEKMESİ ===== -->
@@ -196,7 +200,7 @@
     </details>
   </section>
   </div>
-</main>
+</div></main>
 
 <div class="alt">
   <div id="sonucCubuk"><div class="alt-ic">
@@ -460,7 +464,7 @@
       d.querySelector(".ad").textContent = (k.yildiz ? "⭐ " : "") + (k.durum.ad || otoAd(k.durum));
       d.querySelector(".alt-yazi").textContent = tarih + (k.durum.kurTarih ? " · kur " + k.durum.kurTarih : "") + " · $" + bicim2.format(k.durum.usd ? k.satis / sayi(k.durum.usd) : 0) + " · " + tl(k.metre) + "/m";
       d.querySelector(".fiyat").textContent = tl(k.satis);
-      d.querySelector(".ac").addEventListener("click", function(){ durumYukle(k.durum, true); cekmeceKapat(); bildir("Hesaplama açıldı"); window.scrollTo(0,0); });
+      d.querySelector(".ac").addEventListener("click", function(){ durumYukle(k.durum, true); cekmeceKapat(); bildir("Hesaplama açıldı"); el("kaydirma").scrollTop = 0; });
       d.querySelector(".kaldir").addEventListener("click", function(){
         if(!confirm("Bu kayıt silinsin mi?")) return;
         liste.splice(i,1); yaz(ANAHTAR_KAYIT, liste); kayitlariGoster();
@@ -520,7 +524,7 @@
       Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button"), function(x){ x.classList.toggle("aktif", x === b); });
       Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function(x){ x.classList.toggle("aktif", x.id === "sekme-" + ad); });
       el("sonucCubuk").style.display = ad === "maliyet" ? "" : "none";
-      window.scrollTo(0,0);
+      el("kaydirma").scrollTop = 0;
     });
   });
 
@@ -586,7 +590,7 @@
     s.usd = el("usd").value; s.eur = el("eur").value; s.kurMod = kurMod; s.kurTarih = kurTarih;
     s.en = el("en").value; s.gramaj = el("gramaj").value;
     s.iplikler = [{bilgi:"",oran:"100",doviz:"USD",fiyat:""}];
-    durumYukle(s); window.scrollTo(0,0);
+    durumYukle(s); el("kaydirma").scrollTop = 0;
   });
   // Dokununca alanın tamamını seç (hızlı değiştirme için)
   document.addEventListener("focusin", function(e){
