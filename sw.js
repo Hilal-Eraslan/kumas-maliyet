@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma için önbellek. Uygulamayı güncellediğinde SURUM değerini artır.
-const SURUM = "kumas-maliyet-v6";
+const SURUM = "kumas-maliyet-v7";
 const DOSYALAR = ["./", "./index.html", "./manifest.json",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
@@ -13,8 +13,11 @@ self.addEventListener("activate", e => {
 // Önce ağ, internet yoksa önbellek
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  // Kendi dosyalarımızda her seferinde sunucuya "değişti mi?" diye sorulur
+  const kendi = new URL(e.request.url).origin === location.origin;
+  const ag = (kendi || e.request.mode === "navigate") ? fetch(e.request.url, { cache: "no-cache" }) : fetch(e.request);
   e.respondWith(
-    fetch(e.request).then(r => {
+    ag.then(r => {
       const kopya = r.clone();
       caches.open(SURUM).then(c => c.put(e.request, kopya));
       return r;

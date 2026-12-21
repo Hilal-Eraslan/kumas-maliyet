@@ -88,7 +88,7 @@
 </style>
 </head>
 <body>
-<header><h1>Kumaş Maliyet</h1><button id="kayitlarBtn">Geçmiş</button><button id="yeniBtn">Yeni</button></header>
+<header><h1>Kumaş Maliyet</h1><button id="kayitlarBtn">Geçmiş</button><button id="yeniBtn">Yeni</button><button id="yenileBtn">↻ Yenile</button></header>
 <main>
   <input id="ad" type="hidden">
 
@@ -594,8 +594,30 @@
     if(t.tagName === "INPUT" && t.getAttribute("inputmode") === "decimal"){ setTimeout(function(){ try{ t.select(); }catch(_){} }, 0); }
   });
 
+  // ---- Yenile: uygulamayı ve kuru günceller ----
+  el("yenileBtn").addEventListener("click", function(){
+    bildir("Güncelleniyor…");
+    kurMod = "oto"; kurKaynak = "oto";
+    yaz(ANAHTAR_GUNCEL, durumAl());               // girilen değerler korunur
+    try { sessionStorage.setItem("kumasMaliyet.yenilendi", "1"); } catch(e){}
+    var isler = [];
+    if("serviceWorker" in navigator){
+      isler.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.update(); })); }));
+    }
+    if(window.caches){
+      isler.push(caches.keys().then(function(k){ return Promise.all(k.map(function(x){ return caches.delete(x); })); }));
+    }
+    Promise.all(isler).catch(function(){}).then(function(){ location.reload(); });
+  });
+
   durumYukle(oku(ANAHTAR_GUNCEL, varsayilan));
   kurCek();
+  try {
+    if(sessionStorage.getItem("kumasMaliyet.yenilendi")){
+      sessionStorage.removeItem("kumasMaliyet.yenilendi");
+      setTimeout(function(){ bildir(tcmb ? "Güncellendi · TCMB " + tcmb.tarih + " kuru" : "Uygulama güncellendi"); }, 1200);
+    }
+  } catch(e){}
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) kurCek(); });
   hesapla.hazir = true;
 
