@@ -21,7 +21,27 @@
     padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
   header h1{flex:1;margin:0;font-size:17px}
   header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600}
-  main{max-width:560px;margin:0 auto;padding:8px 8px 120px}
+  main{max-width:560px;margin:0 auto;padding:8px 8px 170px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
+  .kurbilgi b{color:#1d2a14}
+  .kurbilgi.manuel b{color:#b26a00}
+  .linkbtn{background:#eef5e8;border:0;border-radius:7px;color:var(--y);font-weight:700;font-size:12px;padding:6px 8px;white-space:nowrap}
+  .sekme{display:none}.sekme.aktif{display:block}
+  .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+  .buyuk b{font-size:20px}
+  .sonucizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .sonucizgara div{background:#eef5e8;border-radius:8px;padding:6px 4px;text-align:center}
+  .sonucizgara small{display:block;font-size:11px;color:var(--g);font-weight:700}
+  .sonucizgara b{font-size:15px}
+  .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
+  details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
+  details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
+  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--c);
+    padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
+  .sekmeler button{background:none;border:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .sekmeler button span{font-size:19px;line-height:1}
+  .sekmeler button.aktif{color:var(--y)}
   .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
   .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -40,8 +60,8 @@
   .uyari{color:var(--r)!important}
   .satir{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--c);font-size:14px}
   .satir:last-child{border:0}.satir span{color:var(--g)}
-  .alt{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--y);color:#fff;
-    padding:8px 12px calc(env(safe-area-inset-bottom) + 8px)}
+  .alt{position:fixed;left:0;right:0;bottom:0;z-index:20}
+  #sonucCubuk{background:var(--y);color:#fff;padding:8px 12px}
   .alt-ic{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
   .alt-ic .bl{flex:1}
   .alt small{display:block;font-size:11px;opacity:.8}
@@ -71,15 +91,16 @@
 <header><h1>Kumaş Maliyet</h1><button id="kayitlarBtn">Geçmiş</button><button id="yeniBtn">Yeni</button></header>
 <main>
   <input id="ad" type="hidden">
+
+  <!-- ===== MALİYET SEKMESİ ===== -->
+  <div class="sekme aktif" id="sekme-maliyet">
   <section class="kart">
-    <h2>Kur ve Kumaş</h2>
-    <div class="g4">
+    <h2>Kur</h2>
+    <div class="g2">
       <div><label for="usd">USD/TL</label><input id="usd" inputmode="decimal"></div>
       <div><label for="eur">EUR/TL</label><input id="eur" inputmode="decimal"></div>
-      <div><label for="en">En (m)</label><input id="en" inputmode="decimal"></div>
-      <div><label for="gramaj">Gramaj (gr)</label><input id="gramaj" inputmode="decimal"></div>
     </div>
-    <div class="not"><span>1 kg = <b id="kgMetre">–</b></span></div>
+    <div class="kurbilgi" id="kurBilgiKutu"><span id="kurBilgi">–</span><button class="linkbtn" id="kurBtn" type="button"></button></div>
   </section>
 
   <section class="kart">
@@ -111,14 +132,84 @@
     <div class="satir"><span>Boyalı kumaş</span><b id="sBoyali">–</b></div>
     <div class="satir"><span>Kar + vade</span><b id="sKar">–</b></div>
     <div class="satir"><span>Satış $ / €</span><b id="sDoviz">–</b></div>
+    <div class="satir"><span>Metre fiyatı için</span><b id="sOlcu" style="font-weight:600">–</b></div>
   </section>
+  </div>
+
+  <!-- ===== KUMAŞ ÖLÇÜSÜ SEKMESİ ===== -->
+  <div class="sekme" id="sekme-olcu">
+  <section class="kart">
+    <h2>Kumaş Eni ve Gramajı</h2>
+    <div class="g2">
+      <div><label for="en">Kumaş eni (m)</label><input id="en" inputmode="decimal"></div>
+      <div><label for="gramaj">Kumaş gramajı (gr/m²)</label><input id="gramaj" inputmode="decimal"></div>
+    </div>
+    <div class="buyuk"><span>1 kg'de kaç metre?</span><b id="kgMetre">–</b></div>
+    <div class="not"><span>1 metre kumaş</span><b id="metreGr">–</b></div>
+    <p class="aciklama" style="margin-top:6px">Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
+  </section>
+  <section class="kart">
+    <h2>Miktar Çevir</h2>
+    <div class="g2">
+      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg"></div>
+      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m"></div>
+    </div>
+    <p class="aciklama" style="margin-top:6px">Birine yazınca diğeri hesaplanır.</p>
+  </section>
+  </div>
+
+  <!-- ===== ÇEVRİM SEKMESİ ===== -->
+  <div class="sekme" id="sekme-cevrim">
+  <section class="kart">
+    <h2>İplik Numara Hesaplama</h2>
+    <p class="aciklama">İpliğin uzunluğunu ve ağırlığını gir, tüm numara sistemlerinde karşılığı çıksın.</p>
+    <div class="g3" style="margin-top:0">
+      <div><label for="cUzunluk">İp uzunluğu</label><input id="cUzunluk" inputmode="decimal"></div>
+      <div><label for="cBirim">Birim</label><select id="cBirim"><option value="cm">cm</option><option value="m" selected>m</option></select></div>
+      <div><label for="cAgirlik">İp ağırlığı (gr)</label><input id="cAgirlik" inputmode="decimal"></div>
+    </div>
+    <div class="sonucizgara" id="cSonuc1"></div>
+  </section>
+  <section class="kart">
+    <h2>İplik Numara Dönüşümü</h2>
+    <p class="aciklama">Bildiğin numarayı yaz, diğer sistemlerdeki karşılığı çıksın.</p>
+    <div class="g2">
+      <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
+      <div><label for="dDeger">Numara</label><input id="dDeger" inputmode="decimal" placeholder="Örn: 30"></div>
+    </div>
+    <div class="sonucizgara" id="cSonuc2"></div>
+  </section>
+  <section class="kart">
+    <details>
+      <summary>Kısaltmalar ne demek?</summary>
+      <table>
+        <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
+        <tr><td><b>Ne</b></td><td>İngiliz pamuk numarası: 1 libredeki 768 m'lik çile sayısı</td></tr>
+        <tr><td><b>NeK</b></td><td>Kamgarn (yün) numarası: 512 m'lik çile</td></tr>
+        <tr><td><b>NeL</b></td><td>Keten numarası: 274 m'lik çile</td></tr>
+        <tr><td><b>NeW</b></td><td>Yorkshire yün numarası: 234 m'lik çile</td></tr>
+        <tr><td><b>Nf</b></td><td>Fransız numarası: yarım kilogramdaki km</td></tr>
+        <tr><td><b>Tex</b></td><td>1000 metrenin gram ağırlığı</td></tr>
+        <tr><td><b>Dtex</b></td><td>10.000 metrenin gram ağırlığı</td></tr>
+        <tr><td><b>Denye</b></td><td>9000 metrenin gram ağırlığı</td></tr>
+      </table>
+    </details>
+  </section>
+  </div>
 </main>
 
-<div class="alt"><div class="alt-ic">
-  <div class="bl"><small>Satış (kg)</small><span class="d" id="aSatis">–</span></div>
-  <div class="bl"><small>Metre</small><span class="d2" id="aMetre">–</span></div>
-  <button id="kaydetBtn">Kaydet</button><button id="paylasBtn" class="s">Paylaş</button>
-</div></div>
+<div class="alt">
+  <div id="sonucCubuk"><div class="alt-ic">
+    <div class="bl"><small>Satış (kg)</small><span class="d" id="aSatis">–</span></div>
+    <div class="bl"><small>Metre</small><span class="d2" id="aMetre">–</span></div>
+    <button id="kaydetBtn">Kaydet</button><button id="paylasBtn" class="s">Paylaş</button>
+  </div></div>
+  <nav class="sekmeler">
+    <button class="aktif" data-sekme="maliyet"><span>🧮</span>Maliyet</button>
+    <button data-sekme="olcu"><span>📏</span>En / Gramaj</button>
+    <button data-sekme="cevrim"><span>🔁</span>Çevrim</button>
+  </nav>
+</div>
 
 <div class="perde" id="perde"></div>
 <div class="cekmece" id="cekmece"><h3>Geçmiş <span><button id="temizleBtn" style="color:var(--r)">Tümünü sil</button> <button id="kapatBtn">Kapat</button></span></h3><div id="kayitListe"></div></div>
@@ -212,11 +303,16 @@
     var s = {};
     alanlar.forEach(function(a){ s[a] = el(a).value; });
     s.iplikler = iplikleriOku();
+    s.kurMod = kurMod; s.kurTarih = kurTarih;
     return s;
   }
-  function durumYukle(s){
+  // kayittan: true ise geçmişten açılan hesap (o günkü kur korunur)
+  function durumYukle(s, kayittan){
     alanlar.forEach(function(a){ if(s[a] !== undefined) el(a).value = s[a]; });
     iplikleriKur(s.iplikler);
+    if(kayittan){ kurMod = "manuel"; kurTarih = s.kurTarih || ""; kurKaynak = s.kurMod === "oto" ? "kayit" : "manuel"; }
+    else { kurMod = s.kurMod || "oto"; kurTarih = s.kurTarih || ""; kurKaynak = kurMod; }
+    kurUygula();
     hesapla();
   }
   var varsayilan = {
@@ -224,6 +320,55 @@
     orme:"18", ormeFire:"5", boya:"85", boyaFire:"10", kar:"10", vade:"2", vadeFark:"0",
     iplikler:[{bilgi:"30/1 pamuk", oran:"100", doviz:"USD", fiyat:"9,50"}]
   };
+
+  // ---- TCMB kuru (GitHub her gün kur.json dosyasını günceller) ----
+  var ANAHTAR_TCMB = "kumasMaliyet.tcmb";
+  var KUR_ADRESLERI = ["https://raw.githubusercontent.com/Hilal-Eraslan/kumas-maliyet/main/kur.json", "kur.json"];
+  var tcmb = oku(ANAHTAR_TCMB, null);
+  var kurMod = "oto", kurTarih = "", kurKaynak = "oto";
+  var bicim4 = new Intl.NumberFormat("tr-TR",{minimumFractionDigits:4,maximumFractionDigits:4});
+
+  function kurUygula(){
+    if(kurMod === "oto" && tcmb){
+      el("usd").value = bicim4.format(tcmb.usd);
+      el("eur").value = bicim4.format(tcmb.eur);
+      kurTarih = tcmb.tarih;
+    }
+    kurGoster();
+  }
+  function kurGoster(){
+    var kutu = el("kurBilgiKutu"), b = el("kurBtn");
+    if(kurMod === "oto"){
+      kutu.className = "kurbilgi";
+      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış · <b>' + tcmb.tarih + '</b> kuru' : "TCMB kuru alınıyor…";
+      b.textContent = "Manuel gir";
+    } else {
+      kutu.className = "kurbilgi manuel";
+      el("kurBilgi").innerHTML = kurKaynak === "kayit" && kurTarih
+        ? 'Kayıttaki kur · <b>TCMB ' + kurTarih + '</b>'
+        : '<b>Manuel kur</b>' + (kurTarih ? ' · ' + kurTarih : '');
+      b.textContent = tcmb ? "TCMB " + tcmb.tarih + " kurunu al" : "TCMB kurunu al";
+    }
+  }
+  function kurCek(){
+    var i = 0;
+    function dene(){
+      if(i >= KUR_ADRESLERI.length){ if(!tcmb){ el("kurBilgi").textContent = "TCMB kuru alınamadı, internet bağlantını kontrol et"; } return; }
+      fetch(KUR_ADRESLERI[i++] + "?t=" + Date.now(), {cache:"no-store"})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){
+          if(!d || !d.tarih || !(d.usd > 0) || !(d.eur > 0)) throw 0;
+          tcmb = d; yaz(ANAHTAR_TCMB, d);
+          if(kurMod === "oto"){ kurUygula(); hesapla(); } else kurGoster();
+        })
+        .catch(dene);
+    }
+    dene();
+  }
+  function kurElle(){
+    kurMod = "manuel"; kurKaynak = "manuel"; kurTarih = new Date().toLocaleDateString("tr-TR");
+    kurGoster();
+  }
 
   // ---- Hesaplama (Excel ile aynı mantık) ----
   var son = null;
@@ -257,7 +402,9 @@
             satis:satis, satisUsd: kurUsd ? satis/kurUsd : 0, satisEur: kurEur ? satis/kurEur : 0,
             metre:metre, metreUsd: kurUsd ? metre/kurUsd : 0, kgMetre:kgMetre, toplamOran:toplamOran };
 
-    el("kgMetre").textContent = kgMetre ? bicim2.format(kgMetre) + " metre" : "–";
+    el("kgMetre").textContent = kgMetre ? bicim2.format(kgMetre) + " m" : "–";
+    el("metreGr").textContent = (en > 0 && gramaj > 0) ? bicim2.format(en * gramaj) + " gr" : "–";
+    el("sOlcu").textContent = "En " + el("en").value + " m · " + el("gramaj").value + " gr";
     var o = el("toplamOran");
     o.textContent = "%" + bicim2.format(toplamOran);
     o.className = Math.abs(toplamOran - 100) > 0.001 ? "uyari" : "";
@@ -311,9 +458,9 @@
       d.innerHTML = '<div><div class="ad"></div><div class="alt-yazi"></div></div><span class="fiyat"></span>' +
                     '<button class="ac">Aç</button><button class="kaldir">Sil</button>';
       d.querySelector(".ad").textContent = (k.yildiz ? "⭐ " : "") + (k.durum.ad || otoAd(k.durum));
-      d.querySelector(".alt-yazi").textContent = tarih + " · $" + bicim2.format(k.durum.usd ? k.satis / sayi(k.durum.usd) : 0) + " · " + tl(k.metre) + "/m";
+      d.querySelector(".alt-yazi").textContent = tarih + (k.durum.kurTarih ? " · kur " + k.durum.kurTarih : "") + " · $" + bicim2.format(k.durum.usd ? k.satis / sayi(k.durum.usd) : 0) + " · " + tl(k.metre) + "/m";
       d.querySelector(".fiyat").textContent = tl(k.satis);
-      d.querySelector(".ac").addEventListener("click", function(){ durumYukle(k.durum); cekmeceKapat(); bildir("Hesaplama açıldı"); window.scrollTo(0,0); });
+      d.querySelector(".ac").addEventListener("click", function(){ durumYukle(k.durum, true); cekmeceKapat(); bildir("Hesaplama açıldı"); window.scrollTo(0,0); });
       d.querySelector(".kaldir").addEventListener("click", function(){
         if(!confirm("Bu kayıt silinsin mi?")) return;
         liste.splice(i,1); yaz(ANAHTAR_KAYIT, liste); kayitlariGoster();
@@ -333,7 +480,7 @@
   function ozetMetni(){
     var s = durumAl(), r = son, satirlar = [];
     satirlar.push("KUMAŞ MALİYET" + (s.ad ? " – " + s.ad : ""));
-    satirlar.push("Kur: USD " + s.usd + " / EUR " + s.eur);
+    satirlar.push("Kur: USD " + s.usd + " / EUR " + s.eur + (s.kurMod === "oto" ? " (TCMB " + s.kurTarih + ")" : " (manuel" + (s.kurTarih ? " " + s.kurTarih : "") + ")"));
     satirlar.push("En " + s.en + " m · Gramaj " + s.gramaj + " g/m² · 1 kg = " + bicim2.format(r.kgMetre) + " m");
     s.iplikler.forEach(function(i, n){
       var sembol = {USD:"$",EUR:"€",TL:"₺"}[i.doviz];
@@ -359,7 +506,65 @@
   }
 
   // ---- Olaylar ----
+  ["usd","eur"].forEach(function(a){ el(a).addEventListener("input", function(){ if(kurMod === "oto") kurElle(); }); });
   alanlar.forEach(function(a){ el(a).addEventListener("input", hesapla); });
+  el("kurBtn").addEventListener("click", function(){
+    if(kurMod === "oto"){ kurElle(); el("usd").focus(); }
+    else { kurMod = "oto"; kurKaynak = "oto"; kurUygula(); hesapla(); kurCek(); bildir(tcmb ? "TCMB " + tcmb.tarih + " kuru kullanılıyor" : "TCMB kuru alınıyor"); }
+  });
+
+  // ---- Sekmeler ----
+  Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button"), function(b){
+    b.addEventListener("click", function(){
+      var ad = b.getAttribute("data-sekme");
+      Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button"), function(x){ x.classList.toggle("aktif", x === b); });
+      Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function(x){ x.classList.toggle("aktif", x.id === "sekme-" + ad); });
+      el("sonucCubuk").style.display = ad === "maliyet" ? "" : "none";
+      window.scrollTo(0,0);
+    });
+  });
+
+  // ---- Miktar çevir (kg <-> metre) ----
+  function kgMetreKatsayi(){ var en = sayi(el("en").value), gr = sayi(el("gramaj").value); return (en > 0 && gr > 0) ? 1000 / (en * gr) : 0; }
+  var bicimSerbest = new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2});
+  el("olcuKg").addEventListener("input", function(){ var k = kgMetreKatsayi(), v = el("olcuKg").value; el("olcuMt").value = (v && k) ? bicimSerbest.format(sayi(v) * k) : ""; });
+  el("olcuMt").addEventListener("input", function(){ var k = kgMetreKatsayi(), v = el("olcuMt").value; el("olcuKg").value = (v && k) ? bicimSerbest.format(sayi(v) / k) : ""; });
+  ["en","gramaj"].forEach(function(a){ el(a).addEventListener("input", function(){ if(el("olcuKg").value) el("olcuKg").dispatchEvent(new Event("input")); }); });
+
+  // ---- İplik numara çevrimi (hepsi Nm üzerinden) ----
+  var LIBRE = 453.59237, YARDA = 0.9144;
+  var SISTEMLER = [
+    {k:"Ne",    ad:"Ne (pamuk)",       nmden:function(nm){ return nm * LIBRE / (840*YARDA); }, nmye:function(x){ return x * (840*YARDA) / LIBRE; }},
+    {k:"Nm",    ad:"Nm (metrik)",      nmden:function(nm){ return nm; },                       nmye:function(x){ return x; }},
+    {k:"NeK",   ad:"NeK (kamgarn)",    nmden:function(nm){ return nm * LIBRE / (560*YARDA); }, nmye:function(x){ return x * (560*YARDA) / LIBRE; }},
+    {k:"NeL",   ad:"NeL (keten)",      nmden:function(nm){ return nm * LIBRE / (300*YARDA); }, nmye:function(x){ return x * (300*YARDA) / LIBRE; }},
+    {k:"NeW",   ad:"NeW (Yorkshire)",  nmden:function(nm){ return nm * LIBRE / (256*YARDA); }, nmye:function(x){ return x * (256*YARDA) / LIBRE; }},
+    {k:"Nf",    ad:"Nf (Fransız)",     nmden:function(nm){ return nm / 2; },                   nmye:function(x){ return x * 2; }},
+    {k:"Tex",   ad:"Tex",              nmden:function(nm){ return 1000 / nm; },                nmye:function(x){ return 1000 / x; }},
+    {k:"Dtex",  ad:"Dtex",             nmden:function(nm){ return 10000 / nm; },               nmye:function(x){ return 10000 / x; }},
+    {k:"Denye", ad:"Denye",            nmden:function(nm){ return 9000 / nm; },                nmye:function(x){ return 9000 / x; }}
+  ];
+  SISTEMLER.forEach(function(x){ var o = document.createElement("option"); o.value = x.k; o.textContent = x.ad; el("dSistem").appendChild(o); });
+  function numaraYaz(kutu, nm){
+    var h = "";
+    SISTEMLER.forEach(function(x){
+      var v = (nm > 0 && isFinite(nm)) ? bicim2.format(x.nmden(nm)) : "–";
+      h += "<div><small>" + x.k + "</small><b>" + v + "</b></div>";
+    });
+    el(kutu).innerHTML = h;
+  }
+  function cevrim1(){
+    var u = sayi(el("cUzunluk").value), g = sayi(el("cAgirlik").value);
+    if(el("cBirim").value === "cm") u = u / 100;
+    numaraYaz("cSonuc1", (u > 0 && g > 0) ? u / g : 0);
+  }
+  function cevrim2(){
+    var v = sayi(el("dDeger").value), sis = SISTEMLER.filter(function(x){ return x.k === el("dSistem").value; })[0];
+    numaraYaz("cSonuc2", v > 0 ? sis.nmye(v) : 0);
+  }
+  ["cUzunluk","cAgirlik","cBirim"].forEach(function(a){ el(a).addEventListener("input", cevrim1); el(a).addEventListener("change", cevrim1); });
+  ["dDeger","dSistem"].forEach(function(a){ el(a).addEventListener("input", cevrim2); el(a).addEventListener("change", cevrim2); });
+  cevrim1(); cevrim2();
   el("iplikEkle").addEventListener("click", function(){
     var kutu = el("iplikler");
     if(kutu.children.length >= MAKS_IPLIK) return;
@@ -378,7 +583,8 @@
   el("yeniBtn").addEventListener("click", function(){
     if(!confirm("Yeni hesaplama başlatılsın mı? (Kurlar korunur)")) return;
     var s = JSON.parse(JSON.stringify(varsayilan));
-    s.usd = el("usd").value; s.eur = el("eur").value;
+    s.usd = el("usd").value; s.eur = el("eur").value; s.kurMod = kurMod; s.kurTarih = kurTarih;
+    s.en = el("en").value; s.gramaj = el("gramaj").value;
     s.iplikler = [{bilgi:"",oran:"100",doviz:"USD",fiyat:""}];
     durumYukle(s); window.scrollTo(0,0);
   });
@@ -389,6 +595,8 @@
   });
 
   durumYukle(oku(ANAHTAR_GUNCEL, varsayilan));
+  kurCek();
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) kurCek(); });
   hesapla.hazir = true;
 
   if("serviceWorker" in navigator && location.protocol === "https:"){

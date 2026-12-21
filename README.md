@@ -4,7 +4,9 @@ Telefondan (Android ve iPhone) hızlıca kumaş maliyeti hesaplamak için uygula
 Kurulum gerektirmez; GitHub Pages üzerinden açılır, telefonun ana ekranına uygulama gibi eklenir ve internet olmadan da çalışır.
 
 ## Özellikler
-- USD/TL ve EUR/TL kuru
+- USD/TL ve EUR/TL kuru: her gün TCMB'den (döviz satış) otomatik alınır, kurun tarihi yazar; istenirse manuel girilir
+- **En / Gramaj** sekmesi: 1 kg kaç metre, 1 metre kaç gram, kg ↔ metre miktar çevirme
+- **Çevrim** sekmesi: iplik numarası hesaplama ve Ne, Nm, NeK, NeL, NeW, Nf, Tex, Dtex, Denye dönüşümü
 - 8 adede kadar iplik (karışım oranı, döviz: $ / € / ₺, birim fiyat)
 - Örme fiyatı ve fire, boyahane fiyatı ve fire
 - Kar payı / genel gider, vade ve aylık vade farkı
@@ -77,3 +79,6 @@ Artık ana ekrandaki "Kumaş Maliyet" simgesinden açabilirsin.
 Yeni sürüm gelirse: depoda **Add file → Upload files** ile yeni dosyaları yükle, **Commit changes** de. Aynı isimli dosyalar otomatik değişir. Telefondaki uygulama birkaç dakika içinde (kapatıp açınca) yenilenir.
 ## Not
 Kayıtlar telefonun kendi hafızasında tutulur; başka cihazla paylaşılmaz.
+
+## Otomatik kur
+`.github/workflows/kur.yml` her gün TCMB'nin `today.xml` dosyasından USD ve EUR döviz satış kurunu alır ve `kur.json` dosyasına yazar. Uygulama kuru bu dosyadan okur. Elle çalıştırmak için: depoda **Actions → TCMB kurunu güncelle → Run workflow**.
