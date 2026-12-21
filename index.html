@@ -7,7 +7,7 @@
 <meta name="description" content="Kumaş maliyet hesaplama uygulaması">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kumaş Maliyet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -16,14 +16,14 @@
 <style>
   :root{--y:#375623;--ay:#A9D08E;--k:#FFF2CC;--z:#f2f4ef;--g:#6b7563;--c:#e1e6db;--r:#b3261e}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-  body{position:fixed;inset:0;display:flex;flex-direction:column;margin:0;background:var(--z);color:#1d2a14;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#375623}
+  body{position:fixed;inset:0;display:flex;flex-direction:column;margin:0;background:#375623;color:#1d2a14;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   header{flex:0 0 auto;z-index:10;background:var(--y);color:#fff;display:flex;align-items:center;gap:6px;
     padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
   header h1{flex:1;margin:0;font-size:17px}
   header button{background:#fff;color:var(--y);border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2)}
   header button:active{background:#e3eedb}
-  main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  main{flex:1 1 auto;overflow-y:auto;background:var(--z);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .icerik{max-width:560px;margin:0 auto;padding:8px 8px 16px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
@@ -40,12 +40,13 @@
   .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
   details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
   details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
-  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--c);
+  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#2c461c;border-top:1px solid rgba(255,255,255,.12);
     padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
   .sekmeler button{background:none;border:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px}
   .sekmeler button span{display:flex;height:22px;line-height:1}
-  .alt .sekmeler button{background:none;box-shadow:none;color:#8a9283;border-radius:10px;padding:6px 0;font-size:12px}
-  .alt .sekmeler button.aktif{color:var(--y);background:#e6f0de}
+  .alt .sekmeler button{background:none;box-shadow:none;color:#b9c9ad;border-radius:10px;padding:6px 0;font-size:12px}
+  .alt .sekmeler button.aktif{color:#2c461c;background:#fff}
+  body.serit .sekmeler{padding-bottom:6px}
   .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
   .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -189,10 +190,6 @@
       <table>
         <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
         <tr><td><b>Ne</b></td><td>İngiliz pamuk numarası: 1 libredeki 768 m'lik çile sayısı</td></tr>
-        <tr><td><b>NeK</b></td><td>Kamgarn (yün) numarası: 512 m'lik çile</td></tr>
-        <tr><td><b>NeL</b></td><td>Keten numarası: 274 m'lik çile</td></tr>
-        <tr><td><b>NeW</b></td><td>Yorkshire yün numarası: 234 m'lik çile</td></tr>
-        <tr><td><b>Nf</b></td><td>Fransız numarası: yarım kilogramdaki km</td></tr>
         <tr><td><b>Tex</b></td><td>1000 metrenin gram ağırlığı</td></tr>
         <tr><td><b>Dtex</b></td><td>10.000 metrenin gram ağırlığı</td></tr>
         <tr><td><b>Denye</b></td><td>9000 metrenin gram ağırlığı</td></tr>
@@ -540,10 +537,6 @@
   var SISTEMLER = [
     {k:"Ne",    ad:"Ne (pamuk)",       nmden:function(nm){ return nm * LIBRE / (840*YARDA); }, nmye:function(x){ return x * (840*YARDA) / LIBRE; }},
     {k:"Nm",    ad:"Nm (metrik)",      nmden:function(nm){ return nm; },                       nmye:function(x){ return x; }},
-    {k:"NeK",   ad:"NeK (kamgarn)",    nmden:function(nm){ return nm * LIBRE / (560*YARDA); }, nmye:function(x){ return x * (560*YARDA) / LIBRE; }},
-    {k:"NeL",   ad:"NeL (keten)",      nmden:function(nm){ return nm * LIBRE / (300*YARDA); }, nmye:function(x){ return x * (300*YARDA) / LIBRE; }},
-    {k:"NeW",   ad:"NeW (Yorkshire)",  nmden:function(nm){ return nm * LIBRE / (256*YARDA); }, nmye:function(x){ return x * (256*YARDA) / LIBRE; }},
-    {k:"Nf",    ad:"Nf (Fransız)",     nmden:function(nm){ return nm / 2; },                   nmye:function(x){ return x * 2; }},
     {k:"Tex",   ad:"Tex",              nmden:function(nm){ return 1000 / nm; },                nmye:function(x){ return 1000 / x; }},
     {k:"Dtex",  ad:"Dtex",             nmden:function(nm){ return 10000 / nm; },               nmye:function(x){ return 10000 / x; }},
     {k:"Denye", ad:"Denye",            nmden:function(nm){ return 9000 / nm; },                nmye:function(x){ return 9000 / x; }}
@@ -613,6 +606,13 @@
     }
     Promise.all(isler).catch(function(){}).then(function(){ location.reload(); });
   });
+
+  // iPhone ana ekran uygulamasında iOS'un alta bıraktığı boşluk varsa alt çubuğu ona göre ayarla
+  function seritAyarla(){
+    var bosluk = (window.screen && screen.height) ? screen.height - window.innerHeight : 0;
+    document.body.classList.toggle("serit", !!window.navigator.standalone && bosluk > 30);
+  }
+  seritAyarla(); window.addEventListener("resize", seritAyarla);
 
   durumYukle(oku(ANAHTAR_GUNCEL, varsayilan));
   kurCek();
