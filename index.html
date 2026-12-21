@@ -40,13 +40,16 @@
   .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
   details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
   details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
-  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#2c461c;border-top:1px solid rgba(255,255,255,.12);
+  .sekmeler{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--y);border-top:1px solid rgba(255,255,255,.14);
     padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
   .sekmeler button{background:none;border:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px}
   .sekmeler button span{display:flex;height:22px;line-height:1}
   .alt .sekmeler button{background:none;box-shadow:none;color:#b9c9ad;border-radius:10px;padding:6px 0;font-size:12px}
-  .alt .sekmeler button.aktif{color:#2c461c;background:#fff}
-  body.serit .sekmeler{padding-bottom:6px}
+  .alt .sekmeler button.aktif{color:var(--y);background:#fff}
+  /* iPhone ana ekran uygulaması: iOS üst kenarda içeriği bulanıklaştırıyor, alta da boş şerit bırakıyor */
+  body.ios header{padding-top:calc(env(safe-area-inset-top) + 30px)}
+  body.ios header h1{font-size:18px}
+  body.serit .sekmeler{padding-bottom:4px}
   .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
   .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -609,8 +612,11 @@
 
   // iPhone ana ekran uygulamasında iOS'un alta bıraktığı boşluk varsa alt çubuğu ona göre ayarla
   function seritAyarla(){
-    var bosluk = (window.screen && screen.height) ? screen.height - window.innerHeight : 0;
-    document.body.classList.toggle("serit", !!window.navigator.standalone && bosluk > 30);
+    var yukseklik = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var bosluk = (window.screen && screen.height) ? screen.height - Math.max(yukseklik, 0) : 0;
+    var anaEkran = !!window.navigator.standalone;
+    document.body.classList.toggle("ios", anaEkran);
+    document.body.classList.toggle("serit", anaEkran && bosluk > 30);
   }
   seritAyarla(); window.addEventListener("resize", seritAyarla);
 
