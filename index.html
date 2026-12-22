@@ -40,11 +40,11 @@
   .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
   details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
   details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
-  .sekmeler{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--y);border-top:1px solid rgba(255,255,255,.14);
+  .sekmeler{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--y);border-top:1px solid rgba(255,255,255,.14);
     padding:4px 6px calc(env(safe-area-inset-bottom) + 4px)}
   .sekmeler button{background:none;border:0;padding:6px 0;font-size:12px;font-weight:700;color:var(--g);display:flex;flex-direction:column;align-items:center;gap:2px}
   .sekmeler button span{display:flex;height:22px;line-height:1}
-  .alt .sekmeler button{background:none;box-shadow:none;color:#b9c9ad;border-radius:9px;padding:5px 0 4px;font-size:12px;flex-direction:column;justify-content:center;gap:2px}
+  .alt .sekmeler button{background:none;box-shadow:none;color:#b9c9ad;border-radius:9px;padding:5px 0 4px;font-size:11px;flex-direction:column;justify-content:center;gap:2px;white-space:nowrap}
   .alt .sekmeler button.aktif{color:var(--y);background:#fff}
   /* iPhone ana ekran uygulaması: iOS üst kenarda içeriği bulanıklaştırıyor, alta da boş şerit bırakıyor */
   body.ios .ust{height:calc(env(safe-area-inset-top) + 20px)}
@@ -77,6 +77,16 @@
   .alt button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;background:var(--y);color:#fff}
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
+  .not-kart{background:#fff;border-radius:12px;padding:4px 12px;margin-bottom:8px;color:#1d2a14;font-size:13.5px;line-height:1.45}
+  .not-kart summary{font-size:15px;padding:10px 0;color:var(--y);cursor:pointer}
+  .not-kart[open] summary{border-bottom:1px solid var(--c);margin-bottom:8px}
+  .not-kart p{margin:6px 0}.not-kart ul{margin:4px 0;padding-left:18px}
+  .not-kart .kucuk{font-size:12.5px;color:var(--g)}
+  .formul{background:#f3f7ee;border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:#1d2a14}
+  .tablo{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}.tablo th,.tablo td{border-bottom:1px solid var(--c);padding:4px;text-align:center}.tablo th:first-child,.tablo td:first-child{text-align:left}
+  .hesap{background:#fafbf8;border:1px solid var(--c);border-radius:10px;padding:8px;margin:8px 0 10px}
+  .cikti{background:var(--ay);border-radius:8px;padding:7px 6px;text-align:center;font-weight:800;font-size:16px}
+  .sonucizgara small{white-space:nowrap}
   .yenihesap{width:100%;margin-top:10px;border:1.5px dashed var(--ay);background:#f6faf2;color:var(--y);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
   .cekmece{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:14px 14px 0 0;max-height:75vh;overflow:auto;
@@ -114,6 +124,7 @@
 
   <section class="kart">
     <h2>İplik</h2>
+    <div style="margin-bottom:8px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
     <div class="ib bas"><label>İplik</label><label>%</label><label>Döviz</label><label>Fiyat</label><span></span></div>
     <div id="iplikler"></div>
     <button class="ekle" id="iplikEkle">+ İplik ekle</button>
@@ -142,7 +153,8 @@
     <div class="satir"><span>Kar + vade</span><b id="sKar">–</b></div>
     <div class="satir"><span>Satış $ / €</span><b id="sDoviz">–</b></div>
     <div class="satir"><span>Metre fiyatı için</span><b id="sOlcu" style="font-weight:600">–</b></div>
-    <button class="yenihesap" id="yeniBtn" type="button">+ Yeni hesaplama başlat</button>
+    <button class="yenihesap" id="yeniBtn" type="button">Temizle</button>
+    <p class="aciklama" style="margin:6px 0 0;text-align:center">Kar, örme fire, boya fire, vade ve aylık vade kalır; diğerleri silinir. Silinen hesap Geçmiş'te durur.</p>
   </section>
   </div>
 
@@ -202,6 +214,139 @@
     </details>
   </section>
   </div>
+  <!-- ===== NOTLAR SEKMESİ ===== -->
+  <div class="sekme" id="sekme-notlar">
+  <p class="aciklama" style="margin:2px 4px 8px">Başlığa dokununca açılır. Hesap kutularına kendi değerini yaz, sonuç anında çıkar.</p>
+
+  <details class="not-kart">
+    <summary>İplik numara sistemleri</summary>
+    <p><b>Denye (Nd) – ağırlık sistemi:</b> 9000 metre ipliğin gram ağırlığıdır. Nd = Ağırlık (g) / 9000 m. Denye büyüdükçe iplik kalınlaşır. Bir lifin mikro fiber sayılması için 1 denyeden küçük olması gerekir. Polyester, naylon, floş, elastan gibi iplikler genellikle Nd ile numaralanır.</p>
+    <p><b>Tex:</b> 1000 metre ipliğin gram ağırlığıdır.</p>
+    <p><b>Numara metrik (Nm) – uzunluk sistemi:</b> 1 gram ipliğin metre uzunluğudur. Nm = Uzunluk / Ağırlık. Nm büyüdükçe iplik incelir. Endirekt sistemlerde numara sembolü değerin önüne yazılır (Nm 30).</p>
+    <p><b>Numara İngiliz (Ne):</b> 1 libre (453,6 g) iplikte kaç tane 768 metrelik (840 yard) hank bulunduğudur. Ne büyüdükçe iplik incelir.</p>
+    <div class="formul">Ne × 1,693 = Nm &nbsp;·&nbsp; Nm ÷ 1,693 = Ne</div>
+    <p class="kucuk">Örnek: Ne 10 → Nm 16,93 · Ne 20 → Nm 33,86 · Ne 30 → Nm 50,79 · Ne 60 → Nm 101,58</p>
+    <p><b>Numara gösterimi:</b> Bölü işaretinin solundaki sayı tek kat ipliğin numarası, sağındaki sayı ipliğin kaç kattan oluştuğudur.</p>
+    <ul class="kucuk">
+      <li>Nm 120/1: 120 m iplik 1 g gelir.</li>
+      <li>Nm 80/2: her biri 80 m olan 2 katlı ipliğin toplam ağırlığı 2 g'dır.</li>
+      <li>Nm 120/3: her biri 120 m olan 3 katlı ipliğin toplam ağırlığı 3 g'dır.</li>
+    </ul>
+    <p class="kucuk">Numaralar arası çevirme için <b>Çevrim</b> sekmesini kullan.</p>
+  </details>
+
+  <details class="not-kart">
+    <summary>İlmek parametreleri</summary>
+    <div class="formul">cpc = 1/c = Kc/ℓ &nbsp;·&nbsp; wpc = 1/w = Kw/ℓ<br>S = Ks/ℓ² (= cpc × wpc) &nbsp;·&nbsp; Kr = Kc/Kw</div>
+    <p class="kucuk">cpc: cm'deki sıra sayısı · wpc: cm'deki çubuk sayısı · c: ilmek yüksekliği · w: ilmek genişliği · ℓ: ilmek iplik uzunluğu (cm) · S: ilmek yoğunluğu · Kc, Kw, Ks: sabitler · Kr: şekil faktörü (1,3 ise kumaş stabildir). K değerleri iplik malzemesi, örgü türü ve relaksasyona göre değişir, deneyle bulunur.</p>
+    <table class="tablo"><tr><th>Munden – yün düz örgü</th><th>Kc</th><th>Kw</th><th>Ks</th></tr>
+      <tr><td>Kuru relaksasyon</td><td>5</td><td>3,8</td><td>19</td></tr>
+      <tr><td>Yaş relaksasyon</td><td>5,3</td><td>4,1</td><td>21,6</td></tr></table>
+    <div class="hesap">
+      <div class="g3">
+        <div><label>ℓ (cm)</label><input data-h="ilmek" id="n_il_l" inputmode="decimal" value="0,5"></div>
+        <div><label>Kc</label><input data-h="ilmek" id="n_il_kc" inputmode="decimal" value="5"></div>
+        <div><label>Kw</label><input data-h="ilmek" id="n_il_kw" inputmode="decimal" value="3,8"></div>
+      </div>
+      <div class="sonucizgara" id="n_il_sonuc"></div>
+    </div>
+  </details>
+
+  <details class="not-kart">
+    <summary>Birim kumaş alanının ağırlığı (gramaj)</summary>
+    <div class="formul">1 cm²: g = S × ℓ × g' = Ks × g' / ℓ &nbsp;(g/cm²)<br>1 m²: G = Ks × g' / ℓ × 1000 &nbsp;(g/m²)</div>
+    <p class="kucuk">ℓ: ilmek iplik uzunluğu (cm) · S: cm²'deki ilmek sayısı · g': 1 cm ipliğin ağırlığı (g/cm). İplik Nm ise g' = 1 / (Nm × 100).</p>
+    <p class="kucuk"><b>Not:</b> Belgede 1 m² için "× 1000" yazıyor. g' g/cm, ℓ cm alındığında 1 m² = 10.000 cm² olduğundan aşağıdaki hesap × 10.000 ile yapılır.</p>
+    <div class="hesap">
+      <div class="g3">
+        <div><label>Ks</label><input data-h="gramaj" id="n_gr_ks" inputmode="decimal" value="19"></div>
+        <div><label>ℓ (cm)</label><input data-h="gramaj" id="n_gr_l" inputmode="decimal" value="0,5"></div>
+        <div><label>İplik Nm</label><input data-h="gramaj" id="n_gr_nm" inputmode="decimal" value="50,8"></div>
+      </div>
+      <div class="sonucizgara" id="n_gr_sonuc"></div>
+    </div>
+  </details>
+
+  <details class="not-kart">
+    <summary>Kumaş genişliği ve iğne sayısı</summary>
+    <div class="formul">B = N / wpc = N × ℓ / Kw = L / Kw &nbsp;·&nbsp; N = B × wpc</div>
+    <p class="kucuk">N: kumaş enindeki iğne sayısı · B: kumaş eni (cm) · L: bir sıradaki iplik uzunluğu (L = N × ℓ)</p>
+    <div class="hesap">
+      <div class="g3">
+        <div><label>İğne sayısı N</label><input data-h="genislik" id="n_ge_n" inputmode="decimal" value="2640"></div>
+        <div><label>ℓ (cm)</label><input data-h="genislik" id="n_ge_l" inputmode="decimal" value="0,3"></div>
+        <div><label>Kw</label><input data-h="genislik" id="n_ge_kw" inputmode="decimal" value="4,1"></div>
+      </div>
+      <div class="sonucizgara" id="n_ge_sonuc"></div>
+      <div class="g2" style="margin-top:8px">
+        <div><label>İstenen en B (cm)</label><input data-h="genislik" id="n_ge_b" inputmode="decimal" value="180"></div>
+        <div><label>Gereken iğne N</label><div class="cikti" id="n_ge_nsonuc">–</div></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="not-kart">
+    <summary>% boyut değişimi (kuru → yaş relaksasyon)</summary>
+    <div class="formul">Δc = (cy − ck)/ck × 100 &nbsp;·&nbsp; Δw = (wy − wk)/wk × 100<br>Δg = (gy − gk)/gk × 100 &nbsp;·&nbsp; ΔB = (By − Bk)/Bk × 100</div>
+    <p class="kucuk">k: kuru relaksasyondaki değer · y: yaş relaksasyondaki değer</p>
+    <div class="hesap">
+      <div class="g2">
+        <div><label>Kuru değer</label><input data-h="boyut" id="n_bo_k" inputmode="decimal" value="180"></div>
+        <div><label>Yaş değer</label><input data-h="boyut" id="n_bo_y" inputmode="decimal" value="171"></div>
+      </div>
+      <div class="buyuk"><span>Değişim</span><b id="n_bo_sonuc">–</b></div>
+    </div>
+  </details>
+
+  <details class="not-kart">
+    <summary>Düz örme makinesinde üretim</summary>
+    <div class="formul">L = ℓ × ÇS × B &nbsp;·&nbsp; Lh = L × ÜS<br>PS = Bp × MS &nbsp;·&nbsp; ÜP = T × 1000 / GP<br>ÜS = n × SS × R × 60 / BS<br>ÜM = ÜS / (MS × 100) &nbsp;·&nbsp; ÜM2 = ÜM × B &nbsp;·&nbsp; ÜK = ÜM2 × G / 1000<br>tp = PS / ÜS &nbsp;·&nbsp; tt = T / ÜK (kg) &nbsp;·&nbsp; tt = tp × ÜP (parça)</div>
+    <p class="kucuk">SS: sistem sayısı · E: makine inceliği · n: devir (dev/dak) · MG: makine genişliği (cm) · R: randıman · MS: cm'deki sıra · ÇS: cm'deki çubuk · ℓ: ilmek iplik uzunluğu (cm) · G: gramaj (g/m²) · B: kumaş genişliği (m) · BS: örgü raporu sıra sayısı (1: düz, rib, haroşa · 2: interlok, 2 renk jakar · 3: 3 renk jakar · 4: 4 renk jakar) · T: sipariş (kg veya parça) · GP: parça ağırlığı (g) · Ep/Bp: parça eni/boyu (cm) · tp: parça üretim süresi (h) · tt: sipariş süresi (h) · PS: parçadaki sıra · ÜP: parça sayısı · ÜS: saatlik sıra · ÜM: saatlik metre · ÜM2: saatlik m² · ÜK: saatlik kg</p>
+    <div class="hesap">
+      <div class="g4">
+        <div><label>n (dev/dk)</label><input data-h="duz" id="n_du_n" inputmode="decimal" value="12"></div>
+        <div><label>SS</label><input data-h="duz" id="n_du_ss" inputmode="decimal" value="2"></div>
+        <div><label>R (%)</label><input data-h="duz" id="n_du_r" inputmode="decimal" value="90"></div>
+        <div><label>BS</label><input data-h="duz" id="n_du_bs" inputmode="decimal" value="1"></div>
+      </div>
+      <div class="g4" style="margin-top:6px">
+        <div><label>MS (sıra/cm)</label><input data-h="duz" id="n_du_ms" inputmode="decimal" value="5"></div>
+        <div><label>Bp (cm)</label><input data-h="duz" id="n_du_bp" inputmode="decimal" value="80"></div>
+        <div><label>GP (g/parça)</label><input data-h="duz" id="n_du_gp" inputmode="decimal" value="200"></div>
+        <div><label>T (kg)</label><input data-h="duz" id="n_du_t" inputmode="decimal" value="40"></div>
+      </div>
+      <div class="sonucizgara" id="n_du_sonuc"></div>
+      <p class="kucuk">Kutulardaki değerler belgedeki örnek: 230 cm, 8 incelik, %90 randıman, 2 sistem, 12 devir, 5 sıra/cm, 80 cm boy, 200 g parça, 40 kg sipariş → 62 saat.</p>
+    </div>
+  </details>
+
+  <details class="not-kart">
+    <summary>Yuvarlak örme makinesinde üretim</summary>
+    <div class="formul">ÜM = n × SS × 60 × R / (BS × MS × 100)<br>B = π × D × E / (ÇS × 100)<br>ÜM2 = ÜM × B &nbsp;·&nbsp; ÜK = ÜM2 × G / 1000<br>tt = T / (ÜK × makine sayısı)</div>
+    <p class="kucuk">D: makine çapı (inç) · E: incelik · B: kumaş tüpünün açık eni (m) · diğer semboller düz örmedeki gibi.</p>
+    <div class="hesap">
+      <div class="g4">
+        <div><label>n (dev/dk)</label><input data-h="yuv" id="n_yu_n" inputmode="decimal" value="35"></div>
+        <div><label>SS</label><input data-h="yuv" id="n_yu_ss" inputmode="decimal" value="96"></div>
+        <div><label>R (%)</label><input data-h="yuv" id="n_yu_r" inputmode="decimal" value="85"></div>
+        <div><label>BS</label><input data-h="yuv" id="n_yu_bs" inputmode="decimal" value="1"></div>
+      </div>
+      <div class="g4" style="margin-top:6px">
+        <div><label>MS (sıra/cm)</label><input data-h="yuv" id="n_yu_ms" inputmode="decimal" value="18"></div>
+        <div><label>ÇS (çubuk/cm)</label><input data-h="yuv" id="n_yu_cs" inputmode="decimal" value="13"></div>
+        <div><label>Çap D (")</label><input data-h="yuv" id="n_yu_d" inputmode="decimal" value="30"></div>
+        <div><label>İncelik E</label><input data-h="yuv" id="n_yu_e" inputmode="decimal" value="28"></div>
+      </div>
+      <div class="g3" style="margin-top:6px">
+        <div><label>Gramaj (g/m²)</label><input data-h="yuv" id="n_yu_g" inputmode="decimal" value="125"></div>
+        <div><label>Sipariş (kg)</label><input data-h="yuv" id="n_yu_t" inputmode="decimal" value="850"></div>
+        <div><label>Makine sayısı</label><input data-h="yuv" id="n_yu_m" inputmode="decimal" value="2"></div>
+      </div>
+      <div class="sonucizgara" id="n_yu_sonuc"></div>
+      <p class="kucuk">Kutulardaki değerler belgedeki örnek: 30" çap, 28 incelik, 96 sistem, 35 devir, %85 randıman, 125 g/m², 13 çubuk, 18 sıra; 850 kg sipariş, 2 makine → 17,56 saat.</p>
+    </div>
+  </details>
+  </div>
 </div></main>
 
 <div class="alt">
@@ -214,6 +359,7 @@
     <button class="aktif" data-sekme="maliyet"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span>Maliyet</button>
     <button data-sekme="olcu"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 11.5l2 2M10 8.5l1.5 1.5M13 5.5l2 2M7.5 14.5 9 16M4.5 17.5 6 19"/></svg></span>En / Gramaj</button>
     <button data-sekme="cevrim"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M14 4.5 17.5 8 14 11.5"/><path d="M20 16H7"/><path d="M10 12.5 6.5 16l3.5 3.5"/></svg></span>Çevrim</button>
+    <button data-sekme="notlar"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg></span>Notlar</button>
     <button id="kayitlarBtn" type="button"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Geçmiş</button>
   </nav>
 </div>
@@ -228,7 +374,7 @@
   var MAKS_IPLIK = 8;
   var ANAHTAR_GUNCEL = "kumasMaliyet.guncel";
   var ANAHTAR_KAYIT = "kumasMaliyet.kayitlar";
-  var alanlar = ["ad","usd","eur","en","gramaj","orme","ormeFire","boya","boyaFire","kar","vade","vadeFark"];
+  var alanlar = ["ad","kalite","usd","eur","en","gramaj","orme","ormeFire","boya","boyaFire","kar","vade","vadeFark"];
 
   function el(id){ return document.getElementById(id); }
 
@@ -315,7 +461,7 @@
   }
   // kayittan: true ise geçmişten açılan hesap (o günkü kur korunur)
   function durumYukle(s, kayittan){
-    alanlar.forEach(function(a){ if(s[a] !== undefined) el(a).value = s[a]; });
+    alanlar.forEach(function(a){ if(s[a] !== undefined) el(a).value = s[a]; else if(a === "kalite" || a === "ad") el(a).value = ""; });
     iplikleriKur(s.iplikler);
     if(kayittan){ kurMod = "manuel"; kurTarih = s.kurTarih || ""; kurKaynak = s.kurMod === "oto" ? "kayit" : "manuel"; }
     else { kurMod = s.kurMod || "oto"; kurTarih = s.kurTarih || ""; kurKaynak = kurMod; }
@@ -431,7 +577,8 @@
   // ---- Geçmiş (otomatik kayıt) ----
   function otoAd(d){
     var ip = (d.iplikler||[]).map(function(i){ return (i.bilgi||"").trim(); }).filter(Boolean).join(" + ");
-    return (ip || "İsimsiz kumaş") + (d.gramaj ? " · " + d.gramaj + " gr" : "");
+    var k = (d.kalite || "").trim();
+    return (k ? k + (ip ? " · " + ip : "") : (ip || "İsimsiz kumaş")) + (d.gramaj ? " · " + d.gramaj + " gr" : "");
   }
   function ayni(a,b){ var x=JSON.parse(JSON.stringify(a)), y=JSON.parse(JSON.stringify(b)); delete x.ad; delete y.ad; return JSON.stringify(x)===JSON.stringify(y); }
   function gecmiseYaz(ad){
@@ -487,6 +634,7 @@
   function ozetMetni(){
     var s = durumAl(), r = son, satirlar = [];
     satirlar.push("KUMAŞ MALİYET" + (s.ad ? " – " + s.ad : ""));
+    if(s.kalite) satirlar.push("Kalite: " + s.kalite);
     satirlar.push("Kur: USD " + s.usd + " / EUR " + s.eur + (s.kurMod === "oto" ? " (TCMB " + s.kurTarih + ")" : " (manuel" + (s.kurTarih ? " " + s.kurTarih : "") + ")"));
     satirlar.push("En " + s.en + " m · Gramaj " + s.gramaj + " g/m² · 1 kg = " + bicim2.format(r.kgMetre) + " m");
     s.iplikler.forEach(function(i, n){
@@ -583,14 +731,44 @@
     yaz(ANAHTAR_KAYIT, []); kayitlariGoster();
   });
   el("perde").addEventListener("click", cekmeceKapat);
+  // Temizle: kar, örme fire, boya fire, vade ve aylık vade dışındaki her şeyi siler (kur TCMB'den gelmeye devam eder)
   el("yeniBtn").addEventListener("click", function(){
-    if(!confirm("Yeni hesaplama başlatılsın mı? (Kurlar korunur)")) return;
-    var s = JSON.parse(JSON.stringify(varsayilan));
-    s.usd = el("usd").value; s.eur = el("eur").value; s.kurMod = kurMod; s.kurTarih = kurTarih;
-    s.en = el("en").value; s.gramaj = el("gramaj").value;
-    s.iplikler = [{bilgi:"",oran:"100",doviz:"USD",fiyat:""}];
-    durumYukle(s); el("kaydirma").scrollTop = 0;
+    clearTimeout(otoZaman); gecmiseYaz();            // önceki hesap geçmişte kalsın
+    ["ad","kalite","orme","boya","en","gramaj"].forEach(function(a){ el(a).value = ""; });
+    iplikleriKur([{bilgi:"",oran:"100",doviz:"USD",fiyat:""}]);
+    el("olcuKg").value = ""; el("olcuMt").value = "";
+    hesapla(); el("kaydirma").scrollTop = 0;
+    bildir("Temizlendi · önceki hesap Geçmiş'te");
   });
+  // ---- Notlar: hızlı hesaplar ----
+  function nv(id){ return sayi(el(id).value); }
+  function kutular(id, liste){
+    el(id).innerHTML = liste.map(function(x){
+      var v = (isFinite(x[1]) && x[1] > 0) ? new Intl.NumberFormat("tr-TR",{maximumFractionDigits: x[2] == null ? 2 : x[2]}).format(x[1]) : "–";
+      return "<div><small>" + x[0] + "</small><b>" + v + "</b></div>";
+    }).join("");
+  }
+  var notHesaplar = {
+    ilmek: function(){ var l=nv("n_il_l"), kc=nv("n_il_kc"), kw=nv("n_il_kw");
+      kutular("n_il_sonuc", [["cpc (sıra/cm)", kc/l], ["wpc (çubuk/cm)", kw/l], ["S (ilmek/cm²)", kc*kw/(l*l)], ["Kr", kc/kw, 3]]); },
+    gramaj: function(){ var ks=nv("n_gr_ks"), l=nv("n_gr_l"), nm=nv("n_gr_nm"), g1=1/(nm*100);
+      kutular("n_gr_sonuc", [["g' (g/cm)", g1, 6], ["g (g/cm²)", ks*g1/l, 5], ["G (g/m²)", ks*g1/l*10000]]); },
+    genislik: function(){ var n=nv("n_ge_n"), l=nv("n_ge_l"), kw=nv("n_ge_kw"), b=nv("n_ge_b");
+      kutular("n_ge_sonuc", [["wpc", kw/l], ["L (cm/sıra)", n*l], ["B (cm)", n*l/kw]]);
+      var nn = b*kw/l; el("n_ge_nsonuc").textContent = (nn > 0 && isFinite(nn)) ? new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(nn) : "–"; },
+    boyut: function(){ var k=nv("n_bo_k"), y=nv("n_bo_y"), d=(y-k)/k*100;
+      el("n_bo_sonuc").textContent = (k > 0 && isFinite(d)) ? "%" + bicim2.format(d) : "–"; },
+    duz: function(){ var n=nv("n_du_n"), ss=nv("n_du_ss"), r=nv("n_du_r")/100, bs=nv("n_du_bs"), ms=nv("n_du_ms"), bp=nv("n_du_bp"), gp=nv("n_du_gp"), t=nv("n_du_t");
+      var us=n*ss*r*60/bs, ps=bp*ms, tp=ps/us, up=t*1000/gp;
+      kutular("n_du_sonuc", [["ÜS (sıra/h)", us], ["PS (sıra/parça)", ps], ["tp (dk/parça)", tp*60], ["ÜP (parça)", up, 0], ["tt (saat)", up*tp]]); },
+    yuv: function(){ var n=nv("n_yu_n"), ss=nv("n_yu_ss"), r=nv("n_yu_r")/100, bs=nv("n_yu_bs"), ms=nv("n_yu_ms"), cs=nv("n_yu_cs"), d=nv("n_yu_d"), e=nv("n_yu_e"), g=nv("n_yu_g"), t=nv("n_yu_t"), m=nv("n_yu_m")||1;
+      var um=n*ss*60*r/(bs*ms*100), b=Math.PI*d*e/(cs*100), um2=um*b, uk=um2*g/1000;
+      kutular("n_yu_sonuc", [["ÜM (m/h)", um], ["B (m)", b], ["ÜM2 (m²/h)", um2], ["ÜK (kg/h)", uk], ["tt (saat)", t/(uk*m)]]); }
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-h]"), function(i){
+    i.addEventListener("input", function(){ notHesaplar[i.getAttribute("data-h")](); });
+  });
+  Object.keys(notHesaplar).forEach(function(k){ notHesaplar[k](); });
   // Dokununca alanın tamamını seç (hızlı değiştirme için)
   document.addEventListener("focusin", function(e){
     var t = e.target;
