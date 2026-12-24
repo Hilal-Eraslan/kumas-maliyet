@@ -24,19 +24,20 @@
   header button{background:#fff;color:var(--y);border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2)}
   header button:active{background:#e3eedb}
   main{flex:1 1 auto;overflow-y:auto;background:var(--z);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .icerik{max-width:560px;margin:0 auto;padding:8px 8px 16px}
+  .icerik{max-width:560px;margin:0 auto;padding:6px 6px 12px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
   .kurbilgi b{color:#1d2a14}
   .kurbilgi.manuel b{color:#b26a00}
   .linkbtn{background:#eef5e8;border:0;border-radius:7px;color:var(--y);font-weight:700;font-size:12px;padding:6px 8px;white-space:nowrap}
   .sekme{display:none}.sekme.aktif{display:block}
-  .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
-  .buyuk b{font-size:20px}
-  .sonucizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-  .sonucizgara div{background:#eef5e8;border-radius:8px;padding:6px 4px;text-align:center}
+  .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:9px;padding:8px 11px;margin-top:6px;font-size:14.5px}
+  .buyuk b{font-size:18px}
+  .sonucizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+  .sonucizgara.iki{grid-template-columns:1fr 1fr;margin-top:0}
+  .sonucizgara div{background:#eef5e8;border-radius:8px;padding:5px 4px;text-align:center}
   .sonucizgara small{display:block;font-size:11px;color:var(--g);font-weight:700}
-  .sonucizgara b{font-size:15px}
+  .sonucizgara b{font-size:14.5px}
   .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
   details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
   details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
@@ -49,12 +50,13 @@
   /* iPhone ana ekran uygulaması: iOS üst kenarda içeriği bulanıklaştırıyor, alta da boş şerit bırakıyor */
   body.ios .ust{height:calc(env(safe-area-inset-top) + 20px)}
   body.ios .sekmeler{padding-bottom:4px}
-  .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
-  .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
+  .kart{background:#fff;border-radius:11px;padding:9px 10px;margin-bottom:6px}
+  .kart h2{margin:0 0 5px;font-size:11.5px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-  label{display:block;font-size:11px;color:var(--g);margin:0 0 2px;font-weight:600;white-space:nowrap}
-  input,select{width:100%;font-size:16px;padding:7px 6px;border:1px solid var(--c);border-radius:8px;background:var(--k);
+  label{display:block;font-size:11px;line-height:1.2;color:var(--g);margin:0 0 2px;font-weight:600}
+  .g2,.g3,.g4{align-items:end}
+  input,select{width:100%;font-size:16px;padding:6px 5px;border:1px solid var(--c);border-radius:8px;background:var(--k);
     color:inherit;outline:none;-webkit-appearance:none;appearance:none;text-align:center}
   input:focus,select:focus{border-color:var(--y)}
   input.yazi{background:#fff;text-align:left}
@@ -78,7 +80,7 @@
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
   .hesapkart{padding:0 12px;color:#1d2a14;font-size:15px}
-  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:800;color:var(--y);cursor:pointer}
+  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:14.5px;font-weight:800;color:var(--y);cursor:pointer}
   .hesapkart summary::-webkit-details-marker{display:none}
   .hesapkart summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
   .hesapkart[open] summary::after{transform:rotate(-135deg)}
@@ -93,7 +95,12 @@
   .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
   .adimlar{margin:4px 0 8px;padding-left:20px;font-size:13px;line-height:1.45;color:#3b4634}
   .adimlar li{margin-bottom:4px}
-  input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
+  input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none;font-size:15px;padding:5px}
+  .ara{border:0;border-top:1px solid var(--c);margin:9px 0 7px}
+  .satirx{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+  .kucukbtn{border:1.5px solid var(--c);background:#fff;color:var(--y);font-weight:700;font-size:13px;border-radius:8px;padding:6px 12px;white-space:nowrap}
+  .adim-detay{margin:0 0 6px}.adim-detay summary{font-size:12.5px}
+  .adim-detay .adimlar{margin-top:2px}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
   .sonucizgara small{white-space:nowrap}
@@ -134,11 +141,10 @@
 
   <section class="kart">
     <h2>İplik</h2>
-    <div style="margin-bottom:8px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
+    <div style="margin-bottom:6px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
     <div class="ib bas"><label>İplik</label><label>%</label><label>Döviz</label><label>Fiyat</label><span></span></div>
     <div id="iplikler"></div>
-    <button class="ekle" id="iplikEkle">+ İplik ekle</button>
-    <div class="not"><span>Toplam: <b id="toplamOran">–</b></span><span>İplik maliyeti: <b id="toplamIplik">–</b>/kg</span></div>
+    <div class="not" style="align-items:center;margin-top:2px"><button class="ekle" id="iplikEkle">+ İplik ekle</button><span>Toplam <b id="toplamOran">–</b> · <b id="toplamIplik">–</b>/kg</span></div>
   </section>
 
   <section class="kart">
@@ -158,13 +164,14 @@
 
   <section class="kart">
     <h2>Sonuç (kg)</h2>
-    <div class="satir"><span>Ham kumaş</span><b id="sHam">–</b></div>
-    <div class="satir"><span>Boyalı kumaş</span><b id="sBoyali">–</b></div>
-    <div class="satir"><span>Kar + vade</span><b id="sKar">–</b></div>
-    <div class="satir"><span>Satış $ / €</span><b id="sDoviz">–</b></div>
-    <div class="satir"><span>Metre fiyatı için</span><b id="sOlcu" style="font-weight:600">–</b></div>
-    <button class="yenihesap" id="yeniBtn" type="button">Temizle</button>
-    <p class="aciklama" style="margin:6px 0 0;text-align:center">Kar, örme fire, boya fire, vade ve aylık vade kalır; diğerleri silinir. Silinen hesap Geçmiş'te durur.</p>
+    <div class="sonucizgara iki">
+      <div><small>Ham kumaş</small><b id="sHam">–</b></div>
+      <div><small>Boyalı kumaş</small><b id="sBoyali">–</b></div>
+      <div><small>Kar + vade</small><b id="sKar">–</b></div>
+      <div><small>Satış $ / €</small><b id="sDoviz">–</b></div>
+    </div>
+    <div class="not"><span>Metre fiyatı için</span><b id="sOlcu">–</b></div>
+    <div class="satirx"><span class="aciklama" style="margin:0">Temizle: kar, örme fire, boya fire, vade ve aylık vade kalır; silinen hesap Geçmiş'te durur.</span><button class="kucukbtn" id="yeniBtn" type="button">Temizle</button></div>
   </section>
   </div>
 
@@ -178,16 +185,13 @@
     </div>
     <div class="buyuk"><span>1 kg'de kaç metre?</span><b id="kgMetre">–</b></div>
     <div class="not"><span>1 metre kumaş</span><b id="metreGr">–</b></div>
-    <p class="aciklama" style="margin-top:6px">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir.</p>
-    <p class="aciklama" style="margin-top:2px">Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
-  </section>
-  <section class="kart">
+    <p class="aciklama" style="margin:6px 0 0">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir. Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
+    <hr class="ara">
     <h2>Miktar Çevir</h2>
     <div class="g2">
-      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg"></div>
-      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m"></div>
+      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg yaz"></div>
+      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m yaz"></div>
     </div>
-    <p class="aciklama" style="margin-top:6px">Birine yazınca diğeri hesaplanır.</p>
   </section>
   </div>
 
@@ -196,11 +200,13 @@
   <section class="kart">
     <h2 style="display:flex;align-items:center">İplik Numara Hesabı (Numuneden) <button type="button" class="bilgi-btn" data-bilgi="bilgi-iplikno" aria-label="Nasıl hesaplanır">i</button></h2>
     <div class="bilgi-kutu" id="bilgi-iplikno"><b>Nasıl hesaplanır?</b><br>Uzunluk (m) ÷ Ağırlık (g) = Nm<br>Nm ÷ 1,69 = İplik no (Ne)<br><span>Örnek: 1 çözgü uzunluğu 6,8 cm ise 30 çözgü uzunluğu = 30 × 6,8 = 204 cm = 2,04 m. Bu uzunluk 30 ipliğin toplam ağırlığına bölünür, çıkan sonuç 1,69'a bölünerek iplik numarası bulunur.</span></div>
+    <details class="adim-detay"><summary>Ölçüm adımları</summary>
     <ol class="adimlar">
       <li>Numune kumaştan aynı yönde, eşit uzunlukta iplikler sök (örn. 30 adet). İplik sayısını terazinin hassasiyetine göre belirle; sayı arttıkça bulunan numara doğruya yaklaşır.</li>
       <li>Bir ipliğin uzunluğunu kıvrımlarını düzelterek cm cinsinden ölç.</li>
       <li>Söktüğün ipliklerin hepsini birlikte hassas terazide tart, ağırlığı gram olarak yaz.</li>
     </ol>
+    </details>
     <div class="g3">
       <div><label for="cAdet">İplik adedi</label><input id="cAdet" inputmode="decimal" value="30"></div>
       <div><label for="cUzunluk">Ortalama iplik uzunluğu (cm)</label><input id="cUzunluk" inputmode="decimal" placeholder="6,8"></div>
@@ -215,15 +221,12 @@
   </section>
   <section class="kart">
     <h2>İplik Numara Dönüşümü</h2>
-    <p class="aciklama">Bildiğin numarayı yaz, diğer sistemlerdeki karşılığı çıksın.</p>
     <div class="g2">
       <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
       <div><label for="dDeger">Numara</label><input id="dDeger" inputmode="decimal" placeholder="Örn: 30"></div>
     </div>
     <div class="sonucizgara" id="cSonuc2"></div>
-  </section>
-  <section class="kart">
-    <details>
+    <details style="margin-top:6px">
       <summary>Kısaltmalar ne demek?</summary>
       <table>
         <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
@@ -237,7 +240,6 @@
   </div>
   <!-- ===== HESAPLAMA SEKMESİ ===== -->
   <div class="sekme" id="sekme-hesaplama">
-  <p class="aciklama" style="margin:2px 4px 8px">Kullanmak istediğin hesaba dokun, açılsın.</p>
   <details class="kart hesapkart">
     <summary><span>Numuneden Kumaş Gramajı <button type="button" class="bilgi-btn" data-bilgi="bilgi-numune" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-numune"><b>Nasıl hesaplanır?</b><br>Gramaj = Ağırlık (g) × 10.000 ÷ (En × Boy)<br><span>Numunenin alanı cm² olarak bulunur, 1 m² = 10.000 cm² olduğu için ağırlık 10.000 ile çarpılıp bu alana bölünür.<br>Örnek: 15 × 10 cm numune 2,64 g → 2,64 × 10.000 ÷ 150 = 176 g/m²</span></div>
