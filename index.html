@@ -84,6 +84,10 @@
   .hesapkart[open] summary::after{transform:rotate(-135deg)}
   .hesapkart[open] summary{border-bottom:1px solid var(--c);margin-bottom:8px}
   .hesapkart[open]{padding-bottom:12px}
+  .bilgi-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--y);background:#fff;color:var(--y);font:italic 700 12px Georgia,serif;padding:0;vertical-align:2px}
+  .bilgi-kutu{display:none;background:#f3f7ee;border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
+  .bilgi-kutu span{color:var(--g);font-size:12.5px}
+  .bilgi-kutu.acik{display:block}
   .sonucizgara small{white-space:nowrap}
   .yenihesap{width:100%;margin-top:10px;border:1.5px dashed var(--ay);background:#f6faf2;color:var(--y);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
@@ -216,7 +220,8 @@
   <div class="sekme" id="sekme-hesaplama">
   <p class="aciklama" style="margin:2px 4px 8px">Kullanmak istediğin hesaba dokun, açılsın.</p>
   <details class="kart hesapkart">
-    <summary><span>Numuneden Kumaş Gramajı</span></summary>
+    <summary><span>Numuneden Kumaş Gramajı <button type="button" class="bilgi-btn" data-bilgi="bilgi-numune" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-numune"><b>Nasıl hesaplanır?</b><br>Gramaj = Ağırlık (g) × 10.000 ÷ (En × Boy)<br><span>Numunenin alanı cm² olarak bulunur, 1 m² = 10.000 cm² olduğu için ağırlık 10.000 ile çarpılıp bu alana bölünür.<br>Örnek: 15 × 10 cm numune 2,64 g → 2,64 × 10.000 ÷ 150 = 176 g/m²</span></div>
     <p class="aciklama">Kesip tarttığın numuneden gramajı (g/m²) bulur.</p>
     <div class="g3" id="nmDikdortgen">
       <div><label for="nmEn">Numune eni (cm)</label><input id="nmEn" inputmode="decimal" placeholder="10"></div>
@@ -619,6 +624,15 @@
     el("olcuKg").value = ""; el("olcuMt").value = "";
     hesapla(); el("kaydirma").scrollTop = 0;
     bildir("Temizlendi · önceki hesap Geçmiş'te");
+  });
+  // ---- "i" bilgi butonları: hesabın nasıl yapıldığını gösterir ----
+  Array.prototype.forEach.call(document.querySelectorAll(".bilgi-btn"), function(b){
+    b.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      var kart = b.closest("details"), kutu = el(b.getAttribute("data-bilgi"));
+      if(kart && !kart.open){ kart.open = true; kutu.classList.add("acik"); }
+      else kutu.classList.toggle("acik");
+    });
   });
   // ---- Numuneden kumaş gramajı ----
   function numuneHesapla(){
