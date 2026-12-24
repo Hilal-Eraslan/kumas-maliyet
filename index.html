@@ -254,11 +254,11 @@
   </details>
   <details class="kart hesapkart">
     <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği = 1 inç'teki iğne sayısı<br><span>Aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
-    <p class="aciklama">İğne plakasında 1 inç (2,54 cm) mesafedeki iğneleri say ve yaz.</p>
-    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 120" role="img" aria-label="1 inç mesafedeki iğneler"></svg>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği = kumaşta 1 inç'teki ilmek sayısı<br><span>Makine inceliği, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Bir ilmeği bir iğne oluşturduğu için kumaşta 1 inç'te saydığın ilmek sayısı iğne sayısını verir.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
+    <p class="aciklama">Kumaşta 1 inç (2,54 cm) mesafedeki ilmekleri (ilmek çubuklarını) say ve yaz.</p>
+    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 120" role="img" aria-label="Kumaşta 1 inç mesafedeki ilmekler"></svg>
     <div class="g2">
-      <div><label for="miIgne">Sayılan iğne sayısı</label><input id="miIgne" inputmode="decimal" value="28"></div>
+      <div><label for="miIgne">Sayılan ilmek sayısı</label><input id="miIgne" inputmode="decimal" value="28"></div>
       <div><label for="miUzunluk">1 inç (cm) · sabit</label><input id="miUzunluk" class="pasif" value="2,54" readonly tabindex="-1"></div>
     </div>
     <div class="buyuk"><span>Makine inceliği</span><b id="miSonuc">–</b></div>
@@ -722,22 +722,25 @@
     var igne = sayi(el("miIgne").value), cm = sayi(el("miUzunluk").value);
     var e = (igne > 0 && cm > 0) ? igne / (cm / 2.54) : 0;
     el("miSonuc").textContent = e ? bicim2.format(e).replace(/,00$/, "") + " E / G" : "–";
-    el("miNot").textContent = e ? "1 inç'te " + bicim2.format(e).replace(/,00$/, "") + " iğne. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
+    el("miNot").textContent = e ? "1 inç'te " + bicim2.format(e).replace(/,00$/, "") + " ilmek. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
     // görsel: 1 inç cetvel ve iğneler
     var svg = el("incelikSvg"); svg.innerHTML = "";
     var x0 = 30, x1 = 310, n = Math.max(1, Math.min(Math.round(e) || 0, 60));
     svg.appendChild(svgEl("rect", {x:16, y:22, width:308, height:46, rx:6, fill:"#e6f0de", stroke:"#375623", "stroke-width":1.5}));
-    svg.appendChild(svgEl("text", {x:170, y:16, "text-anchor":"middle", "font-size":11, fill:"#6b7563", "font-family":"Arial"}, "İğne plakası (üstten)"));
-    for(var i = 0; i < n; i++){
-      var x = x0 + (x1 - x0) * (n === 1 ? 0.5 : i / (n - 1));
-      svg.appendChild(svgEl("line", {x1:x, y1:30, x2:x, y2:60, stroke:"#375623", "stroke-width": n > 40 ? 1.5 : 2.5, "stroke-linecap":"round"}));
-      svg.appendChild(svgEl("circle", {cx:x, cy:30, r: n > 40 ? 1.5 : 2.5, fill:"#375623"}));
+    svg.appendChild(svgEl("text", {x:170, y:16, "text-anchor":"middle", "font-size":11, fill:"#6b7563", "font-family":"Arial"}, "Kumaş (ön yüz) – ilmek çubukları"));
+    var adimX = (x1 - x0) / Math.max(n, 1), gen = Math.max(adimX * 0.42, 1.2), kal = n > 40 ? 1 : 1.8;
+    for(var sira = 0; sira < 3; sira++){
+      for(var i = 0; i < n; i++){
+        var cx = x0 + adimX * (i + 0.5), yt = 28 + sira * 13;
+        svg.appendChild(svgEl("path", {d:"M" + (cx - gen) + " " + (yt + 2) + " L" + cx + " " + (yt + 12) + " L" + (cx + gen) + " " + (yt + 2),
+          fill:"none", stroke:"#375623", "stroke-width":kal, "stroke-linecap":"round", "stroke-linejoin":"round"}));
+      }
     }
     svg.appendChild(svgEl("line", {x1:x0, y1:86, x2:x1, y2:86, stroke:"#1d2a14", "stroke-width":1.5}));
     svg.appendChild(svgEl("line", {x1:x0, y1:80, x2:x0, y2:92, stroke:"#1d2a14", "stroke-width":1.5}));
     svg.appendChild(svgEl("line", {x1:x1, y1:80, x2:x1, y2:92, stroke:"#1d2a14", "stroke-width":1.5}));
     svg.appendChild(svgEl("text", {x:170, y:108, "text-anchor":"middle", "font-size":12, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"},
-      "1 inç = 2,54 cm → " + (e ? Math.round(e) + " iğne" : "?")));
+      "1 inç = 2,54 cm → " + (e ? Math.round(e) + " ilmek" : "?")));
   }
   ["miIgne","miUzunluk"].forEach(function(a){ el(a).addEventListener("input", incelikHesapla); });
   incelikHesapla();
