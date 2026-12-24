@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
-<meta name="theme-color" content="#15171c">
+<meta name="theme-color" content="#375623">
 <meta name="description" content="Kumaş maliyet hesaplama uygulaması">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -24,20 +24,19 @@
   header button{background:#fff;color:var(--y);border:0;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2)}
   header button:active{background:#e3eedb}
   main{flex:1 1 auto;overflow-y:auto;background:var(--z);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .icerik{max-width:560px;margin:0 auto;padding:6px 6px 12px}
+  .icerik{max-width:560px;margin:0 auto;padding:8px 8px 16px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
   .kurbilgi b{color:#1d2a14}
   .kurbilgi.manuel b{color:#b26a00}
   .linkbtn{background:#eef5e8;border:0;border-radius:7px;color:var(--y);font-weight:700;font-size:12px;padding:6px 8px;white-space:nowrap}
   .sekme{display:none}.sekme.aktif{display:block}
-  .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:9px;padding:8px 11px;margin-top:6px;font-size:14.5px}
-  .buyuk b{font-size:18px}
-  .sonucizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
-  .sonucizgara.iki{grid-template-columns:1fr 1fr;margin-top:0}
-  .sonucizgara div{background:#eef5e8;border-radius:8px;padding:5px 4px;text-align:center}
+  .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+  .buyuk b{font-size:20px}
+  .sonucizgara{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .sonucizgara div{background:#eef5e8;border-radius:8px;padding:6px 4px;text-align:center}
   .sonucizgara small{display:block;font-size:11px;color:var(--g);font-weight:700}
-  .sonucizgara b{font-size:14.5px}
+  .sonucizgara b{font-size:15px}
   .aciklama{font-size:12px;color:var(--g);margin:0 0 6px}
   details{font-size:12.5px;color:var(--g)}details summary{font-weight:700;color:var(--y);padding:4px 0}
   details table{width:100%;border-collapse:collapse;margin-top:4px}details td{padding:3px 2px;border-bottom:1px solid var(--c);vertical-align:top}
@@ -50,13 +49,12 @@
   /* iPhone ana ekran uygulaması: iOS üst kenarda içeriği bulanıklaştırıyor, alta da boş şerit bırakıyor */
   body.ios .ust{height:calc(env(safe-area-inset-top) + 20px)}
   body.ios .sekmeler{padding-bottom:4px}
-  .kart{background:#fff;border-radius:11px;padding:9px 10px;margin-bottom:6px}
-  .kart h2{margin:0 0 5px;font-size:11.5px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
+  .kart{background:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
+  .kart h2{margin:0 0 6px;font-size:12px;color:var(--y);text-transform:uppercase;letter-spacing:.5px}
   .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-  label{display:block;font-size:11px;line-height:1.2;color:var(--g);margin:0 0 2px;font-weight:600}
-  .g2,.g3,.g4{align-items:end}
-  input,select{width:100%;font-size:16px;padding:6px 5px;border:1px solid var(--c);border-radius:8px;background:var(--k);
+  label{display:block;font-size:11px;color:var(--g);margin:0 0 2px;font-weight:600;white-space:nowrap}
+  input,select{width:100%;font-size:16px;padding:7px 6px;border:1px solid var(--c);border-radius:8px;background:var(--k);
     color:inherit;outline:none;-webkit-appearance:none;appearance:none;text-align:center}
   input:focus,select:focus{border-color:var(--y)}
   input.yazi{background:#fff;text-align:left}
@@ -70,6 +68,7 @@
   .satir{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--c);font-size:14px}
   .satir:last-child{border:0}.satir span{color:var(--g)}
   .alt{flex:0 0 auto;z-index:20}
+  #sonucCubuk{background:#fff;color:#1d2a14;padding:7px 12px;border-top:1px solid var(--c);box-shadow:0 -2px 8px rgba(0,0,0,.06)}
   .alt-ic{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
   .alt-ic .bl{flex:1}
   .alt small{display:block;font-size:11px;color:var(--g);font-weight:600}
@@ -79,7 +78,7 @@
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
   .hesapkart{padding:0 12px;color:#1d2a14;font-size:15px}
-  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:14.5px;font-weight:800;color:var(--y);cursor:pointer}
+  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:800;color:var(--y);cursor:pointer}
   .hesapkart summary::-webkit-details-marker{display:none}
   .hesapkart summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
   .hesapkart[open] summary::after{transform:rotate(-135deg)}
@@ -94,12 +93,7 @@
   .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
   .adimlar{margin:4px 0 8px;padding-left:20px;font-size:13px;line-height:1.45;color:#3b4634}
   .adimlar li{margin-bottom:4px}
-  input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none;font-size:15px;padding:5px}
-  .ara{border:0;border-top:1px solid var(--c);margin:9px 0 7px}
-  .satirx{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
-  .kucukbtn{border:1.5px solid var(--c);background:#fff;color:var(--y);font-weight:700;font-size:13px;border-radius:8px;padding:6px 12px;white-space:nowrap}
-  .adim-detay{margin:0 0 6px}.adim-detay summary{font-size:12.5px}
-  .adim-detay .adimlar{margin-top:2px}
+  input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
   .sonucizgara small{white-space:nowrap}
@@ -120,83 +114,10 @@
   .bildirim{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);background:#1d2a14;color:#fff;
     padding:8px 14px;border-radius:8px;font-size:13px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
   .bildirim.goster{opacity:1}
-  /* ===================== KOYU TEMA ===================== */
-  :root{--y:#8fd16a;--ay:#a8e07f;--k:#2a2e36;--z:#15171c;--g:#9aa3b2;--c:#2f343d;--r:#ff7a6b}
-  html,body{background:#15171c}
-  body{background:#15171c;color:#e9ecf1}
-  .ust{background:#15171c}
-  header.koyu-bas{background:#15171c;border-bottom:0;color:#fff}
-  .koyu-bas{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 14px 8px;width:100%;max-width:560px;margin:0 auto}
-  .koyu-bas h1{margin:0;font-size:19px;color:#fff}
-  .chip{font-size:12px;color:#9aa3b2;background:#22252c;border-radius:8px;padding:5px 9px;white-space:nowrap}
-  main{background:#15171c}
-  .icerik{padding:0 10px 14px}
-  .kart{background:#1f2228;border:1px solid #2a2e36;border-radius:16px;padding:11px 12px;margin-bottom:9px}
-  .kart h2{color:#8fd16a;font-size:11.5px;letter-spacing:.6px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .kart h2 span{color:#9aa3b2;text-transform:none;letter-spacing:0;font-weight:600}
-  .g2,.g3,.g4{gap:7px}
-  .g2>div,.g3>div,.g4>div{background:#2a2e36;border-radius:10px;padding:5px 7px 6px 9px;border:1px solid transparent;min-width:0}
-  .g4>div label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .g2>div:focus-within,.g3>div:focus-within,.g4>div:focus-within{border-color:#8fd16a}
-  .g2>div label,.g3>div label,.g4>div label{color:#9aa3b2;font-size:10.5px;margin:0;font-weight:600}
-  .g2>div input,.g3>div input,.g4>div input,.g2>div select,.g3>div select,.g4>div select{background:transparent;border:0;padding:1px 0 0;text-align:left;color:#fff;font-size:16px;font-weight:600;border-radius:0}
-  .g3>div:has(input.pasif),.g4>div:has(input.pasif),.g2>div:has(input.pasif){background:#1a1d22;border:1px dashed #3a3f49}
-  .g2>div input.pasif,.g3>div input.pasif,.g4>div input.pasif{background:transparent;border:0;color:#9aa3b2;padding:1px 0 0;font-size:15px}
-  input,select{background:#2a2e36;border:1px solid transparent;color:#fff;border-radius:10px}
-  input:focus,select:focus{border-color:#8fd16a}
-  input.yazi{background:#2a2e36;color:#fff}
-  input::placeholder{color:#6b7280}
-  select option{background:#2a2e36;color:#fff}
-  .ib{gap:5px}
-  .ib.bas label{color:#9aa3b2}
-  .ib input,.ib select{padding:8px 6px;font-weight:600}
-  .not{color:#9aa3b2}.not b{color:#fff}
-  .aciklama{color:#9aa3b2}
-  .ekle{color:#8fd16a}
-  .sil{color:#ff7a6b}
-  .linkbtn{background:#2a2e36;color:#a8e07f}
-  .linkbtn.sil-hepsi{color:#ff9d91;background:#3a2422;text-transform:none;letter-spacing:0}
-  .kurbilgi{color:#9aa3b2}.kurbilgi b{color:#fff}.kurbilgi.manuel b{color:#ffb454}
-  .buyuk{background:linear-gradient(135deg,#2b3a22,#223019);border:1px solid #3d5a2b;color:#cfe8bd;border-radius:12px}
-  .buyuk b{color:#a8e07f}
-  .sonucizgara div{background:#2a2e36}
-  .sonucizgara small{color:#9aa3b2}.sonucizgara b{color:#fff}
-  .ara{border-top-color:#2f343d}
-  .uyari{color:#ff7a6b!important}
-  .sonuc-kart{background:linear-gradient(135deg,#2b3a22,#1c2618);border-color:#3d5a2b}
-  .sonuc-buyuk{font-size:34px;font-weight:800;color:#a8e07f;line-height:1.1;font-variant-numeric:tabular-nums;margin:-2px 0 2px}
-  .sonuc-satir{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;color:#b7bfcb}
-  .sonuc-satir b{color:#fff;white-space:nowrap}
-  .sonuc-btn{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
-  .sonuc-btn button{border:0;border-radius:10px;padding:10px;font-weight:700;font-size:13.5px;background:#8fd16a;color:#15171c}
-  .sonuc-btn button.o{background:transparent;color:#e9ecf1;box-shadow:inset 0 0 0 1.5px #3a3f49}
-  .sonuc-btn button:active{opacity:.75}
-  .alt{background:#1b1d22}
-  .sekmeler{background:#1b1d22;border-top:1px solid #2a2e36}
-  .alt .sekmeler button{color:#7d8594;border-radius:10px}
-  .alt .sekmeler button.aktif{color:#a8e07f;background:#262a31}
-  .hesapkart{background:#1f2228;color:#e9ecf1}
-  .hesapkart > summary{color:#e9ecf1}
-  .hesapkart > summary::after{border-color:#8fd16a}
-  .hesapkart[open] > summary{border-bottom-color:#2f343d}
-  .hesapkart p{color:#cdd3dc}
-  .bilgi-btn{background:transparent;border-color:#8fd16a;color:#8fd16a}
-  .bilgi-kutu{background:#262a31;border-left-color:#8fd16a;color:#e9ecf1}
-  .bilgi-kutu span{color:#aab2bf}
-  .secim{background:#2a2e36}.secim button{color:#9aa3b2}.secim button.aktif{background:#3d434e;color:#fff;box-shadow:none}
-  .gorsel{background:#f3f5f0;border-color:#2f343d}
-  .adimlar{color:#cdd3dc}
-  details{color:#aab2bf}details summary{color:#a8e07f}
-  details td{border-bottom-color:#2f343d;color:#cdd3dc}details td b{color:#fff}
-  .kayit{border-bottom-color:#2f343d}.kayit .ad{color:#fff}.kayit .alt-yazi{color:#9aa3b2}.kayit .fiyat{color:#a8e07f}
-  .kayit .ac{background:#2a2e36;color:#a8e07f}.kayit .kaldir{background:#3a2422;color:#ff9d91}
-  .gun{color:#8fd16a}.bos{color:#9aa3b2}
-  .bildirim{background:#e9ecf1;color:#15171c;top:auto;bottom:calc(env(safe-area-inset-bottom) + 80px)}
 </style>
 </head>
 <body>
 <div class="ust"></div>
-<header class="koyu-bas"><h1>Kumaş Maliyet</h1><span class="chip" id="ustKur">TCMB</span></header>
 <main id="kaydirma"><div class="icerik">
   <input id="ad" type="hidden">
 
@@ -213,10 +134,11 @@
 
   <section class="kart">
     <h2>İplik</h2>
-    <div style="margin-bottom:6px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
+    <div style="margin-bottom:8px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
     <div class="ib bas"><label>İplik</label><label>%</label><label>Döviz</label><label>Fiyat</label><span></span></div>
     <div id="iplikler"></div>
-    <div class="not" style="align-items:center;margin-top:2px"><button class="ekle" id="iplikEkle">+ İplik ekle</button><span>Toplam <b id="toplamOran">–</b> · <b id="toplamIplik">–</b>/kg</span></div>
+    <button class="ekle" id="iplikEkle">+ İplik ekle</button>
+    <div class="not"><span>Toplam: <b id="toplamOran">–</b></span><span>İplik maliyeti: <b id="toplamIplik">–</b>/kg</span></div>
   </section>
 
   <section class="kart">
@@ -234,14 +156,15 @@
     </div>
   </section>
 
-  <section class="kart sonuc-kart" id="sonucCubuk">
-    <h2>Kar dahil satış <span>₺/kg</span></h2>
-    <div class="sonuc-buyuk" id="aSatis">–</div>
-    <div class="sonuc-satir"><span>Metre <b id="aMetre">–</b></span><span>$ / € <b id="sDoviz">–</b></span></div>
-    <div class="sonuc-satir"><span>Ham <b id="sHam">–</b></span><span>Boyalı <b id="sBoyali">–</b></span></div>
-    <div class="sonuc-satir"><span>Kar + vade <b id="sKar">–</b></span><span><b id="sOlcu">–</b></span></div>
-    <div class="sonuc-btn"><button id="kaydetBtn" type="button">Kaydet</button><button id="paylasBtn" type="button" class="o">Paylaş</button><button id="yeniBtn" type="button" class="o">Temizle</button></div>
-    <p class="aciklama" style="margin:8px 0 0">Temizle: kar, örme fire, boya fire, vade ve aylık vade kalır; silinen hesap Geçmiş'te durur.</p>
+  <section class="kart">
+    <h2>Sonuç (kg)</h2>
+    <div class="satir"><span>Ham kumaş</span><b id="sHam">–</b></div>
+    <div class="satir"><span>Boyalı kumaş</span><b id="sBoyali">–</b></div>
+    <div class="satir"><span>Kar + vade</span><b id="sKar">–</b></div>
+    <div class="satir"><span>Satış $ / €</span><b id="sDoviz">–</b></div>
+    <div class="satir"><span>Metre fiyatı için</span><b id="sOlcu" style="font-weight:600">–</b></div>
+    <button class="yenihesap" id="yeniBtn" type="button">Temizle</button>
+    <p class="aciklama" style="margin:6px 0 0;text-align:center">Kar, örme fire, boya fire, vade ve aylık vade kalır; diğerleri silinir. Silinen hesap Geçmiş'te durur.</p>
   </section>
   </div>
 
@@ -255,13 +178,16 @@
     </div>
     <div class="buyuk"><span>1 kg'de kaç metre?</span><b id="kgMetre">–</b></div>
     <div class="not"><span>1 metre kumaş</span><b id="metreGr">–</b></div>
-    <p class="aciklama" style="margin:6px 0 0">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir. Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
-    <hr class="ara">
+    <p class="aciklama" style="margin-top:6px">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir.</p>
+    <p class="aciklama" style="margin-top:2px">Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
+  </section>
+  <section class="kart">
     <h2>Miktar Çevir</h2>
     <div class="g2">
-      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg yaz"></div>
-      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m yaz"></div>
+      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg"></div>
+      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m"></div>
     </div>
+    <p class="aciklama" style="margin-top:6px">Birine yazınca diğeri hesaplanır.</p>
   </section>
   </div>
 
@@ -270,13 +196,11 @@
   <section class="kart">
     <h2 style="display:flex;align-items:center">İplik Numara Hesabı (Numuneden) <button type="button" class="bilgi-btn" data-bilgi="bilgi-iplikno" aria-label="Nasıl hesaplanır">i</button></h2>
     <div class="bilgi-kutu" id="bilgi-iplikno"><b>Nasıl hesaplanır?</b><br>Uzunluk (m) ÷ Ağırlık (g) = Nm<br>Nm ÷ 1,69 = İplik no (Ne)<br><span>Örnek: 1 çözgü uzunluğu 6,8 cm ise 30 çözgü uzunluğu = 30 × 6,8 = 204 cm = 2,04 m. Bu uzunluk 30 ipliğin toplam ağırlığına bölünür, çıkan sonuç 1,69'a bölünerek iplik numarası bulunur.</span></div>
-    <details class="adim-detay"><summary>Ölçüm adımları</summary>
     <ol class="adimlar">
       <li>Numune kumaştan aynı yönde, eşit uzunlukta iplikler sök (örn. 30 adet). İplik sayısını terazinin hassasiyetine göre belirle; sayı arttıkça bulunan numara doğruya yaklaşır.</li>
       <li>Bir ipliğin uzunluğunu kıvrımlarını düzelterek cm cinsinden ölç.</li>
       <li>Söktüğün ipliklerin hepsini birlikte hassas terazide tart, ağırlığı gram olarak yaz.</li>
     </ol>
-    </details>
     <div class="g3">
       <div><label for="cAdet">İplik adedi</label><input id="cAdet" inputmode="decimal" value="30"></div>
       <div><label for="cUzunluk">Ortalama iplik uzunluğu (cm)</label><input id="cUzunluk" inputmode="decimal" placeholder="6,8"></div>
@@ -291,12 +215,15 @@
   </section>
   <section class="kart">
     <h2>İplik Numara Dönüşümü</h2>
+    <p class="aciklama">Bildiğin numarayı yaz, diğer sistemlerdeki karşılığı çıksın.</p>
     <div class="g2">
       <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
       <div><label for="dDeger">Numara</label><input id="dDeger" inputmode="decimal" placeholder="Örn: 30"></div>
     </div>
     <div class="sonucizgara" id="cSonuc2"></div>
-    <details style="margin-top:6px">
+  </section>
+  <section class="kart">
+    <details>
       <summary>Kısaltmalar ne demek?</summary>
       <table>
         <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
@@ -310,6 +237,7 @@
   </div>
   <!-- ===== HESAPLAMA SEKMESİ ===== -->
   <div class="sekme" id="sekme-hesaplama">
+  <p class="aciklama" style="margin:2px 4px 8px">Kullanmak istediğin hesaba dokun, açılsın.</p>
   <details class="kart hesapkart">
     <summary><span>Numuneden Kumaş Gramajı <button type="button" class="bilgi-btn" data-bilgi="bilgi-numune" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-numune"><b>Nasıl hesaplanır?</b><br>Gramaj = Ağırlık (g) × 10.000 ÷ (En × Boy)<br><span>Numunenin alanı cm² olarak bulunur, 1 m² = 10.000 cm² olduğu için ağırlık 10.000 ile çarpılıp bu alana bölünür.<br>Örnek: 15 × 10 cm numune 2,64 g → 2,64 × 10.000 ÷ 150 = 176 g/m²</span></div>
@@ -376,25 +304,25 @@
     <p><b>İplik cinsi ve numarası:</b> Her iplik her makinede çalışmaya uygun değildir; makinenin inceliğine uygun iplik numarası seçilmelidir. İplik kalınlaştıkça kumaş eni belli oranda artar; ince iplikte ilmek boyu küçültülmesi gerektiğinden kumaş eni belli oranda daralır.</p>
   </details>
   </div>
-  <!-- ===== GEÇMİŞ SEKMESİ ===== -->
-  <div class="sekme" id="sekme-gecmis">
-  <section class="kart">
-    <h2>Geçmiş hesaplar <button id="temizleBtn" type="button" class="linkbtn sil-hepsi">Tümünü sil</button></h2>
-    <div id="kayitListe"></div>
-  </section>
-  </div>
 </div></main>
 
 <div class="alt">
+  <div id="sonucCubuk"><div class="alt-ic">
+    <div class="bl"><small>Satış (kg)</small><span class="d" id="aSatis">–</span></div>
+    <div class="bl"><small>Metre</small><span class="d2" id="aMetre">–</span></div>
+    <button id="kaydetBtn">Kaydet</button><button id="paylasBtn" class="s">Paylaş</button>
+  </div></div>
   <nav class="sekmeler">
     <button class="aktif" data-sekme="maliyet"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span>Maliyet</button>
     <button data-sekme="olcu"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5 15.5 3 21 8.5 8.5 21z"/><path d="M7 11.5l2 2M10 8.5l1.5 1.5M13 5.5l2 2M7.5 14.5 9 16M4.5 17.5 6 19"/></svg></span>En / Gramaj</button>
     <button data-sekme="cevrim"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M14 4.5 17.5 8 14 11.5"/><path d="M20 16H7"/><path d="M10 12.5 6.5 16l3.5 3.5"/></svg></span>Çevrim</button>
     <button data-sekme="hesaplama"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11l2.5 13H4z"/><circle cx="12" cy="4.5" r="2"/><path d="M9 14h6"/></svg></span>Hesaplama</button>
-    <button id="kayitlarBtn" data-sekme="gecmis" type="button"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Geçmiş</button>
+    <button id="kayitlarBtn" type="button"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Geçmiş</button>
   </nav>
 </div>
 
+<div class="perde" id="perde"></div>
+<div class="cekmece" id="cekmece"><h3>Geçmiş <span><button id="temizleBtn" style="color:var(--r)">Tümünü sil</button> <button id="kapatBtn">Kapat</button></span></h3><div id="kayitListe"></div></div>
 <div class="bildirim" id="bildirim"></div>
 
 <script>
@@ -519,7 +447,6 @@
     kurGoster();
   }
   function kurGoster(){
-    el("ustKur").textContent = kurMod === "oto" ? (tcmb ? "TCMB " + tcmb.tarih : "TCMB…") : "Manuel kur";
     var kutu = el("kurBilgiKutu"), b = el("kurBtn");
     if(kurMod === "oto"){
       kutu.className = "kurbilgi";
@@ -652,8 +579,8 @@
       kutu.appendChild(d);
     });
   }
-  function cekmeceAc(){ kayitlariGoster(); sekmeAc("gecmis"); }
-  function cekmeceKapat(){ sekmeAc("maliyet"); }
+  function cekmeceAc(){ kayitlariGoster(); el("perde").classList.add("acik"); el("cekmece").classList.add("acik"); }
+  function cekmeceKapat(){ el("perde").classList.remove("acik"); el("cekmece").classList.remove("acik"); }
 
   function kaydet(){
     var ad = prompt("Bu hesaplamaya bir ad ver:", otoAd(durumAl()));
@@ -699,13 +626,14 @@
   });
 
   // ---- Sekmeler ----
-  function sekmeAc(ad){
-    Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button[data-sekme]"), function(x){ x.classList.toggle("aktif", x.getAttribute("data-sekme") === ad); });
-    Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function(x){ x.classList.toggle("aktif", x.id === "sekme-" + ad); });
-    el("kaydirma").scrollTop = 0;
-  }
   Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button[data-sekme]"), function(b){
-    b.addEventListener("click", function(){ sekmeAc(b.getAttribute("data-sekme")); });
+    b.addEventListener("click", function(){
+      var ad = b.getAttribute("data-sekme");
+      Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button[data-sekme]"), function(x){ x.classList.toggle("aktif", x === b); });
+      Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function(x){ x.classList.toggle("aktif", x.id === "sekme-" + ad); });
+      el("sonucCubuk").style.display = ad === "maliyet" ? "" : "none";
+      el("kaydirma").scrollTop = 0;
+    });
   });
 
   // ---- Miktar çevir (kg <-> metre) ----
@@ -755,11 +683,13 @@
   });
   el("kaydetBtn").addEventListener("click", kaydet);
   el("paylasBtn").addEventListener("click", paylas);
-  el("kayitlarBtn").addEventListener("click", function(){ clearTimeout(otoZaman); gecmiseYaz(); kayitlariGoster(); });
+  el("kayitlarBtn").addEventListener("click", function(){ clearTimeout(otoZaman); gecmiseYaz(); cekmeceAc(); });
+  el("kapatBtn").addEventListener("click", cekmeceKapat);
   el("temizleBtn").addEventListener("click", function(){
     if(!confirm("Tüm geçmiş silinsin mi? Bu geri alınamaz.")) return;
     yaz(ANAHTAR_KAYIT, []); kayitlariGoster();
   });
+  el("perde").addEventListener("click", cekmeceKapat);
   // Temizle: kar, örme fire, boya fire, vade ve aylık vade dışındaki her şeyi siler (kur TCMB'den gelmeye devam eder)
   el("yeniBtn").addEventListener("click", function(){
     clearTimeout(otoZaman); gecmiseYaz();            // önceki hesap geçmişte kalsın
