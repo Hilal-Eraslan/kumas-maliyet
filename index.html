@@ -165,12 +165,13 @@
   <section class="kart">
     <h2>Kumaş Eni ve Gramajı</h2>
     <div class="g2">
-      <div><label for="en">Kumaş eni (m)</label><input id="en" inputmode="decimal"></div>
+      <div><label for="en">Kumaş eni (m)</label><input id="en" inputmode="decimal" placeholder="1,80"></div>
       <div><label for="gramaj">Kumaş gramajı (gr/m²)</label><input id="gramaj" inputmode="decimal"></div>
     </div>
     <div class="buyuk"><span>1 kg'de kaç metre?</span><b id="kgMetre">–</b></div>
     <div class="not"><span>1 metre kumaş</span><b id="metreGr">–</b></div>
-    <p class="aciklama" style="margin-top:6px">Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
+    <p class="aciklama" style="margin-top:6px">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir.</p>
+    <p class="aciklama" style="margin-top:2px">Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
   </section>
   <section class="kart">
     <h2>Miktar Çevir</h2>
@@ -209,9 +210,9 @@
       <table>
         <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
         <tr><td><b>Ne</b></td><td>İngiliz pamuk numarası: 1 libredeki 768 m'lik çile sayısı</td></tr>
-        <tr><td><b>Tex</b></td><td>1000 metrenin gram ağırlığı</td></tr>
-        <tr><td><b>Dtex</b></td><td>10.000 metrenin gram ağırlığı</td></tr>
-        <tr><td><b>Denye</b></td><td>9000 metrenin gram ağırlığı</td></tr>
+        <tr><td><b>Tex</b></td><td>1000 metre ipliğin gram cinsinden ağırlığı</td></tr>
+        <tr><td><b>dTex</b></td><td>10.000 metre ipliğin gram cinsinden ağırlığı</td></tr>
+        <tr><td><b>Denye</b></td><td>9000 metre ipliğin gram cinsinden ağırlığı</td></tr>
       </table>
     </details>
   </section>
@@ -577,7 +578,7 @@
     {k:"Ne",    ad:"Ne (pamuk)",       nmden:function(nm){ return nm * LIBRE / (840*YARDA); }, nmye:function(x){ return x * (840*YARDA) / LIBRE; }},
     {k:"Nm",    ad:"Nm (metrik)",      nmden:function(nm){ return nm; },                       nmye:function(x){ return x; }},
     {k:"Tex",   ad:"Tex",              nmden:function(nm){ return 1000 / nm; },                nmye:function(x){ return 1000 / x; }},
-    {k:"Dtex",  ad:"Dtex",             nmden:function(nm){ return 10000 / nm; },               nmye:function(x){ return 10000 / x; }},
+    {k:"dTex",  ad:"dTex",             nmden:function(nm){ return 10000 / nm; },               nmye:function(x){ return 10000 / x; }},
     {k:"Denye", ad:"Denye",            nmden:function(nm){ return 9000 / nm; },                nmye:function(x){ return 9000 / x; }}
   ];
   SISTEMLER.forEach(function(x){ var o = document.createElement("option"); o.value = x.k; o.textContent = x.ad; el("dSistem").appendChild(o); });
