@@ -309,6 +309,24 @@
   </details>
 
   <details class="kart hesapkart" data-grup="makine">
+    <summary><span>Makine Çapı (Pus) Hesabı <button type="button" class="bilgi-btn" data-bilgi="bilgi-pus" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-pus"><b>Nasıl hesaplanır?</b><br>Pus = Açık en (cm) × 1 cm'deki ilmek çubuğu sayısı ÷ (3,1416 × Fayn)<br><span>Tüp kumaşta tüp eni 2 ile çarpılır.<br>Açık en ile 1 cm'deki ilmek çubuğu sayısının çarpımı kumaştaki toplam ilmek çubuğu sayısını, yani yaklaşık toplam iğne sayısını verir. Bu sayı 3,1416 × fayn'a bölünerek makine çapı (pus) bulunur.<br>Elastanlı, ribana, interlok veya terbiye işlemi görmüş kumaşlarda bu değer gerçek makine çapından farklı çıkabilir; sonuç ön tahmindir.</span></div>
+    <p class="aciklama">Kumaşın enini, 1 cm'deki ilmek çubuğu sayısını ve makine inceliğini (fayn) yaz; yaklaşık makine çapı (pus) bulunur.</p>
+    <div class="secim" id="pusTip">
+      <button type="button" class="aktif" data-tip="1">Açık en</button>
+      <button type="button" data-tip="2">Tüp kumaş</button>
+    </div>
+    <div class="g2">
+      <div><label for="pusEn" id="pusEnEtiket">Açık en (cm)</label><input id="pusEn" inputmode="decimal" value="180"></div>
+      <div><label for="pusIlmek">1 cm'deki ilmek çubuğu</label><input id="pusIlmek" inputmode="decimal" value="11"></div>
+      <div><label for="pusPi">π · sabit</label><input id="pusPi" class="pasif" value="3,1416" readonly tabindex="-1"></div>
+      <div><label for="pusE">Makine inceliği (fayn)</label><input id="pusE" inputmode="decimal" value="28"></div>
+    </div>
+    <div class="buyuk"><span>Makine çapı (yaklaşık)</span><b id="pusSonuc">–</b></div>
+    <p class="aciklama" style="margin-top:6px" id="pusNot"></p>
+  </details>
+
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine Çapı ve Kumaş Enine Etkileri</span></summary>
     <p><b>İlmek Çubuğu Sıklığı:</b> İlmek çubuk sıklığı, 1 cm’deki ilmek sayısına denir. İlmek sayısı, makine inceliği ile doğru orantılı olduğundan kumaş enini ve çekmesini etkiler. İlmeklerin boy ayarı küçültülürse 1 cm’deki ilmek sayısı artarken ilmeklerin boy ayarı büyütülürse 1 cm’deki ilmek sayısı azalır.</p>
     <p><b>İlmek Sıra Sıklığı:</b> İlmek sıra/satır sıklığı, 1 cm’deki satır sayısına denir.</p>
@@ -816,6 +834,28 @@
   });
   ["tisD","tisE"].forEach(function(a){ el(a).addEventListener("input", tisHesapla); });
   tisHesapla();
+
+  // ---- Makine çapı (pus) ----
+  var pusTip = 1;
+  function pusHesapla(){
+    var en = sayi(el("pusEn").value), il = sayi(el("pusIlmek").value), e = sayi(el("pusE").value);
+    var tam = new Intl.NumberFormat("tr-TR");
+    var cubuk = en * pusTip * il;
+    var pus = (en > 0 && il > 0 && e > 0) ? cubuk / (3.1416 * e) : 0;
+    el("pusSonuc").textContent = pus ? Math.round(pus) + " pus" : "–";
+    el("pusNot").textContent = pus ? el("pusEn").value + (pusTip === 2 ? " × 2" : "") + " × " + el("pusIlmek").value + " = " + tam.format(Math.round(cubuk)) +
+      " ilmek çubuğu (≅ iğne) · " + tam.format(Math.round(cubuk)) + " ÷ (3,1416 × " + el("pusE").value + ") = " + bicim2.format(pus) + " ≅ " + Math.round(pus) + " pus" : "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#pusTip button"), function(b){
+    b.addEventListener("click", function(){
+      pusTip = +b.getAttribute("data-tip");
+      el("pusEnEtiket").textContent = pusTip === 2 ? "Tüp eni (cm)" : "Açık en (cm)";
+      Array.prototype.forEach.call(document.querySelectorAll("#pusTip button"), function(x){ x.classList.toggle("aktif", x === b); });
+      pusHesapla();
+    });
+  });
+  ["pusEn","pusIlmek","pusE"].forEach(function(a){ el(a).addEventListener("input", pusHesapla); });
+  pusHesapla();
 
   // ---- Numuneden kumaş gramajı ----
   function numuneHesapla(){
