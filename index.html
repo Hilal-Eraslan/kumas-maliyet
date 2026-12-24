@@ -91,6 +91,8 @@
   .secim{display:grid;grid-template-columns:1fr 1fr;background:#eef1ea;border-radius:9px;padding:3px;gap:3px;margin-bottom:8px}
   .secim button{border:0;background:none;border-radius:7px;padding:8px;font-size:13px;font-weight:700;color:var(--g)}
   .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .adimlar{margin:4px 0 8px;padding-left:20px;font-size:13px;line-height:1.45;color:#3b4634}
+  .adimlar li{margin-bottom:4px}
   input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
@@ -192,13 +194,25 @@
   <!-- ===== ÇEVRİM SEKMESİ ===== -->
   <div class="sekme" id="sekme-cevrim">
   <section class="kart">
-    <h2>İplik Numara Hesaplama</h2>
-    <p class="aciklama">İpliğin uzunluğunu ve ağırlığını gir, tüm numara sistemlerinde karşılığı çıksın.</p>
-    <div class="g3" style="margin-top:0">
-      <div><label for="cUzunluk">İp uzunluğu</label><input id="cUzunluk" inputmode="decimal"></div>
-      <div><label for="cBirim">Birim</label><select id="cBirim"><option value="cm">cm</option><option value="m" selected>m</option></select></div>
-      <div><label for="cAgirlik">İp ağırlığı (gr)</label><input id="cAgirlik" inputmode="decimal"></div>
+    <h2 style="display:flex;align-items:center">İplik Numara Hesabı (Numuneden) <button type="button" class="bilgi-btn" data-bilgi="bilgi-iplikno" aria-label="Nasıl hesaplanır">i</button></h2>
+    <div class="bilgi-kutu" id="bilgi-iplikno"><b>Nasıl hesaplanır?</b><br>Uzunluk (m) ÷ Ağırlık (g) = Nm<br>Nm ÷ 1,69 = İplik no (Ne)<br><span>Örnek: 1 çözgü uzunluğu 6,8 cm ise 30 çözgü uzunluğu = 30 × 6,8 = 204 cm = 2,04 m. Bu uzunluk 30 ipliğin toplam ağırlığına bölünür, çıkan sonuç 1,69'a bölünerek iplik numarası bulunur.</span></div>
+    <ol class="adimlar">
+      <li>Numune kumaştan aynı yönde, eşit uzunlukta iplikler sök (örn. 30 adet). İplik sayısını terazinin hassasiyetine göre belirle; sayı arttıkça bulunan numara doğruya yaklaşır.</li>
+      <li>Bir ipliğin uzunluğunu kıvrımlarını düzelterek cm cinsinden ölç.</li>
+      <li>Söktüğün ipliklerin hepsini birlikte hassas terazide tart, ağırlığı gram olarak yaz.</li>
+    </ol>
+    <div class="g3">
+      <div><label for="cAdet">İplik adedi</label><input id="cAdet" inputmode="decimal" value="30"></div>
+      <div><label for="cUzunluk">1 iplik boyu (cm)</label><input id="cUzunluk" inputmode="decimal" placeholder="6,8"></div>
+      <div><label for="cAgirlik">Toplam ağırlık (g)</label><input id="cAgirlik" inputmode="decimal" placeholder="0,04"></div>
     </div>
+    <div class="g3" style="margin-top:6px">
+      <div><label for="cToplam">Toplam uzunluk (m)</label><input id="cToplam" class="pasif" readonly tabindex="-1" value="–"></div>
+      <div><label for="cNm">Nm (uzunluk ÷ ağırlık)</label><input id="cNm" class="pasif" readonly tabindex="-1" value="–"></div>
+      <div><label for="cSabit">Bölen · sabit</label><input id="cSabit" class="pasif" readonly tabindex="-1" value="1,69"></div>
+    </div>
+    <div class="buyuk"><span>İplik no (Ne)</span><b id="cNe">–</b></div>
+    <p class="aciklama" style="margin:8px 0 0">Diğer sistemlerdeki karşılığı:</p>
     <div class="sonucizgara" id="cSonuc1"></div>
   </section>
   <section class="kart">
@@ -648,15 +662,22 @@
     el(kutu).innerHTML = h;
   }
   function cevrim1(){
-    var u = sayi(el("cUzunluk").value), g = sayi(el("cAgirlik").value);
-    if(el("cBirim").value === "cm") u = u / 100;
-    numaraYaz("cSonuc1", (u > 0 && g > 0) ? u / g : 0);
+    var adet = sayi(el("cAdet").value), boy = sayi(el("cUzunluk").value), g = sayi(el("cAgirlik").value);
+    var toplam = adet * boy / 100, nm = (toplam > 0 && g > 0) ? toplam / g : 0;
+    el("cToplam").value = toplam > 0 ? bicim2.format(toplam) : "–";
+    el("cNm").value = nm ? bicim2.format(nm) : "–";
+    el("cNe").textContent = nm ? bicim2.format(nm / 1.69) : "–";
+    var h = "";
+    SISTEMLER.filter(function(x){ return x.k !== "Ne"; }).forEach(function(x){
+      h += "<div><small>" + x.k + "</small><b>" + (nm ? bicim2.format(x.nmden(nm)) : "–") + "</b></div>";
+    });
+    el("cSonuc1").innerHTML = h;
   }
   function cevrim2(){
     var v = sayi(el("dDeger").value), sis = SISTEMLER.filter(function(x){ return x.k === el("dSistem").value; })[0];
     numaraYaz("cSonuc2", v > 0 ? sis.nmye(v) : 0);
   }
-  ["cUzunluk","cAgirlik","cBirim"].forEach(function(a){ el(a).addEventListener("input", cevrim1); el(a).addEventListener("change", cevrim1); });
+  ["cAdet","cUzunluk","cAgirlik"].forEach(function(a){ el(a).addEventListener("input", cevrim1); el(a).addEventListener("change", cevrim1); });
   ["dDeger","dSistem"].forEach(function(a){ el(a).addEventListener("input", cevrim2); el(a).addEventListener("change", cevrim2); });
   cevrim1(); cevrim2();
   el("iplikEkle").addEventListener("click", function(){
