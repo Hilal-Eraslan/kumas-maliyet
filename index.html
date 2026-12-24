@@ -88,6 +88,11 @@
   .bilgi-kutu{display:none;background:#f3f7ee;border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
   .bilgi-kutu span{color:var(--g);font-size:12.5px}
   .bilgi-kutu.acik{display:block}
+  .secim{display:grid;grid-template-columns:1fr 1fr;background:#eef1ea;border-radius:9px;padding:3px;gap:3px;margin-bottom:8px}
+  .secim button{border:0;background:none;border-radius:7px;padding:8px;font-size:13px;font-weight:700;color:var(--g)}
+  .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
+  .hesapkart p{font-size:13.5px;line-height:1.5}
   .sonucizgara small{white-space:nowrap}
   .yenihesap{width:100%;margin-top:10px;border:1.5px dashed var(--ay);background:#f6faf2;color:var(--y);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
@@ -231,6 +236,55 @@
     </div>
     <div class="buyuk"><span>Gramaj</span><b id="nmGsm">–</b></div>
     <p class="aciklama" style="margin-top:8px">Hassas terazideki değeri yuvarlamadan yaz. Kumaş kenarına yakın yerden numune alma; farklı yerlerden birkaç numune alıp ortalamasına bak.</p>
+  </details>
+  <details class="kart hesapkart">
+    <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği = 1 inç'teki iğne sayısı<br><span>Aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Daha uzun bir mesafede sayım yaptıysan: incelik = iğne sayısı ÷ (ölçülen cm ÷ 2,54).<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
+    <p class="aciklama">İğne plakasında saydığın iğne sayısından makine inceliğini bulur.</p>
+    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 120" role="img" aria-label="1 inç mesafedeki iğneler"></svg>
+    <div class="g2">
+      <div><label for="miIgne">Sayılan iğne sayısı</label><input id="miIgne" inputmode="decimal" value="28"></div>
+      <div><label for="miUzunluk">Ölçülen mesafe (cm)</label><input id="miUzunluk" inputmode="decimal" value="2,54"></div>
+    </div>
+    <div class="buyuk"><span>Makine inceliği</span><b id="miSonuc">–</b></div>
+    <p class="aciklama" style="margin-top:6px" id="miNot"></p>
+  </details>
+
+  <details class="kart hesapkart">
+    <summary><span>Toplam İğne Sayısı (Yuvarlak Örme) <button type="button" class="bilgi-btn" data-bilgi="bilgi-tis" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-tis"><b>Nasıl hesaplanır?</b><br>Tek plakalı: TİS = D × π × E<br>Çift plakalı: TİS = D × π × E × 2<br><span>D: makine çapı (pus) · π: 3,14 · E: makine inceliği (fein).<br>Bir ilmeği bir iğne oluşturduğu için iğne sayısı aynı zamanda ilmek sayısını verir ve kumaş genişliğini belirleyen en önemli unsurdur. Yuvarlak örmede iğne plakası silindir şeklinde olduğundan plaka genişliği yerine makine çapı kullanılır.<br>Örnek 1: 3" çap, 14 E tek plakalı çorap makinesi → 3 × 3,14 × 14 = 131,88 ≅ 132 iğne<br>Örnek 2: 30" çap, 18 E çift plakalı makine → 30 × 3,14 × 18 × 2 = 3.391,2 ≅ 3.391 iğne</span></div>
+    <p class="aciklama">Makine çapı ve inceliğinden toplam iğne sayısını bulur.</p>
+    <div class="secim" id="tisPlaka">
+      <button type="button" class="aktif" data-plaka="1">Tek plakalı</button>
+      <button type="button" data-plaka="2">Çift plakalı</button>
+    </div>
+    <svg class="gorsel" id="tisSvg" viewBox="0 0 340 190" role="img" aria-label="Silindir iğne plakası üstten görünüm"></svg>
+    <div class="g2">
+      <div><label for="tisD">Makine çapı D (pus)</label><input id="tisD" inputmode="decimal" value="30"></div>
+      <div><label for="tisE">Makine inceliği E (fein)</label><input id="tisE" inputmode="decimal" value="28"></div>
+    </div>
+    <div class="buyuk"><span>Toplam iğne sayısı</span><b id="tisSonuc">–</b></div>
+    <p class="aciklama" style="margin-top:6px" id="tisNot"></p>
+  </details>
+
+  <details class="kart hesapkart">
+    <summary><span>Makine Çapı ve Kumaş Enine Etkileri</span></summary>
+    <svg class="gorsel" viewBox="0 0 340 150" role="img" aria-label="Küçük ve büyük çaplı makine ile kumaş eni">
+      <g font-family="-apple-system,Segoe UI,Roboto,Arial" font-size="11" fill="#6b7563" text-anchor="middle">
+        <ellipse cx="70" cy="36" rx="34" ry="11" fill="#e6f0de" stroke="#375623" stroke-width="2"/>
+        <path d="M36 36 V92 A34 11 0 0 0 104 92 V36" fill="#f3f7ee" stroke="#375623" stroke-width="2"/>
+        <text x="70" y="120">Küçük çap</text>
+        <rect x="40" y="128" width="60" height="10" rx="3" fill="#A9D08E"/>
+        <ellipse cx="240" cy="36" rx="66" ry="16" fill="#e6f0de" stroke="#375623" stroke-width="2"/>
+        <path d="M174 36 V92 A66 16 0 0 0 306 92 V36" fill="#f3f7ee" stroke="#375623" stroke-width="2"/>
+        <text x="240" y="120">Büyük çap</text>
+        <rect x="180" y="128" width="120" height="10" rx="3" fill="#A9D08E"/>
+        <text x="170" y="147" font-size="10">Yeşil şerit: örülebilecek kumaş eni</text>
+      </g>
+    </svg>
+    <p><b>Makine çapı (D):</b> Yuvarlak örme makinesinde silindir iğne plakasının (kovanın) çapıdır. Pus olarak belirtilir ve inç cinsinden hesaplanır. Örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar. Üretilecek kumaşın kullanım yerine göre farklı çaplarda makineler seçilir.</p>
+    <p><b>İlmek çubuğu sıklığı:</b> 1 cm'deki ilmek sayısıdır. Makine inceliği ile doğru orantılı olduğundan kumaş enini ve çekmesini etkiler. İlmek boyu küçültülürse 1 cm'deki ilmek sayısı artar, büyütülürse azalır.</p>
+    <p><b>İplik cinsi ve numarası:</b> Her iplik her makinede çalışmaya uygun değildir; makinenin inceliğine uygun iplik numarası seçilmelidir. İplik kalınlaştıkça kumaş eni belli oranda artar; ince iplikte ilmek boyu küçültülmesi gerektiğinden kumaş eni belli oranda daralır.</p>
   </details>
   </div>
 </div></main>
@@ -635,6 +689,74 @@
       else kutu.classList.toggle("acik");
     });
   });
+  // ---- Makine inceliği ----
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svgEl(ad, ozel, metin){ var e = document.createElementNS(SVGNS, ad); for(var k in ozel) e.setAttribute(k, ozel[k]); if(metin != null) e.textContent = metin; return e; }
+  function incelikHesapla(){
+    var igne = sayi(el("miIgne").value), cm = sayi(el("miUzunluk").value);
+    var e = (igne > 0 && cm > 0) ? igne / (cm / 2.54) : 0;
+    el("miSonuc").textContent = e ? bicim2.format(e).replace(/,00$/, "") + " E / G" : "–";
+    el("miNot").textContent = e ? "1 inç'te " + bicim2.format(e).replace(/,00$/, "") + " iğne. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
+    // görsel: 1 inç cetvel ve iğneler
+    var svg = el("incelikSvg"); svg.innerHTML = "";
+    var x0 = 30, x1 = 310, n = Math.max(1, Math.min(Math.round(e) || 0, 60));
+    svg.appendChild(svgEl("rect", {x:16, y:22, width:308, height:46, rx:6, fill:"#e6f0de", stroke:"#375623", "stroke-width":1.5}));
+    svg.appendChild(svgEl("text", {x:170, y:16, "text-anchor":"middle", "font-size":11, fill:"#6b7563", "font-family":"Arial"}, "İğne plakası (üstten)"));
+    for(var i = 0; i < n; i++){
+      var x = x0 + (x1 - x0) * (n === 1 ? 0.5 : i / (n - 1));
+      svg.appendChild(svgEl("line", {x1:x, y1:30, x2:x, y2:60, stroke:"#375623", "stroke-width": n > 40 ? 1.5 : 2.5, "stroke-linecap":"round"}));
+      svg.appendChild(svgEl("circle", {cx:x, cy:30, r: n > 40 ? 1.5 : 2.5, fill:"#375623"}));
+    }
+    svg.appendChild(svgEl("line", {x1:x0, y1:86, x2:x1, y2:86, stroke:"#1d2a14", "stroke-width":1.5}));
+    svg.appendChild(svgEl("line", {x1:x0, y1:80, x2:x0, y2:92, stroke:"#1d2a14", "stroke-width":1.5}));
+    svg.appendChild(svgEl("line", {x1:x1, y1:80, x2:x1, y2:92, stroke:"#1d2a14", "stroke-width":1.5}));
+    svg.appendChild(svgEl("text", {x:170, y:108, "text-anchor":"middle", "font-size":12, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"},
+      "1 inç = 2,54 cm → " + (e ? Math.round(e) + " iğne" : "?")));
+  }
+  ["miIgne","miUzunluk"].forEach(function(a){ el(a).addEventListener("input", incelikHesapla); });
+  incelikHesapla();
+
+  // ---- Toplam iğne sayısı (yuvarlak örme) ----
+  var tisPlaka = 1;
+  function tisHesapla(){
+    var d = sayi(el("tisD").value), e = sayi(el("tisE").value);
+    var tis = (d > 0 && e > 0) ? d * 3.14 * e * tisPlaka : 0;
+    el("tisSonuc").textContent = tis ? new Intl.NumberFormat("tr-TR").format(Math.round(tis)) + " iğne" : "–";
+    el("tisNot").textContent = tis ? el("tisD").value + " × 3,14 × " + el("tisE").value + (tisPlaka === 2 ? " × 2" : "") + " = " + bicim2.format(tis) + " ≅ " + new Intl.NumberFormat("tr-TR").format(Math.round(tis)) + " iğne" : "";
+    // görsel: silindir (ve çift plakada kapak/dial) üstten
+    var svg = el("tisSvg"); svg.innerHTML = "";
+    var cx = 120, cy = 95, R = 70, adet = Math.min(Math.round(tis / tisPlaka) || 0, 120), i, a;
+    svg.appendChild(svgEl("circle", {cx:cx, cy:cy, r:R, fill:"#f3f7ee", stroke:"#375623", "stroke-width":2}));
+    for(i = 0; i < adet; i++){ a = 2 * Math.PI * i / adet;
+      svg.appendChild(svgEl("line", {x1:cx + (R - 9) * Math.cos(a), y1:cy + (R - 9) * Math.sin(a), x2:cx + R * Math.cos(a), y2:cy + R * Math.sin(a), stroke:"#375623", "stroke-width":1.4})); }
+    if(tisPlaka === 2){
+      var r2 = 44;
+      svg.appendChild(svgEl("circle", {cx:cx, cy:cy, r:r2, fill:"#fff8e6", stroke:"#d08a1c", "stroke-width":2}));
+      for(i = 0; i < adet; i++){ a = 2 * Math.PI * (i + 0.5) / adet;
+        svg.appendChild(svgEl("line", {x1:cx + (r2 - 8) * Math.cos(a), y1:cy + (r2 - 8) * Math.sin(a), x2:cx + r2 * Math.cos(a), y2:cy + r2 * Math.sin(a), stroke:"#d08a1c", "stroke-width":1.4})); }
+    }
+    svg.appendChild(svgEl("line", {x1:cx - R, y1:cy, x2:cx + R, y2:cy, stroke:"#1d2a14", "stroke-width":1.3, "stroke-dasharray":"4 3"}));
+    svg.appendChild(svgEl("text", {x:cx, y:cy - 6, "text-anchor":"middle", "font-size":12, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"}, "D = " + (el("tisD").value || "?") + "\""));
+    var lx = 210, f = {"font-size":11, fill:"#1d2a14", "font-family":"Arial"};
+    svg.appendChild(svgEl("line", {x1:lx, y1:40, x2:lx + 16, y2:40, stroke:"#375623", "stroke-width":3}));
+    svg.appendChild(svgEl("text", Object.assign({x:lx + 22, y:44}, f), "Silindir iğneleri"));
+    if(tisPlaka === 2){
+      svg.appendChild(svgEl("line", {x1:lx, y1:62, x2:lx + 16, y2:62, stroke:"#d08a1c", "stroke-width":3}));
+      svg.appendChild(svgEl("text", Object.assign({x:lx + 22, y:66}, f), "Kapak (dial) iğneleri"));
+    }
+    svg.appendChild(svgEl("text", Object.assign({x:lx, y:tisPlaka === 2 ? 92 : 70, "font-weight":"bold"}, f), tisPlaka === 2 ? "Çift plakalı" : "Tek plakalı"));
+    svg.appendChild(svgEl("text", Object.assign({x:lx, y:tisPlaka === 2 ? 110 : 88, fill:"#6b7563"}, f), "Çizim temsilidir"));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#tisPlaka button"), function(b){
+    b.addEventListener("click", function(){
+      tisPlaka = +b.getAttribute("data-plaka");
+      Array.prototype.forEach.call(document.querySelectorAll("#tisPlaka button"), function(x){ x.classList.toggle("aktif", x === b); });
+      tisHesapla();
+    });
+  });
+  ["tisD","tisE"].forEach(function(a){ el(a).addEventListener("input", tisHesapla); });
+  tisHesapla();
+
   // ---- Numuneden kumaş gramajı ----
   function numuneHesapla(){
     var alan = sayi(el("nmEn").value) * sayi(el("nmBoy").value), agirlik = sayi(el("nmAgirlik").value);
