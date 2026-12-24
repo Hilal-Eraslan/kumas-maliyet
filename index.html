@@ -91,6 +91,7 @@
   .secim{display:grid;grid-template-columns:1fr 1fr;background:#eef1ea;border-radius:9px;padding:3px;gap:3px;margin-bottom:8px}
   .secim button{border:0;background:none;border-radius:7px;padding:8px;font-size:13px;font-weight:700;color:var(--g)}
   .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
   .sonucizgara small{white-space:nowrap}
@@ -239,12 +240,12 @@
   </details>
   <details class="kart hesapkart">
     <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği = 1 inç'teki iğne sayısı<br><span>Aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Daha uzun bir mesafede sayım yaptıysan: incelik = iğne sayısı ÷ (ölçülen cm ÷ 2,54).<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
-    <p class="aciklama">İğne plakasında saydığın iğne sayısından makine inceliğini bulur.</p>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği = 1 inç'teki iğne sayısı<br><span>Aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
+    <p class="aciklama">İğne plakasında 1 inç (2,54 cm) mesafedeki iğneleri say ve yaz.</p>
     <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 120" role="img" aria-label="1 inç mesafedeki iğneler"></svg>
     <div class="g2">
       <div><label for="miIgne">Sayılan iğne sayısı</label><input id="miIgne" inputmode="decimal" value="28"></div>
-      <div><label for="miUzunluk">Ölçülen mesafe (cm)</label><input id="miUzunluk" inputmode="decimal" value="2,54"></div>
+      <div><label for="miUzunluk">1 inç (cm) · sabit</label><input id="miUzunluk" class="pasif" value="2,54" readonly tabindex="-1"></div>
     </div>
     <div class="buyuk"><span>Makine inceliği</span><b id="miSonuc">–</b></div>
     <p class="aciklama" style="margin-top:6px" id="miNot"></p>
@@ -259,9 +260,11 @@
       <button type="button" data-plaka="2">Çift plakalı</button>
     </div>
     <svg class="gorsel" id="tisSvg" viewBox="0 0 340 190" role="img" aria-label="Silindir iğne plakası üstten görünüm"></svg>
-    <div class="g2">
-      <div><label for="tisD">Makine çapı D (pus)</label><input id="tisD" inputmode="decimal" value="30"></div>
-      <div><label for="tisE">Makine inceliği E (fein)</label><input id="tisE" inputmode="decimal" value="28"></div>
+    <div class="g4">
+      <div><label for="tisD">Çap D (pus)</label><input id="tisD" inputmode="decimal" value="30"></div>
+      <div><label for="tisPi">π · sabit</label><input id="tisPi" class="pasif" value="3,14" readonly tabindex="-1"></div>
+      <div><label for="tisE">İncelik E (fein)</label><input id="tisE" inputmode="decimal" value="28"></div>
+      <div><label for="tisCarpan">Plaka · sabit</label><input id="tisCarpan" class="pasif" value="× 1" readonly tabindex="-1"></div>
     </div>
     <div class="buyuk"><span>Toplam iğne sayısı</span><b id="tisSonuc">–</b></div>
     <p class="aciklama" style="margin-top:6px" id="tisNot"></p>
@@ -749,7 +752,7 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll("#tisPlaka button"), function(b){
     b.addEventListener("click", function(){
-      tisPlaka = +b.getAttribute("data-plaka");
+      tisPlaka = +b.getAttribute("data-plaka"); el("tisCarpan").value = "× " + tisPlaka;
       Array.prototype.forEach.call(document.querySelectorAll("#tisPlaka button"), function(x){ x.classList.toggle("aktif", x === b); });
       tisHesapla();
     });
