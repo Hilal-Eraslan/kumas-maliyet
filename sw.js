@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma için önbellek. Uygulamayı güncellediğinde SURUM değerini artır.
-const SURUM = "kumas-maliyet-v34";
+const SURUM = "kumas-maliyet-v35";
 const DOSYALAR = ["./", "./index.html", "./manifest.json",
   "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
