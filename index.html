@@ -26,9 +26,6 @@
   main{flex:1 1 auto;overflow-y:auto;background:var(--z);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   .icerik{max-width:560px;margin:0 auto;padding:8px 8px 16px}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .kurbilgi{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--g)}
-  .kurbilgi b{color:#1d2a14}
-  .kurbilgi.manuel b{color:#b26a00}
   .linkbtn{background:#eef5e8;border:0;border-radius:7px;color:var(--y);font-weight:700;font-size:12px;padding:6px 8px;white-space:nowrap}
   .sekme{display:none}.sekme.aktif{display:block}
   .buyuk{display:flex;justify-content:space-between;align-items:center;background:var(--ay);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
@@ -113,7 +110,19 @@
   #sekme-maliyet input:focus,#sekme-maliyet select:focus{border-bottom-color:var(--y);background:#f2f7ee}
   #sekme-maliyet .satir{padding:8px 2px;font-size:14.5px;border-bottom-color:#eef0eb}
   #sekme-maliyet .satir span{color:#62685d}
-  #sekme-maliyet .kurbilgi{justify-content:flex-end;margin-top:8px}
+  #sekme-maliyet .kurdurum{margin-left:auto;display:flex;align-items:center;font-size:12.5px;line-height:1.25;font-weight:600;color:#6b7280;text-align:right}
+  #sekme-maliyet .kurdurum b{color:#1f2a18;margin-left:3px}
+  #sekme-maliyet .kurdurum b.turuncu{color:#b26a00;margin-left:0}
+  .nokta{width:8px;height:8px;border-radius:50%;background:#4f9a2e;margin-right:6px;flex:0 0 auto}
+  .nokta.t{background:#e08a00}.nokta.h{background:#c0392b}
+  .kurikon{border:0;background:#eef5e8;color:var(--y);width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;margin-left:8px;padding:0;flex:0 0 auto}
+  .kurikon:active{background:#dcebd0}
+  .kurikon svg{width:17px;height:17px}
+  .onek{position:relative}
+  .onek i{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#8fa77d;font-size:15px;pointer-events:none}
+  #sekme-maliyet .onek input{padding-left:26px;text-align:left}
+  .kurgeri{display:block;margin:8px 0 0 auto;border:0;background:none;color:var(--y);font-weight:700;font-size:12.5px;padding:4px 0}
+  .kurgeri[hidden]{display:none}
   #sekme-maliyet .yenihesap{border:1px solid #dfe3da;background:#fff;color:var(--y)}
   input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
@@ -146,12 +155,12 @@
   <!-- ===== MALİYET SEKMESİ ===== -->
   <div class="sekme aktif" id="sekme-maliyet">
   <section class="kart">
-    <h2><span class="adim">1</span>Kur<span class="sag" id="kurBilgi">–</span></h2>
+    <h2><span class="adim">1</span>Kur<span class="kurdurum"><span class="nokta" id="kurNokta"></span><span id="kurBilgi">–</span><button class="kurikon" id="yenileBtn" type="button" aria-label="Yenile" title="Uygulamayı ve kuru yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></span></h2>
     <div class="g2">
-      <div><label for="usd">USD/TL</label><input id="usd" inputmode="decimal"></div>
-      <div><label for="eur">EUR/TL</label><input id="eur" inputmode="decimal"></div>
+      <div><label for="usd">Dolar · USD/TL</label><div class="onek"><i>$</i><input id="usd" inputmode="decimal"></div></div>
+      <div><label for="eur">Euro · EUR/TL</label><div class="onek"><i>€</i><input id="eur" inputmode="decimal"></div></div>
     </div>
-    <div class="kurbilgi" id="kurBilgiKutu"><span class="dugmeler"><button class="linkbtn" id="yenileBtn" type="button">↻ Yenile</button><button class="linkbtn" id="kurBtn" type="button"></button></span></div>
+    <button class="kurgeri" id="kurBtn" type="button" hidden></button>
   </section>
 
   <section class="kart">
@@ -456,23 +465,24 @@
     kurGoster();
   }
   function kurGoster(){
-    var kutu = el("kurBilgiKutu"), b = el("kurBtn");
+    var b = el("kurBtn"), n = el("kurNokta");
     if(kurMod === "oto"){
-      kutu.className = "kurbilgi";
-      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış<br><b>' + tcmb.tarih + '</b> · son açıklanan' : "TCMB kuru alınıyor…";
-      b.textContent = "Manuel gir";
+      n.className = "nokta";
+      el("kurBilgi").innerHTML = tcmb ? 'TCMB<b>' + tcmb.tarih + '</b>' : "TCMB kuru alınıyor…";
+      b.hidden = true;
     } else {
-      kutu.className = "kurbilgi manuel";
+      n.className = "nokta t";
       el("kurBilgi").innerHTML = kurKaynak === "kayit" && kurTarih
-        ? 'Kayıttaki kur<br><b class="turuncu">TCMB ' + kurTarih + '</b>'
-        : '<b class="turuncu">Manuel kur</b>' + (kurTarih ? '<br>' + kurTarih : '');
-      b.textContent = tcmb ? "TCMB " + tcmb.tarih + " kurunu al" : "TCMB kurunu al";
+        ? '<b class="turuncu">Kayıttaki kur · ' + kurTarih + '</b>'
+        : '<b class="turuncu">Elle girildi</b>';
+      b.hidden = false;
+      b.textContent = "↺ " + (tcmb ? "TCMB " + tcmb.tarih + " kuruna dön" : "TCMB kuruna dön");
     }
   }
   function kurCek(){
     var i = 0;
     function dene(){
-      if(i >= KUR_ADRESLERI.length){ if(!tcmb){ el("kurBilgi").textContent = "Kur alınamadı, bağlantını kontrol et"; } return; }
+      if(i >= KUR_ADRESLERI.length){ if(!tcmb){ el("kurNokta").className = "nokta h"; el("kurBilgi").textContent = "Kur alınamadı, bağlantını kontrol et"; } return; }
       fetch(KUR_ADRESLERI[i++] + "?t=" + Date.now(), {cache:"no-store"})
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
         .then(function(d){
