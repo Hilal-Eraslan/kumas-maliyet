@@ -77,6 +77,13 @@
   .alt button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;background:var(--y);color:#fff}
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
+  .hesapkart{padding:0 12px;color:#1d2a14;font-size:15px}
+  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:800;color:var(--y);cursor:pointer}
+  .hesapkart summary::-webkit-details-marker{display:none}
+  .hesapkart summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+  .hesapkart[open] summary::after{transform:rotate(-135deg)}
+  .hesapkart[open] summary{border-bottom:1px solid var(--c);margin-bottom:8px}
+  .hesapkart[open]{padding-bottom:12px}
   .sonucizgara small{white-space:nowrap}
   .yenihesap{width:100%;margin-top:10px;border:1.5px dashed var(--ay);background:#f6faf2;color:var(--y);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
@@ -207,8 +214,9 @@
   </div>
   <!-- ===== HESAPLAMA SEKMESİ ===== -->
   <div class="sekme" id="sekme-hesaplama">
-  <section class="kart">
-    <h2>Numuneden Kumaş Gramajı</h2>
+  <p class="aciklama" style="margin:2px 4px 8px">Kullanmak istediğin hesaba dokun, açılsın.</p>
+  <details class="kart hesapkart">
+    <summary><span>Numuneden Kumaş Gramajı</span></summary>
     <p class="aciklama">Kesip tarttığın numuneden gramajı (g/m²) bulur.</p>
     <div class="g3" id="nmDikdortgen">
       <div><label for="nmEn">Numune eni (cm)</label><input id="nmEn" inputmode="decimal" placeholder="10"></div>
@@ -217,7 +225,7 @@
     </div>
     <div class="buyuk"><span>Gramaj</span><b id="nmGsm">–</b></div>
     <p class="aciklama" style="margin-top:8px">Hassas terazideki değeri yuvarlamadan yaz. Kumaş kenarına yakın yerden numune alma; farklı yerlerden birkaç numune alıp ortalamasına bak.</p>
-  </section>
+  </details>
   </div>
 </div></main>
 
