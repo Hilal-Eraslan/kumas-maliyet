@@ -78,11 +78,11 @@
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
   .hesapkart{padding:0 12px;color:#1d2a14;font-size:15px}
-  .hesapkart summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:800;color:var(--y);cursor:pointer}
-  .hesapkart summary::-webkit-details-marker{display:none}
-  .hesapkart summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
-  .hesapkart[open] summary::after{transform:rotate(-135deg)}
-  .hesapkart[open] summary{border-bottom:1px solid var(--c);margin-bottom:8px}
+  .hesapkart > summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:800;color:var(--y);cursor:pointer}
+  .hesapkart > summary::-webkit-details-marker{display:none}
+  .hesapkart > summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--y);border-bottom:2px solid var(--y);transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+  .hesapkart[open] > summary::after{transform:rotate(-135deg)}
+  .hesapkart[open] > summary{border-bottom:1px solid var(--c);margin-bottom:8px}
   .hesapkart[open]{padding-bottom:12px}
   .bilgi-btn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:6px;border-radius:50%;border:1.5px solid var(--y);background:#fff;color:var(--y);font:italic 700 12px Georgia,serif;padding:0;vertical-align:2px}
   .bilgi-kutu{display:none;background:#f3f7ee;border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
@@ -96,7 +96,9 @@
   .ara{border:0;border-top:1px solid var(--c);margin:9px 0 7px}
   .adim-detay{margin:0 0 6px}.adim-detay summary{font-size:12.5px}
   .adim-detay .adimlar{margin-top:2px}
-  .hesapkart summary .ozet{display:block;font-size:12px;font-weight:600;color:var(--g);margin-top:2px}
+  .hesapkart > summary .ozet{display:block;font-size:12px;font-weight:600;color:var(--g);margin-top:2px}
+  .hesapkart details summary{font-size:12.5px;font-weight:700;color:var(--y);padding:4px 0;cursor:pointer}
+  .grup-secim{grid-template-columns:repeat(3,1fr);margin:2px 0 8px}
   input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
@@ -174,8 +176,8 @@
 
   <!-- ===== HESAPLAMA SEKMESİ ===== -->
   <div class="sekme" id="sekme-hesaplama">
-  <p class="aciklama" style="margin:2px 4px 8px">Kullanmak istediğin hesaba dokun, açılsın.</p>
-  <details class="kart hesapkart">
+  <div class="secim grup-secim" id="hesapGrup"><button type="button" data-g="kumas" class="aktif">Kumaş</button><button type="button" data-g="iplik">İplik</button><button type="button" data-g="makine">Makine</button></div>
+  <details class="kart hesapkart" data-grup="kumas">
     <summary><span>Kumaş Eni ve Gramajı <small class="ozet" id="olcuOzet"></small></span></summary>
     <div class="g2">
       <div><label for="en">Kumaş eni (m)</label><input id="en" inputmode="decimal" placeholder="1,80"></div>
@@ -190,7 +192,7 @@
       <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m yaz"></div>
     </div>
   </details>
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="kumas">
     <summary><span>Numuneden Kumaş Gramajı <button type="button" class="bilgi-btn" data-bilgi="bilgi-numune" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-numune"><b>Nasıl hesaplanır?</b><br>Gramaj = Ağırlık (g) × 10.000 ÷ (En × Boy)<br><span>Numunenin alanı cm² olarak bulunur, 1 m² = 10.000 cm² olduğu için ağırlık 10.000 ile çarpılıp bu alana bölünür.<br>Örnek: 15 × 10 cm numune 2,64 g → 2,64 × 10.000 ÷ 150 = 176 g/m²<br>Hassas terazideki değeri yuvarlamadan yaz. Kumaş kenarına yakın yerden numune alma; farklı yerlerden birkaç numune alıp ortalamasına bak.</span></div>
     <div class="g3" id="nmDikdortgen">
@@ -200,7 +202,7 @@
     </div>
     <div class="buyuk"><span>Gramaj</span><b id="nmGsm">–</b></div>
   </details>
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="iplik">
     <summary><span>İplik Numara Hesabı (Numuneden) <button type="button" class="bilgi-btn" data-bilgi="bilgi-iplikno" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-iplikno"><b>Nasıl hesaplanır?</b><br>Uzunluk (m) ÷ Ağırlık (g) = Nm<br>Nm ÷ 1,69 = İplik no (Ne)<br><span>Örnek: 1 çözgü uzunluğu 6,8 cm ise 30 çözgü uzunluğu = 30 × 6,8 = 204 cm = 2,04 m. Bu uzunluk 30 ipliğin toplam ağırlığına bölünür, çıkan sonuç 1,69'a bölünerek iplik numarası bulunur.</span></div>
     <details class="adim-detay"><summary>Ölçüm adımları</summary>
@@ -222,7 +224,7 @@
     </div>
     <div class="buyuk"><span>İplik no (Ne)</span><b id="cNe">–</b></div>
   </details>
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="iplik">
     <summary><span>İplik Numara Dönüşümü</span></summary>
     <div class="g2">
       <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
@@ -240,7 +242,7 @@
       </table>
     </details>
   </details>
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği (1 inç'teki iğne sayısı) = 1 cm'deki ilmek sayısı × 2,54<br><span>Makine inceliği, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Bir ilmeği bir iğne oluşturduğu için 1 cm'deki ilmek sayısı 2,54 ile çarpılarak 1 inç'teki iğne sayısı bulunur. Örnek: 1 cm'de 11 ilmek → 11 × 2,54 = 27,94 ≅ 28 E.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
     <p class="aciklama">Kumaşta 1 cm'deki ilmekleri (ilmek çubuklarını) say ve yaz; 1 inç'teki iğne sayısı, yani makine inceliği bulunur.</p>
@@ -253,7 +255,7 @@
     <p class="aciklama" style="margin-top:6px" id="miNot"></p>
   </details>
 
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Toplam İğne Sayısı (Yuvarlak Örme) <button type="button" class="bilgi-btn" data-bilgi="bilgi-tis" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-tis"><b>Nasıl hesaplanır?</b><br>Tek plakalı: TİS = D × π × E<br>Çift plakalı: TİS = D × π × E × 2<br><span>D: makine çapı (pus) · π: 3,14 · E: makine inceliği (fein).<br>Bir ilmeği bir iğne oluşturduğu için iğne sayısı aynı zamanda ilmek sayısını verir ve kumaş genişliğini belirleyen en önemli unsurdur. Yuvarlak örmede iğne plakası silindir şeklinde olduğundan plaka genişliği yerine makine çapı kullanılır.<br>Örnek 1: 3" çap, 14 E tek plakalı çorap makinesi → 3 × 3,14 × 14 = 131,88 ≅ 132 iğne<br>Örnek 2: 30" çap, 18 E çift plakalı makine → 30 × 3,14 × 18 × 2 = 3.391,2 ≅ 3.391 iğne</span></div>
     <p class="aciklama">Makine çapı ve inceliğinden toplam iğne sayısını bulur.</p>
@@ -272,7 +274,7 @@
     <p class="aciklama" style="margin-top:6px" id="tisNot"></p>
   </details>
 
-  <details class="kart hesapkart">
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine Çapı ve Kumaş Enine Etkileri</span></summary>
     <svg class="gorsel" viewBox="0 0 340 150" role="img" aria-label="Küçük ve büyük çaplı makine ile kumaş eni">
       <g font-family="-apple-system,Segoe UI,Roboto,Arial" font-size="11" fill="#6b7563" text-anchor="middle">
@@ -688,6 +690,20 @@
     hesapla(); el("kaydirma").scrollTop = 0;
     bildir("Temizlendi · önceki hesap Geçmiş'te");
   });
+  // ---- Hesaplama: Kumaş / İplik / Makine grupları ----
+  var ANAHTAR_GRUP = "kumasMaliyet.hesapGrup";
+  function grupSec(g){
+    Array.prototype.forEach.call(document.querySelectorAll("#hesapGrup button"), function(b){ b.classList.toggle("aktif", b.getAttribute("data-g") === g); });
+    Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){
+      var bu = d.getAttribute("data-grup") === g; d.style.display = bu ? "" : "none"; if(bu) d.open = true;
+    });
+    try { localStorage.setItem(ANAHTAR_GRUP, g); } catch(e){}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#hesapGrup button"), function(b){
+    b.addEventListener("click", function(){ grupSec(b.getAttribute("data-g")); el("kaydirma").scrollTop = 0; });
+  });
+  (function(){ var g = "kumas"; try { g = localStorage.getItem(ANAHTAR_GRUP) || "kumas"; } catch(e){} grupSec(g); })();
+
   // ---- "i" bilgi butonları: hesabın nasıl yapıldığını gösterir ----
   Array.prototype.forEach.call(document.querySelectorAll(".bilgi-btn"), function(b){
     b.addEventListener("click", function(e){
