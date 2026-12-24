@@ -77,9 +77,6 @@
   .alt button{border:0;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;background:var(--y);color:#fff}
   .alt button.s{background:#fff;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
   .dugmeler{display:flex;gap:6px}
-  .secim{display:grid;grid-template-columns:1fr 1fr;background:#eef1ea;border-radius:9px;padding:3px;gap:3px}
-  .secim button{border:0;background:none;border-radius:7px;padding:8px;font-size:13px;font-weight:700;color:var(--g)}
-  .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
   .sonucizgara small{white-space:nowrap}
   .yenihesap{width:100%;margin-top:10px;border:1.5px dashed var(--ay);background:#f6faf2;color:var(--y);font-weight:700;font-size:14px;border-radius:10px;padding:10px}
   .perde{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:none}.perde.acik{display:block}
@@ -213,23 +210,13 @@
   <section class="kart">
     <h2>Numuneden Kumaş Gramajı</h2>
     <p class="aciklama">Kesip tarttığın numuneden gramajı (g/m²) bulur.</p>
-    <div class="secim" id="nmSekil">
-      <button type="button" class="aktif" data-sekil="dikdortgen">Dikdörtgen / Kare</button>
-      <button type="button" data-sekil="daire">Daire</button>
-    </div>
-    <div class="g3" id="nmDikdortgen" style="margin-top:8px">
+    <div class="g3" id="nmDikdortgen">
       <div><label for="nmEn">Numune eni (cm)</label><input id="nmEn" inputmode="decimal" placeholder="10"></div>
       <div><label for="nmBoy">Numune boyu (cm)</label><input id="nmBoy" inputmode="decimal" placeholder="10"></div>
       <div><label for="nmAgirlik">Ağırlık (g)</label><input id="nmAgirlik" inputmode="decimal" placeholder="2,00"></div>
     </div>
-    <div class="g2" id="nmDaire" style="margin-top:8px;display:none">
-      <div><label for="nmCap">Çap (cm)</label><input id="nmCap" inputmode="decimal" value="11,28"></div>
-      <div><label for="nmAgirlik2">Ağırlık (g)</label><input id="nmAgirlik2" inputmode="decimal" placeholder="2,00"></div>
-    </div>
     <div class="buyuk"><span>Gramaj</span><b id="nmGsm">–</b></div>
-    <div class="not"><span>Numune alanı: <b id="nmAlan">–</b></span><span><b id="nmOz">–</b></span></div>
-    <button class="linkbtn" id="nmAktar" type="button" style="margin-top:8px;width:100%;padding:9px">Bu gramajı En / Gramaj sekmesine yaz</button>
-    <p class="aciklama" style="margin-top:8px">Hassas terazideki değeri yuvarlamadan yaz. Kumaş kenarına yakın yerden numune alma; farklı yerlerden birkaç numune alıp ortalamasına bak. 100 cm²'lik daire kesici için çap 11,28 cm'dir.</p>
+    <p class="aciklama" style="margin-top:8px">Hassas terazideki değeri yuvarlamadan yaz. Kumaş kenarına yakın yerden numune alma; farklı yerlerden birkaç numune alıp ortalamasına bak.</p>
   </section>
   </div>
 </div></main>
@@ -626,35 +613,13 @@
     bildir("Temizlendi · önceki hesap Geçmiş'te");
   });
   // ---- Numuneden kumaş gramajı ----
-  var nmSekil = "dikdortgen", nmSonGsm = 0;
   function numuneHesapla(){
-    var alan, agirlik;
-    if(nmSekil === "daire"){ var c = sayi(el("nmCap").value); alan = Math.PI * Math.pow(c/2, 2); agirlik = sayi(el("nmAgirlik2").value); }
-    else { alan = sayi(el("nmEn").value) * sayi(el("nmBoy").value); agirlik = sayi(el("nmAgirlik").value); }
+    var alan = sayi(el("nmEn").value) * sayi(el("nmBoy").value), agirlik = sayi(el("nmAgirlik").value);
     var gsm = (alan > 0 && agirlik > 0) ? agirlik * 10000 / alan : 0;
-    nmSonGsm = gsm;
     el("nmGsm").textContent = gsm ? bicim2.format(gsm) + " g/m²" : "–";
-    el("nmAlan").textContent = alan > 0 ? bicim2.format(alan) + " cm²" : "–";
-    el("nmOz").textContent = gsm ? "≈ " + bicim2.format(gsm / 33.906) + " oz/yd²" : "";
   }
-  Array.prototype.forEach.call(document.querySelectorAll("#nmSekil button"), function(b){
-    b.addEventListener("click", function(){
-      nmSekil = b.getAttribute("data-sekil");
-      Array.prototype.forEach.call(document.querySelectorAll("#nmSekil button"), function(x){ x.classList.toggle("aktif", x === b); });
-      el("nmDikdortgen").style.display = nmSekil === "daire" ? "none" : "";
-      el("nmDaire").style.display = nmSekil === "daire" ? "" : "none";
-      numuneHesapla();
-    });
-  });
-  ["nmEn","nmBoy","nmAgirlik","nmCap","nmAgirlik2"].forEach(function(a){ el(a).addEventListener("input", numuneHesapla); });
-  el("nmAktar").addEventListener("click", function(){
-    if(!nmSonGsm){ bildir("Önce numune ölçüsünü ve ağırlığını gir"); return; }
-    el("gramaj").value = bicim2.format(nmSonGsm).replace(/,00$/, "");
-    el("gramaj").dispatchEvent(new Event("input"));
-    document.querySelector('[data-sekme="olcu"]').click(); bildir("Gramaj " + el("gramaj").value + " g/m² olarak yazıldı");
-  });
+  ["nmEn","nmBoy","nmAgirlik"].forEach(function(a){ el(a).addEventListener("input", numuneHesapla); });
   numuneHesapla();
-
   // Dokununca alanın tamamını seç (hızlı değiştirme için)
   document.addEventListener("focusin", function(e){
     var t = e.target;
