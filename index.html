@@ -715,7 +715,7 @@
     var igne = sayi(el("miIgne").value), cm = sayi(el("miUzunluk").value);
     var e = igne > 0 ? igne * 2.54 : 0;
     el("miSonuc").textContent = e ? Math.round(e) + " E / G" : "–";
-    el("miNot").textContent = e ? el("miIgne").value + " × 2,54 = " + bicim2.format(e) + " ≅ " + Math.round(e) + " iğne / inç. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
+    el("miNot").textContent = e ? el("miIgne").value + " × 2,54 = " + bicim2.format(e) + " ≅ " + Math.round(e) + " ilmek / inç. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
     // görsel: kumaştaki ilmek çubukları ve inç cetveli
     var svg = el("incelikSvg"); svg.innerHTML = "";
     var x0 = 30, x1 = 310, cmPx = (x1 - x0) / 2.54, n = Math.max(1, Math.min(Math.round(e) || 0, 60));
@@ -745,7 +745,7 @@
     svg.appendChild(svgEl("line", {x1:x1, y1:cy - 6, x2:x1, y2:cy + 6, stroke:"#1d2a14", "stroke-width":1.4}));
     svg.appendChild(svgEl("text", {x:x1, y:cy + 17, "text-anchor":"middle", "font-size":10, fill:"#6b7563", "font-family":"Arial"}, "2,54"));
     svg.appendChild(svgEl("text", {x:170, y:cy + 38, "text-anchor":"middle", "font-size":12, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"},
-      "1 inç = 2,54 cm → " + (e ? Math.round(e) + " iğne" : "?")));
+      "1 inç = 2,54 cm → " + (e ? Math.round(e) + " ilmek" : "?")));
   }
   ["miIgne"].forEach(function(a){ el(a).addEventListener("input", incelikHesapla); });
   incelikHesapla();
