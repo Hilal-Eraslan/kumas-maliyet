@@ -99,6 +99,22 @@
   .hesapkart > summary .ozet{display:block;font-size:12px;font-weight:600;color:var(--g);margin-top:2px}
   .hesapkart details summary{font-size:12.5px;font-weight:700;color:var(--y);padding:4px 0;cursor:pointer}
   .grup-secim{grid-template-columns:repeat(3,1fr);margin:2px 0 8px}
+  /* Maliyet ekranı: numaralı bölümler, alt çizgili kutular */
+  #sekme-maliyet .kart{box-shadow:none;border:1px solid #e3e8dd;padding:12px 13px;margin-bottom:10px;border-radius:14px}
+  #sekme-maliyet .kart h2{text-transform:none;letter-spacing:0;font-size:15px;color:#1f2a18;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  #sekme-maliyet .kart h2 .sag{margin-left:auto;text-align:right;font-size:11.5px;line-height:1.3;font-weight:600;color:#6b7280}
+  #sekme-maliyet .kart h2 .sag b{color:#1f2a18}
+  #sekme-maliyet .kart h2 .sag b.turuncu{color:#b26a00}
+  .adim{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:12.5px;font-weight:800;flex:0 0 auto;background:var(--y);color:#fff}
+  .ipucu{margin:-4px 0 10px 32px;font-size:12.5px;color:#7d8478}
+  #sekme-maliyet label{font-size:12px;font-weight:500;color:#737a6f}
+  #sekme-maliyet .g2,#sekme-maliyet .g3,#sekme-maliyet .g4{gap:8px}
+  #sekme-maliyet input,#sekme-maliyet select{background:#f8faf6;border:0;border-bottom:2px solid #b9d3a4;border-radius:6px 6px 0 0;font-weight:600}
+  #sekme-maliyet input:focus,#sekme-maliyet select:focus{border-bottom-color:var(--y);background:#f2f7ee}
+  #sekme-maliyet .satir{padding:8px 2px;font-size:14.5px;border-bottom-color:#eef0eb}
+  #sekme-maliyet .satir span{color:#62685d}
+  #sekme-maliyet .kurbilgi{justify-content:flex-end;margin-top:8px}
+  #sekme-maliyet .yenihesap{border:1px solid #dfe3da;background:#fff;color:var(--y)}
   input.pasif{background:#eceee9;color:#6b7563;border:1px dashed #c9cfc2;pointer-events:none}
   .gorsel{display:block;width:100%;height:auto;background:#f6f8f3;border:1px solid var(--c);border-radius:10px;margin:0 0 10px}
   .hesapkart p{font-size:13.5px;line-height:1.5}
@@ -130,16 +146,17 @@
   <!-- ===== MALİYET SEKMESİ ===== -->
   <div class="sekme aktif" id="sekme-maliyet">
   <section class="kart">
-    <h2>Kur</h2>
+    <h2><span class="adim">1</span>Kur<span class="sag" id="kurBilgi">–</span></h2>
     <div class="g2">
       <div><label for="usd">USD/TL</label><input id="usd" inputmode="decimal"></div>
       <div><label for="eur">EUR/TL</label><input id="eur" inputmode="decimal"></div>
     </div>
-    <div class="kurbilgi" id="kurBilgiKutu"><span id="kurBilgi">–</span><span class="dugmeler"><button class="linkbtn" id="yenileBtn" type="button">↻ Yenile</button><button class="linkbtn" id="kurBtn" type="button"></button></span></div>
+    <div class="kurbilgi" id="kurBilgiKutu"><span class="dugmeler"><button class="linkbtn" id="yenileBtn" type="button">↻ Yenile</button><button class="linkbtn" id="kurBtn" type="button"></button></span></div>
   </section>
 
   <section class="kart">
-    <h2>İplik</h2>
+    <h2><span class="adim">2</span>İplik</h2>
+    <p class="ipucu">Kumaş kalitesini ve iplikleri yaz.</p>
     <div style="margin-bottom:8px"><label for="kalite">Kumaş kalitesi</label><input id="kalite" class="yazi" type="text" placeholder="Örn: Süprem, 2 iplik, ribana…"></div>
     <div class="ib bas"><label>İplik</label><label>%</label><label>Döviz</label><label>Fiyat</label><span></span></div>
     <div id="iplikler"></div>
@@ -148,7 +165,8 @@
   </section>
 
   <section class="kart">
-    <h2>Giderler</h2>
+    <h2><span class="adim">3</span>Giderler</h2>
+    <p class="ipucu">Örme, boya fiyatları; fire, kar ve vade oranları.</p>
     <div class="g4">
       <div><label for="orme">Örme ₺</label><input id="orme" inputmode="decimal"></div>
       <div><label for="ormeFire">Örme fire %</label><input id="ormeFire" inputmode="decimal"></div>
@@ -163,7 +181,8 @@
   </section>
 
   <section class="kart">
-    <h2>Sonuç (kg)</h2>
+    <h2><span class="adim">4</span>Sonuç</h2>
+    <p class="ipucu">Kilogram başına maliyet ve satış fiyatı.</p>
     <div class="satir"><span>Ham kumaş</span><b id="sHam">–</b></div>
     <div class="satir"><span>Boyalı kumaş</span><b id="sBoyali">–</b></div>
     <div class="satir"><span>Kar + vade</span><b id="sKar">–</b></div>
@@ -440,20 +459,20 @@
     var kutu = el("kurBilgiKutu"), b = el("kurBtn");
     if(kurMod === "oto"){
       kutu.className = "kurbilgi";
-      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış · <b>' + tcmb.tarih + '</b> (son açıklanan)' : "TCMB kuru alınıyor…";
+      el("kurBilgi").innerHTML = tcmb ? 'TCMB döviz satış<br><b>' + tcmb.tarih + '</b> · son açıklanan' : "TCMB kuru alınıyor…";
       b.textContent = "Manuel gir";
     } else {
       kutu.className = "kurbilgi manuel";
       el("kurBilgi").innerHTML = kurKaynak === "kayit" && kurTarih
-        ? 'Kayıttaki kur · <b>TCMB ' + kurTarih + '</b>'
-        : '<b>Manuel kur</b>' + (kurTarih ? ' · ' + kurTarih : '');
+        ? 'Kayıttaki kur<br><b class="turuncu">TCMB ' + kurTarih + '</b>'
+        : '<b class="turuncu">Manuel kur</b>' + (kurTarih ? '<br>' + kurTarih : '');
       b.textContent = tcmb ? "TCMB " + tcmb.tarih + " kurunu al" : "TCMB kurunu al";
     }
   }
   function kurCek(){
     var i = 0;
     function dene(){
-      if(i >= KUR_ADRESLERI.length){ if(!tcmb){ el("kurBilgi").textContent = "TCMB kuru alınamadı, internet bağlantını kontrol et"; } return; }
+      if(i >= KUR_ADRESLERI.length){ if(!tcmb){ el("kurBilgi").textContent = "Kur alınamadı, bağlantını kontrol et"; } return; }
       fetch(KUR_ADRESLERI[i++] + "?t=" + Date.now(), {cache:"no-store"})
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
         .then(function(d){
