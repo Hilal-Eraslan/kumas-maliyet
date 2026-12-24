@@ -254,7 +254,7 @@
     <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği (1 inç'teki iğne sayısı) = 1 cm'deki ilmek sayısı × 2,54<br><span>Makine inceliği, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Bir ilmeği bir iğne oluşturduğu için 1 cm'deki ilmek sayısı 2,54 ile çarpılarak 1 inç'teki iğne sayısı bulunur. Örnek: 1 cm'de 11 ilmek → 11 × 2,54 = 27,94 ≅ 28 E.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.</span></div>
     <p class="aciklama">Kumaşta 1 cm'deki ilmekleri (ilmek çubuklarını) say ve yaz; 1 inç'teki iğne sayısı, yani makine inceliği bulunur.</p>
-    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 160" role="img" aria-label="Kumaşta 1 cm ve 1 inç mesafedeki ilmekler"></svg>
+    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 136" role="img" aria-label="Kumaşta 1 cm ve 1 inç mesafedeki ilmekler"></svg>
     <div class="g2">
       <div><label for="miIgne">1 cm'deki ilmek sayısı</label><input id="miIgne" inputmode="decimal" value="11"></div>
       <div><label for="miUzunluk">× 1 inç (cm) · sabit</label><input id="miUzunluk" class="pasif" value="2,54" readonly tabindex="-1"></div>
@@ -716,39 +716,21 @@
     var e = igne > 0 ? igne * 2.54 : 0;
     el("miSonuc").textContent = e ? Math.round(e) + " E / G" : "–";
     el("miNot").textContent = e ? el("miIgne").value + " × 2,54 = " + bicim2.format(e) + " ≅ " + Math.round(e) + " iğne / inç. Yuvarlak örmede " + Math.round(e) + " E (fein), düz örmede " + Math.round(e) + " G (gauge) diye okunur." : "";
-    // görsel: süprem ilmekleri, 1 cm bölgesi ve inç cetveli
+    // görsel: kumaştaki ilmek çubukları ve inç cetveli
     var svg = el("incelikSvg"); svg.innerHTML = "";
-    var x0 = 28, x1 = 312, cmPx = (x1 - x0) / 2.54, n = Math.max(1, Math.min(Math.round(e) || 0, 40));
-    var defs = svgEl("defs", {}), kesit = svgEl("clipPath", {id:"kumasKes"});
-    kesit.appendChild(svgEl("rect", {x:16, y:26, width:308, height:70, rx:8})); defs.appendChild(kesit); svg.appendChild(defs);
-    svg.appendChild(svgEl("rect", {x:16, y:26, width:308, height:70, rx:8, fill:"#f7faf3", stroke:"#c9d6bd", "stroke-width":1}));
-    var g = svgEl("g", {"clip-path":"url(#kumasKes)"}); svg.appendChild(g);
-    var p = (x1 - x0) / n, h = Math.min(30, Math.max(p * 1.7, 16)), adimY = h * 0.58, kal = Math.max(1.3, Math.min(p * 0.2, 3.6));
-    var siraSay = Math.ceil(80 / adimY) + 2;
-    function ilmekYolu(yb){                      // bir sıra boyunca kesintisiz iplik: her iğnede bir ilmek
-      var d = "M" + (x0 - p * 1.5) + " " + yb;
-      for(var i = -1; i <= n; i++){
-        var cx = x0 + p * (i + 0.5);
-        d += " C" + (cx - p * 0.12) + " " + yb + " " + (cx - p * 0.36) + " " + (yb - h * 0.5) + " " + (cx - p * 0.34) + " " + (yb - h * 0.78);
-        d += " C" + (cx - p * 0.33) + " " + (yb - h * 1.08) + " " + (cx + p * 0.33) + " " + (yb - h * 1.08) + " " + (cx + p * 0.34) + " " + (yb - h * 0.78);
-        d += " C" + (cx + p * 0.36) + " " + (yb - h * 0.5) + " " + (cx + p * 0.12) + " " + yb + " " + (cx + p * 0.5) + " " + yb;
+    var x0 = 30, x1 = 310, cmPx = (x1 - x0) / 2.54, n = Math.max(1, Math.min(Math.round(e) || 0, 60));
+    svg.appendChild(svgEl("rect", {x:16, y:22, width:308, height:46, rx:6, fill:"#e6f0de", stroke:"#375623", "stroke-width":1.5}));
+    svg.appendChild(svgEl("text", {x:170, y:16, "text-anchor":"middle", "font-size":11, fill:"#6b7563", "font-family":"Arial"}, "Kumaş (ön yüz) – ilmek çubukları"));
+    var adimX = (x1 - x0) / Math.max(n, 1), gen = Math.max(adimX * 0.42, 1.2), kal = n > 40 ? 1 : 1.8;
+    for(var sira = 0; sira < 3; sira++){
+      for(var i = 0; i < n; i++){
+        var cx = x0 + adimX * (i + 0.5), yt = 28 + sira * 13;
+        svg.appendChild(svgEl("path", {d:"M" + (cx - gen) + " " + (yt + 2) + " L" + cx + " " + (yt + 12) + " L" + (cx + gen) + " " + (yt + 2),
+          fill:"none", stroke:"#375623", "stroke-width":kal, "stroke-linecap":"round", "stroke-linejoin":"round"}));
       }
-      return d;
-    }
-    for(var k = 0; k < siraSay; k++){             // alttan üste: her yeni ilmek bir öncekinin içinden geçer
-      var yb = 96 + h * 0.3 - k * adimY, d = ilmekYolu(yb);
-      g.appendChild(svgEl("path", {d:d, fill:"none", stroke:"#2f4a1d", "stroke-width":kal + 1.2, "stroke-linecap":"round", "stroke-linejoin":"round"}));
-      g.appendChild(svgEl("path", {d:d, fill:"none", stroke: k % 2 ? "#7fae5c" : "#93c06f", "stroke-width":kal, "stroke-linecap":"round", "stroke-linejoin":"round"}));
-      g.appendChild(svgEl("path", {d:d, fill:"none", stroke:"rgba(255,255,255,.45)", "stroke-width":Math.max(kal * 0.3, 0.6), "stroke-linecap":"round", transform:"translate(-" + (kal * 0.18) + " -" + (kal * 0.18) + ")"}));
-    }
-    // 1 cm bölgesi
-    if(igne > 0){
-      svg.appendChild(svgEl("rect", {x:x0, y:26, width:cmPx, height:70, fill:"rgba(208,138,28,.10)", stroke:"#d08a1c", "stroke-width":1.5, "stroke-dasharray":"5 3"}));
-      svg.appendChild(svgEl("text", {x:x0 + cmPx / 2, y:18, "text-anchor":"middle", "font-size":11.5, "font-weight":"bold", fill:"#b8741a", "font-family":"Arial"},
-        "1 cm = " + el("miIgne").value + " ilmek"));
     }
     // cetvel
-    var cy = 112;
+    var cy = 88;
     svg.appendChild(svgEl("line", {x1:x0, y1:cy, x2:x1, y2:cy, stroke:"#1d2a14", "stroke-width":1.4}));
     for(var mm = 1; mm <= 25; mm++){
       if(mm % 10 === 0) continue;
@@ -762,7 +744,7 @@
     });
     svg.appendChild(svgEl("line", {x1:x1, y1:cy - 6, x2:x1, y2:cy + 6, stroke:"#1d2a14", "stroke-width":1.4}));
     svg.appendChild(svgEl("text", {x:x1, y:cy + 17, "text-anchor":"middle", "font-size":10, fill:"#6b7563", "font-family":"Arial"}, "2,54"));
-    svg.appendChild(svgEl("text", {x:170, y:cy + 40, "text-anchor":"middle", "font-size":12.5, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"},
+    svg.appendChild(svgEl("text", {x:170, y:cy + 38, "text-anchor":"middle", "font-size":12, "font-weight":"bold", fill:"#1d2a14", "font-family":"Arial"},
       "1 inç = 2,54 cm → " + (e ? Math.round(e) + " iğne" : "?")));
   }
   ["miIgne"].forEach(function(a){ el(a).addEventListener("input", incelikHesapla); });
