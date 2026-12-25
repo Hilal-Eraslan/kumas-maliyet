@@ -122,6 +122,15 @@
   .onek{position:relative}
   .onek i{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#8fa77d;font-size:15px;pointer-events:none}
   #sekme-maliyet .onek input{padding-left:26px;text-align:left}
+  .olcupanel{background:#a9cf8f;border-radius:14px;padding:10px 12px 12px;margin-top:10px}
+  .olcupanel label{color:#2f4a1d}
+  .olcupanel input{background:#fff;border-color:#fff}
+  .olcucip{display:flex;gap:8px}
+  .olcucip span{flex:1;background:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#4f584a;font-weight:600}
+  .olcucip b{display:block;font-size:16px;color:#1f2a18}
+  .ciftyon{display:grid;grid-template-columns:1fr 24px 1fr;align-items:end;gap:4px;margin-top:10px}
+  .ciftyon .ok{display:flex;justify-content:center;color:#2f4a1d;padding-bottom:11px}
+  .ciftyon .ok svg{width:18px;height:18px}
   .tanim{font-size:13px;line-height:1.5;color:#4f584a;background:#f4f7f1;border-radius:10px;padding:9px 11px;margin:8px 0 10px}
   .tanim b{color:#1f2a18}
   .kurgeri{display:block;margin:8px 0 0 auto;border:0;background:none;color:var(--y);font-weight:700;font-size:12.5px;padding:4px 0}
@@ -211,17 +220,23 @@
   <details class="kart hesapkart" data-grup="kumas">
     <summary><span>Kumaş Eni ve Gramajı <small class="ozet" id="olcuOzet"></small></span></summary>
     <div class="g2">
-      <div><label for="en">Kumaş eni (m)</label><input id="en" inputmode="decimal" placeholder="1,80"></div>
-      <div><label for="gramaj">Kumaş gramajı (gr/m²)</label><input id="gramaj" inputmode="decimal"></div>
+      <div><label for="en">En (m)</label><input id="en" inputmode="decimal" placeholder="1,80"></div>
+      <div><label for="gramaj">Gramaj (g/m²)</label><input id="gramaj" inputmode="decimal"></div>
     </div>
-    <div class="buyuk"><span>1 kg'de kaç metre?</span><b id="kgMetre">–</b></div>
-    <div class="not"><span>1 metre kumaş</span><b id="metreGr">–</b></div>
-    <p class="aciklama" style="margin:6px 0 0">Ondalıklı değerleri virgülle yaz (örn. en 1,80 m). Nokta da kabul edilir. Maliyet sekmesindeki metre fiyatı bu en ve gramajla hesaplanır.</p>
-    <hr class="ara">
-    <div class="g2">
-      <div><label for="olcuKg">Kilogram</label><input id="olcuKg" inputmode="decimal" placeholder="kg yaz"></div>
-      <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m yaz"></div>
+    <div class="olcupanel">
+      <div class="olcucip"><span>1 kg<b id="kgMetre">–</b></span><span>1 metre<b id="metreGr">–</b></span></div>
+      <div class="ciftyon">
+        <div><label for="olcuMt">Metre</label><input id="olcuMt" inputmode="decimal" placeholder="m yaz"></div>
+        <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4"/><path d="M20 16H5l4 4"/></svg></span>
+        <div><label for="olcuKg">Kg</label><input id="olcuKg" inputmode="decimal" placeholder="kg yaz"></div>
+      </div>
+      <div class="ciftyon">
+        <div><label for="kgFiyat">Kg fiyatı (₺)</label><input id="kgFiyat" inputmode="decimal" placeholder="₺/kg yaz"></div>
+        <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4"/><path d="M20 16H5l4 4"/></svg></span>
+        <div><label for="mtFiyat">Metre fiyatı (₺)</label><input id="mtFiyat" inputmode="decimal" placeholder="₺/m yaz"></div>
+      </div>
     </div>
+    <p class="aciklama" style="margin:8px 0 0">Birini yaz, yanındaki kendiliğinden hesaplanır. Ondalıklı değerleri virgülle yaz (örn. en 1,80 m); nokta da kabul edilir.</p>
   </details>
   <details class="kart hesapkart" data-grup="kumas">
     <summary><span>Numuneden Kumaş Gramajı <button type="button" class="bilgi-btn" data-bilgi="bilgi-numune" aria-label="Nasıl hesaplanır">i</button></span></summary>
@@ -557,8 +572,8 @@
             metre:metre, metreUsd: kurUsd ? metre/kurUsd : 0, kgMetre:kgMetre, toplamOran:toplamOran };
 
     el("kgMetre").textContent = kgMetre ? bicim2.format(kgMetre) + " m" : "–";
-    el("olcuOzet").textContent = (en > 0 && gramaj > 0) ? el("en").value + " m · " + el("gramaj").value + " g/m² · 1 kg = " + bicim2.format(kgMetre) + " m" : "Maliyetteki metre fiyatı için gir";
-    el("metreGr").textContent = (en > 0 && gramaj > 0) ? bicim2.format(en * gramaj) + " gr" : "–";
+    el("olcuOzet").textContent = (en > 0 && gramaj > 0) ? el("en").value + " m · " + el("gramaj").value + " g/m² · 1 kg = " + bicim2.format(kgMetre) + " m" : "En ve gramajı gir";
+    el("metreGr").textContent = (en > 0 && gramaj > 0) ? new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2}).format(en * gramaj) + " g" : "–";
     el("sOlcu").textContent = (en > 0 && gramaj > 0) ? "En " + el("en").value + " m · " + el("gramaj").value + " gr" : "Hesaplama sekmesinden gir";
     var o = el("toplamOran");
     o.textContent = "%" + bicim2.format(toplamOran);
@@ -684,9 +699,23 @@
   // ---- Miktar çevir (kg <-> metre) ----
   function kgMetreKatsayi(){ var en = sayi(el("en").value), gr = sayi(el("gramaj").value); return (en > 0 && gr > 0) ? 1000 / (en * gr) : 0; }
   var bicimSerbest = new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2});
-  el("olcuKg").addEventListener("input", function(){ var k = kgMetreKatsayi(), v = el("olcuKg").value; el("olcuMt").value = (v && k) ? bicimSerbest.format(sayi(v) * k) : ""; });
-  el("olcuMt").addEventListener("input", function(){ var k = kgMetreKatsayi(), v = el("olcuMt").value; el("olcuKg").value = (v && k) ? bicimSerbest.format(sayi(v) / k) : ""; });
-  ["en","gramaj"].forEach(function(a){ el(a).addEventListener("input", function(){ if(el("olcuKg").value) el("olcuKg").dispatchEvent(new Event("input")); }); });
+  // iki yönlü: hangi kutuya son yazıldıysa öteki ondan hesaplanır
+  var sonOlcu = "mt", sonFiyat = "kg";
+  function olcuCevir(kaynak){
+    var k = kgMetreKatsayi(); if(kaynak) sonOlcu = kaynak;
+    if(sonOlcu === "kg"){ var v = el("olcuKg").value; el("olcuMt").value = (v && k) ? bicimSerbest.format(sayi(v) * k) : ""; }
+    else { var m = el("olcuMt").value; el("olcuKg").value = (m && k) ? bicimSerbest.format(sayi(m) / k) : ""; }
+  }
+  function fiyatCevir(kaynak){
+    var k = kgMetreKatsayi(); if(kaynak) sonFiyat = kaynak;
+    if(sonFiyat === "kg"){ var v = el("kgFiyat").value; el("mtFiyat").value = (v && k) ? bicim2.format(sayi(v) / k) : ""; }
+    else { var m = el("mtFiyat").value; el("kgFiyat").value = (m && k) ? bicim2.format(sayi(m) * k) : ""; }
+  }
+  el("olcuKg").addEventListener("input", function(){ olcuCevir("kg"); });
+  el("olcuMt").addEventListener("input", function(){ olcuCevir("mt"); });
+  el("kgFiyat").addEventListener("input", function(){ fiyatCevir("kg"); });
+  el("mtFiyat").addEventListener("input", function(){ fiyatCevir("mt"); });
+  ["en","gramaj"].forEach(function(a){ el(a).addEventListener("input", function(){ olcuCevir(); fiyatCevir(); }); });
 
   // ---- İplik numara çevrimi (hepsi Nm üzerinden) ----
   var LIBRE = 453.59237, YARDA = 0.9144;
@@ -740,7 +769,7 @@
     clearTimeout(otoZaman); gecmiseYaz();            // önceki hesap geçmişte kalsın
     ["ad","kalite","orme","boya","en","gramaj"].forEach(function(a){ el(a).value = ""; });
     iplikleriKur([{bilgi:"",oran:"100",doviz:"USD",fiyat:""}]);
-    el("olcuKg").value = ""; el("olcuMt").value = "";
+    el("olcuKg").value = ""; el("olcuMt").value = ""; el("kgFiyat").value = ""; el("mtFiyat").value = "";
     hesapla(); el("kaydirma").scrollTop = 0;
     bildir("Temizlendi · önceki hesap Geçmiş'te");
   });
