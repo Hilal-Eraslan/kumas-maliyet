@@ -572,7 +572,7 @@
             metre:metre, metreUsd: kurUsd ? metre/kurUsd : 0, kgMetre:kgMetre, toplamOran:toplamOran };
 
     el("kgMetre").textContent = kgMetre ? bicim2.format(kgMetre) + " m" : "–";
-    el("olcuOzet").textContent = (en > 0 && gramaj > 0) ? el("en").value + " m · " + el("gramaj").value + " g/m² · 1 kg = " + bicim2.format(kgMetre) + " m" : "En ve gramajı gir";
+    el("olcuOzet").textContent = (en > 0 && gramaj > 0) ? el("en").value + " m · " + el("gramaj").value + " g/m² · 1 kg = " + bicim2.format(kgMetre) + " m" : "";
     el("metreGr").textContent = (en > 0 && gramaj > 0) ? new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2}).format(en * gramaj) + " g" : "–";
     el("sOlcu").textContent = (en > 0 && gramaj > 0) ? "En " + el("en").value + " m · " + el("gramaj").value + " gr" : "Hesaplama sekmesinden gir";
     var o = el("toplamOran");
