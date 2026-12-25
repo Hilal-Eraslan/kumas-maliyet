@@ -85,6 +85,11 @@
   .bilgi-kutu{display:none;background:#f3f7ee;border-left:3px solid var(--y);border-radius:6px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;line-height:1.5}
   .bilgi-kutu span{color:var(--g);font-size:12.5px}
   .bilgi-kutu.acik{display:block}
+  .bilgi-kutu .bkb{font-size:13px;font-weight:800;color:var(--y);margin:10px 0 6px;padding-top:8px;border-top:1px dashed #cfdcc4}
+  .bilgi-kutu .bp{font-size:13px;line-height:1.55;margin:0 0 8px;color:#2b3424}
+  .bilgi-kutu .bp b{color:#1f2a18}
+  .bilgi-kutu table{width:100%;border-collapse:collapse;margin:2px 0 8px;font-size:13px;line-height:1.45}
+  .bilgi-kutu td{padding:3px 2px;border-bottom:1px solid #dde5d5;vertical-align:top}
   .secim{display:grid;grid-template-columns:1fr 1fr;background:#eef1ea;border-radius:9px;padding:3px;gap:3px;margin-bottom:8px}
   .secim button{border:0;background:none;border-radius:7px;padding:8px;font-size:13px;font-weight:700;color:var(--g)}
   .secim button.aktif{background:#fff;color:var(--y);box-shadow:0 1px 2px rgba(0,0,0,.12)}
@@ -252,14 +257,8 @@
   </details>
   <details class="kart hesapkart" data-grup="iplik">
     <summary><span>İplik Numara Dönüşümü <button type="button" class="bilgi-btn" data-bilgi="bilgi-donusum" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-donusum"><b>Nasıl hesaplanır?</b><br>Tüm dönüşümler Nm üzerinden yapılır:<br>Nm = Ne × 1,693 · Ne = Nm ÷ 1,693<br>Tex = 1000 ÷ Nm<br>dTex = 10.000 ÷ Nm (= Tex × 10)<br>Denye = 9000 ÷ Nm (= Tex × 9)<br><span>1,693 = 768 m (840 yarda) ÷ 453,6 g (1 libre). Numuneden iplik numara hesabında bu sayı yuvarlanarak 1,69 alınır.<br>Örnek: 30 Ne → Nm = 30 × 1,693 = 50,80 · Tex = 1000 ÷ 50,80 = 19,68 · dTex = 10.000 ÷ 50,80 = 196,85 · Denye = 9000 ÷ 50,80 = 177,16</span></div>
-    <div class="g2">
-      <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
-      <div><label for="dDeger">Numara</label><input id="dDeger" inputmode="decimal" placeholder="Örn: 30"></div>
-    </div>
-    <div class="sonucizgara" id="cSonuc2"></div>
-    <details style="margin-top:6px">
-      <summary>Kısaltmalar ne demek?</summary>
+    <div class="bilgi-kutu" id="bilgi-donusum"><b>Nasıl hesaplanır?</b><br>Tüm dönüşümler Nm üzerinden yapılır:<br>Nm = Ne × 1,693 · Ne = Nm ÷ 1,693<br>Tex = 1000 ÷ Nm<br>dTex = 10.000 ÷ Nm (= Tex × 10)<br>Denye = 9000 ÷ Nm (= Tex × 9)<br><span>1,693 = 768 m (840 yarda) ÷ 453,6 g (1 libre). Numuneden iplik numara hesabında bu sayı yuvarlanarak 1,69 alınır.<br>Örnek: 30 Ne → Nm = 30 × 1,693 = 50,80 · Tex = 1000 ÷ 50,80 = 19,68 · dTex = 10.000 ÷ 50,80 = 196,85 · Denye = 9000 ÷ 50,80 = 177,16</span>
+      <div class="bkb">Bilgiler</div>
       <table>
         <tr><td><b>Nm</b></td><td>Metrik numara: 1 gramdaki metre</td></tr>
         <tr><td><b>Ne</b></td><td>İngiliz pamuk numarası: 1 libredeki 768 m'lik çile sayısı</td></tr>
@@ -267,11 +266,25 @@
         <tr><td><b>dTex</b></td><td>10.000 metre ipliğin gram cinsinden ağırlığı</td></tr>
         <tr><td><b>Denye</b></td><td>9000 metre ipliğin gram cinsinden ağırlığı</td></tr>
       </table>
-    </details>
+      <p class="bp"><b>İplik cinsi ve numarası:</b> Her iplik her makinede çalışmaya uygun değildir; makinenin inceliğine uygun iplik numarası seçilmelidir. İplik kalınlaştıkça kumaş eni belli oranda artar; ince iplikte ilmek boyu küçültülmesi gerektiğinden kumaş eni belli oranda daralır.</p>
+    </div>
+    <div class="g2">
+      <div><label for="dSistem">Sistem</label><select id="dSistem"></select></div>
+      <div><label for="dDeger">Numara</label><input id="dDeger" inputmode="decimal" placeholder="Örn: 30"></div>
+    </div>
+    <div class="sonucizgara" id="cSonuc2"></div>
   </details>
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine İnceliği (E / G) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği (1 inç'teki iğne sayısı) = 1 cm'deki ilmek sayısı × 2,54<br><span>Makine inceliği, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Bir ilmeği bir iğne oluşturduğu için 1 cm'deki ilmek sayısı 2,54 ile çarpılarak 1 inç'teki iğne sayısı bulunur. Örnek: 1 cm'de 11 ilmek → 11 × 2,54 = 27,94 ≅ 28 E.<br>Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.<br>Yuvarlak örmede makine inceliği kumaştaki cm başına ilmek çubuğu sayısını belirlediği için kumaş enini ve çekmesini etkiler.<br>Kumaşta 2,54 cm (1 inç) içindeki ilmek çubukları doğrudan sayılırsa çarpmaya gerek kalmadan aynı sonuç bulunur.<br>Kumaş örüldükten ve terbiyeden sonra çekebildiği için kumaştan sayılarak bulunan değer yaklaşıktır.</span></div>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>Makine inceliği (1 inç'teki iğne sayısı) = 1 cm'deki ilmek sayısı × 2,54<br><span>Örnek: 1 cm'de 11 ilmek → 11 × 2,54 = 27,94 ≅ 28 E.</span>
+      <div class="bkb">Bilgiler</div>
+      <p class="bp"><b>Makine inceliği (fein / gauge):</b> Makine inceliği, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır. Yuvarlak örmede <b>fein (fayn)</b> denir ve <b>E</b> ile gösterilir: 28 E, 1 inç'te 28 iğne demektir. Düz örmede <b>gauge (geyç)</b> denir ve <b>G</b> ile gösterilir: 5 G, 1 inç'te 5 iğne demektir.</p>
+      <p class="bp"><b>İğne ve ilmek:</b> Bir ilmeği bir iğne oluşturduğu için 1 cm'deki ilmek sayısı 2,54 ile çarpılarak 1 inç'teki iğne sayısı bulunur.</p>
+      <p class="bp"><b>İlmek Çubuğu Sıklığı:</b> İlmek çubuk sıklığı, 1 cm’deki ilmek sayısına denir. İlmek sayısı, makine inceliği ile doğru orantılı olduğundan kumaş enini ve çekmesini etkiler. İlmeklerin boy ayarı küçültülürse 1 cm’deki ilmek sayısı artarken ilmeklerin boy ayarı büyütülürse 1 cm’deki ilmek sayısı azalır.</p>
+      <p class="bp"><b>İlmek Sıra Sıklığı:</b> İlmek sıra/satır sıklığı, 1 cm’deki satır sayısına denir.</p>
+      <p class="bp">İlmek çubuklarını iğne yardımı ile sayabileceğiniz gibi tek tek sökerek de sayabilirsiniz.</p>
+      <p class="bp"><b>Ölçüm neden yaklaşık?</b> Kumaş örüldükten ve terbiyeden sonra çekebildiği için kumaştan sayılarak bulunan değer yaklaşıktır.</p>
+    </div>
     <p class="aciklama">Kumaşta enine yönde 1 cm'deki ilmekleri (ilmek çubuklarını) say ve yaz; 1 inç'teki iğne sayısı, yani yaklaşık makine inceliği (fayn) bulunur.</p>
     <details class="adim-detay"><summary>Ölçüm adımları</summary>
     <ol class="adimlar">
@@ -291,9 +304,13 @@
 
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Toplam İğne Sayısı (Yuvarlak Örme) <button type="button" class="bilgi-btn" data-bilgi="bilgi-tis" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-tis"><b>Nasıl hesaplanır?</b><br>Tek plakalı: TİS = D × π × E<br>Çift plakalı: TİS = D × π × E × 2<br><span>D: makine çapı (pus) · π: 3,14 · E: makine inceliği (fein).<br>Bir ilmeği bir iğne oluşturduğu için iğne sayısı aynı zamanda ilmek sayısını verir ve kumaş genişliğini belirleyen en önemli unsurdur. Yuvarlak örmede iğne plakası silindir şeklinde olduğundan plaka genişliği yerine makine çapı kullanılır.<br>Örnek 1: 3" çap, 14 E tek plakalı çorap makinesi → 3 × 3,14 × 14 = 131,88 ≅ 132 iğne<br>Örnek 2: 30" çap, 18 E çift plakalı makine → 30 × 3,14 × 18 × 2 = 3.391,2 ≅ 3.391 iğne</span></div>
+    <div class="bilgi-kutu" id="bilgi-tis"><b>Nasıl hesaplanır?</b><br>Tek plakalı: TİS = D × π × E<br>Çift plakalı: TİS = D × π × E × 2<br><span>D: makine çapı (pus) · π: 3,14 · E: makine inceliği (fein).<br>Örnek 1: 3" çap, 14 E tek plakalı çorap makinesi → 3 × 3,14 × 14 = 131,88 ≅ 132 iğne<br>Örnek 2: 30" çap, 18 E çift plakalı makine → 30 × 3,14 × 18 × 2 = 3.391,2 ≅ 3.391 iğne</span>
+      <div class="bkb">Bilgiler</div>
+      <p class="bp"><b>Makine çapı (D):</b> Yuvarlak örme makinesinde silindir iğne plakasının (kovanın) çapıdır. Pus olarak belirtilir ve inç cinsinden hesaplanır. Örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar.</p>
+      <p class="bp">Yuvarlak örmede iğne plakası silindir şeklinde olduğundan plaka genişliği yerine makine çapı kullanılır.</p>
+      <p class="bp"><b>İğne sayısı:</b> Bir ilmeği bir iğne oluşturduğu için iğne sayısı aynı zamanda ilmek sayısını verir ve kumaş genişliğini belirleyen en önemli unsurdur.</p>
+    </div>
     <p class="aciklama">Makine çapı ve inceliğinden toplam iğne sayısını bulur.</p>
-    <p class="tanim"><b>Makine çapı (D):</b> Yuvarlak örme makinesinde silindir iğne plakasının (kovanın) çapıdır. Pus olarak belirtilir ve inç cinsinden hesaplanır. Örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar.</p>
     <div class="secim" id="tisPlaka">
       <button type="button" class="aktif" data-plaka="1">Tek plakalı</button>
       <button type="button" data-plaka="2">Çift plakalı</button>
@@ -311,7 +328,11 @@
 
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine Çapı (Pus) Hesabı <button type="button" class="bilgi-btn" data-bilgi="bilgi-pus" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-pus"><b>Nasıl hesaplanır?</b><br>Pus = Açık en (cm) × 1 cm'deki ilmek çubuğu sayısı ÷ (3,1416 × Fayn)<br><span>Tüp kumaşta tüp eni 2 ile çarpılır.<br>Açık en ile 1 cm'deki ilmek çubuğu sayısının çarpımı kumaştaki toplam ilmek çubuğu sayısını, yani yaklaşık toplam iğne sayısını verir. Bu sayı 3,1416 × fayn'a bölünerek makine çapı (pus) bulunur.<br>Elastanlı, ribana, interlok veya terbiye işlemi görmüş kumaşlarda bu değer gerçek makine çapından farklı çıkabilir; sonuç ön tahmindir.</span></div>
+    <div class="bilgi-kutu" id="bilgi-pus"><b>Nasıl hesaplanır?</b><br>Pus = Açık en (cm) × 1 cm'deki ilmek çubuğu sayısı ÷ (3,1416 × Fayn)<br><span>Tüp kumaşta tüp eni 2 ile çarpılır.<br>Örnek: 180 × 11 = 1.980 ÷ (3,1416 × 28) = 22,51 ≅ 23 pus</span>
+      <div class="bkb">Bilgiler</div>
+      <p class="bp"><b>Toplam ilmek çubuğu:</b> Açık en ile 1 cm'deki ilmek çubuğu sayısının çarpımı kumaştaki toplam ilmek çubuğu sayısını, yani yaklaşık toplam iğne sayısını verir. Bu sayı 3,1416 × fayn'a bölünerek makine çapı (pus) bulunur.</p>
+      <p class="bp"><b>Ön tahmin:</b> Elastanlı, ribana, interlok veya terbiye işlemi görmüş kumaşlarda bu değer gerçek makine çapından farklı çıkabilir; sonuç ön tahmindir.</p>
+    </div>
     <p class="aciklama">Kumaşın enini, 1 cm'deki ilmek çubuğu sayısını ve makine inceliğini (fayn) yaz; yaklaşık makine çapı (pus) bulunur.</p>
     <div class="secim" id="pusTip">
       <button type="button" class="aktif" data-tip="1">Açık en</button>
@@ -327,13 +348,6 @@
     <p class="aciklama" style="margin-top:6px" id="pusNot"></p>
   </details>
 
-  <details class="kart hesapkart" data-grup="makine">
-    <summary><span>Makine Çapı ve Kumaş Enine Etkileri</span></summary>
-    <p><b>İlmek Çubuğu Sıklığı:</b> İlmek çubuk sıklığı, 1 cm’deki ilmek sayısına denir. İlmek sayısı, makine inceliği ile doğru orantılı olduğundan kumaş enini ve çekmesini etkiler. İlmeklerin boy ayarı küçültülürse 1 cm’deki ilmek sayısı artarken ilmeklerin boy ayarı büyütülürse 1 cm’deki ilmek sayısı azalır.</p>
-    <p><b>İlmek Sıra Sıklığı:</b> İlmek sıra/satır sıklığı, 1 cm’deki satır sayısına denir.</p>
-    <p>İlmek çubuklarını iğne yardımı ile sayabileceğiniz gibi tek tek sökerek de sayabilirsiniz.</p>
-    <p><b>İplik cinsi ve numarası:</b> Her iplik her makinede çalışmaya uygun değildir; makinenin inceliğine uygun iplik numarası seçilmelidir. İplik kalınlaştıkça kumaş eni belli oranda artar; ince iplikte ilmek boyu küçültülmesi gerektiğinden kumaş eni belli oranda daralır.</p>
-  </details>
   </div>
 </div></main>
 
