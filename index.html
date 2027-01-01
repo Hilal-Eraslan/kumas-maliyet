@@ -141,11 +141,30 @@
   .bilgi-kutu .kiyas td small{display:block;font-weight:400;color:#7d8478;font-size:10.5px;margin-top:2px}
   .kiyas .d{background:#fdf1e4}.kiyas .y{background:#e9f1fb}.kiyas th.d{background:#fbdcb8}.kiyas th.y{background:#cfe2f7}
   .tablokap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
-  .ktablo{min-width:640px;font-size:12px}
-  .ktablo th{text-align:left;font-size:11.5px;color:#5f6a58;padding:4px 3px;border-bottom:1.5px solid #cfdcc4;white-space:nowrap}
-  .ktablo td{padding:4px 3px;white-space:nowrap}
-  .ktablo td:first-child{white-space:normal;min-width:110px;font-weight:600}
-  .ktablo tr.secili td{background:#eef5e8;font-weight:700}
+  .ktablo{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  .ktablo th{font-size:11px;color:#7d8478;font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid #e3e7de;white-space:nowrap}
+  .ktablo td{padding:9px 4px;text-align:right;border-bottom:1px solid #f0f2ee;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ktablo th:first-child,.ktablo td:first-child{text-align:left;white-space:normal}
+  .ktablo tr.secili td{color:#375623;font-weight:700}
+  .ktablo tr.secili td:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5e8f3a;margin-right:6px;vertical-align:1px}
+  .miMay{margin-top:12px;background:#f4f7f1;border-radius:12px;padding:10px}
+  .miMay b{font-size:12.5px;color:#1f2a18}
+  .miMay .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+  .miMay .g div{text-align:center;background:#fff;border-radius:8px;padding:6px 0}
+  .miMay .g small{display:block;font-size:10px;color:#7d8478}
+  .miMay .g span{font-weight:800;font-size:13px}
+  .miKartlar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .miKart{border:1.5px solid #e3e7de;border-radius:14px;padding:10px;background:#fff}
+  .miKart.aktif{border-color:#5e8f3a;background:#f4f9ef}
+  .miKart label{font-size:12.5px;font-weight:800;color:var(--y);margin-bottom:6px}
+  .miKart input{height:46px;text-align:center;font-size:20px;font-weight:700}
+  .miCarpan{font-size:12px;color:#5f6a58;margin-top:6px;text-align:center}
+  .miCarpan b{color:#1f2a18}
+  .miSonucKart{background:#a9cf8f;border-radius:14px;padding:12px 14px;margin:12px 0 10px}
+  .miSonucKart small{display:block;font-size:12.5px;color:#2f4a1d;font-weight:700}
+  .miSonucKart div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .miSonucKart b{font-size:30px;color:#1f3314;line-height:1.15}
+  .miSonucKart span{font-size:13.5px;color:#2f4a1d;font-weight:700}
   .tanim{font-size:13px;line-height:1.5;color:#4f584a;background:#f4f7f1;border-radius:10px;padding:9px 11px;margin:8px 0 10px}
   .tanim b{color:#1f2a18}
   .kurgeri{display:block;margin:8px 0 0 auto;border:0;background:none;color:var(--y);font-weight:700;font-size:12.5px;padding:4px 0}
@@ -333,22 +352,16 @@
     </details>
     <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 188" role="img" aria-label="1 inç genişlikte makine inceliği"></svg>
     <div><label for="miKalite">Kumaş kalitesi</label><select id="miKalite"></select></div>
-    <div class="g2" style="margin-top:8px">
-      <div><label for="miIgne">1 cm'deki ilmek (may)</label><input id="miIgne" inputmode="decimal" value="14,5"></div>
-      <div><label for="miKatsayi">× 2,54 × çekme payı</label><input id="miKatsayi" class="pasif" value="1,9 (2,54 × 0,75)" readonly tabindex="-1"></div>
+    <div class="miKartlar">
+      <div class="miKart aktif" id="miKartCm"><label for="miIgne">1 cm'de saydıysan</label><input id="miIgne" inputmode="decimal" value="14,5"><div class="miCarpan" id="miCarpanCm">× <b>1,9</b> (2,54 × 0,75)</div></div>
+      <div class="miKart" id="miKartInc"><label for="miInc">1 inçte saydıysan</label><input id="miInc" inputmode="decimal"><div class="miCarpan" id="miCarpanInc">× <b>0,75</b> çekme payı</div></div>
     </div>
-    <div class="g2" style="margin-top:8px">
-      <div><label for="miInc">1 inç'teki ilmek (may)</label><input id="miInc" inputmode="decimal"></div>
-      <div><label for="miCekme">× Çekme payı</label><input id="miCekme" class="pasif" value="0,75" readonly tabindex="-1"></div>
-    </div>
-    <p class="aciklama" style="margin:6px 0 0">Hangi kutuya yazarsan hesap onunla yapılır; öteki kutuda karşılığı görünür (1 inç = 2,54 cm).</p>
-    <div class="buyuk"><span>Makine inceliği (yaklaşık)</span><b id="miSonuc">–</b></div>
-    <div class="not"><span>Sapma aralığı</span><b id="miAralik">–</b></div>
+    <div class="miSonucKart"><small>Makine inceliği (yaklaşık)</small><div><b id="miSonuc">–</b><span id="miAralik"></span></div></div>
     <details class="adim-detay"><summary>Katsayı tablosu</summary>
-      <div class="tablokap"><table class="ktablo"><thead><tr><th>Kalite</th><th>Çekme payı</th><th>Katsayı<br>(2,54 × çekme payı)</th><th>18 fein</th><th>20 fein</th><th>24 fein</th><th>28 fein</th><th>32 fein</th><th>Sapma payı</th></tr></thead><tbody id="miTablo"></tbody></table></div>
-      <p class="aciklama" style="margin-top:6px">Katsayı = 2,54 × çekme payı. Fein sütunları: o feinde 1 cm'de sayılması beklenen may. Sapma payında yüzdenin yanındaki fein karşılığı, o kalitede yaygın olan feine göre yazılmıştır.</p>
+      <table class="ktablo"><thead><tr><th>Kalite</th><th>Çekme payı</th><th>Katsayı</th><th>Sapma</th></tr></thead><tbody id="miTablo"></tbody></table>
+      <div class="miMay"><b id="miMayBaslik">Süprem · 1 cm'de beklenen may</b><div class="g" id="miMay"></div></div>
+      <p class="aciklama" style="margin-top:8px">Katsayı = 2,54 × çekme payı. Sapma, o kalitede yaygın olan feine göre ± fein olarak yazılmıştır. Beklenen may: o feinde 1 cm'de sayılması beklenen ilmek.</p>
     </details>
-  </details>
   </details>
 
   <details class="kart hesapkart" data-grup="makine">
@@ -851,7 +864,7 @@
     KALITELER.forEach(function(q, i){
       var o = document.createElement("option"); o.value = i; o.textContent = q.ad + " · " + bicimK.format(q.k); sel.appendChild(o);
       var tr = document.createElement("tr"); tr.setAttribute("data-i", i);
-      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.c) + "</td><td>" + bicimK.format(q.k) + "</td>" + q.f.map(function(v){ return "<td>" + (v == null ? "-" : bicimK.format(v)) + "</td>"; }).join("") + "<td>±%" + q.p + " (" + q.pf + ")</td>";
+      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.c) + "</td><td>" + bicimK.format(q.k) + "</td><td>" + q.pf + "</td>";
       tb.appendChild(tr);
     });
     var kayit = {}; try { kayit = JSON.parse(localStorage.getItem("kumasMaliyet.incelik") || "{}"); } catch(h){}
@@ -897,7 +910,11 @@
   var miKaynak = "cm";
   function incelikHesapla(){
     var sec = +el("miKalite").value, kal = KALITELER[sec] || KALITELER[0];
-    el("miKatsayi").value = bicimK.format(kal.k) + " (2,54 × " + bicimK.format(kal.c) + ")"; el("miCekme").value = bicimK.format(kal.c);
+    el("miCarpanCm").innerHTML = "× <b>" + bicimK.format(kal.k) + "</b> (2,54 × " + bicimK.format(kal.c) + ")";
+    el("miCarpanInc").innerHTML = "× <b>" + bicimK.format(kal.c) + "</b> çekme payı";
+    el("miKartCm").classList.toggle("aktif", miKaynak === "cm"); el("miKartInc").classList.toggle("aktif", miKaynak === "inc");
+    el("miMayBaslik").textContent = kal.ad + " · 1 cm'de beklenen may";
+    el("miMay").innerHTML = [18,20,24,28,32].map(function(fe, i){ return "<div><small>" + fe + " fein</small><span>" + (kal.f[i] == null ? "-" : bicimK.format(kal.f[i])) + "</span></div>"; }).join("");
     var e = 0, formul = "";
     if(miKaynak === "inc"){
       var inc = sayi(el("miInc").value);
@@ -912,8 +929,8 @@
     el("miSonuc").textContent = e ? "≈ " + yuv + " E" : "–";
     if(e){
       var alt = Math.round(yuv * (1 - kal.p / 100)), ust = Math.round(yuv * (1 + kal.p / 100));
-      el("miAralik").textContent = alt + " – " + ust + " E (±%" + kal.p + ")";
-    } else el("miAralik").textContent = "–";
+      el("miAralik").textContent = alt + " – " + ust + " E · " + kal.pf;
+    } else el("miAralik").textContent = "";
     Array.prototype.forEach.call(document.querySelectorAll("#miTablo tr"), function(tr){ tr.classList.toggle("secili", +tr.getAttribute("data-i") === sec); });
     incelikKaydet();
     incelikGorsel(e ? yuv : 0, e ? formul + " = " + bicim2.format(e) + " ≅ " + yuv : "");
