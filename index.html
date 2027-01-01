@@ -351,9 +351,9 @@
       <div class="miKart" id="miKartInc"><label for="miInc">1 inçte saydıysan</label><input id="miInc" inputmode="decimal"><div class="miCarpan" id="miCarpanInc">× <b>0,75</b> çekme payı</div></div>
     </div>
     <div class="miSonucKart"><small>Makine inceliği (yaklaşık)</small><div><b id="miSonuc">–</b><span id="miAralik"></span></div></div>
-    <details class="adim-detay"><summary>Sapma payları</summary>
-      <table class="ktablo"><thead><tr><th>Kalite</th><th>Sapma</th></tr></thead><tbody id="miTablo"></tbody></table>
-      <p class="aciklama" style="margin-top:8px">Sapma, o kalitede yaygın olan feine göre ± fein olarak yazılmıştır.</p>
+    <details class="adim-detay"><summary>Çekme ve sapma payları</summary>
+      <table class="ktablo"><thead><tr><th>Kalite</th><th>Çekme payı</th><th>Sapma payı</th></tr></thead><tbody id="miTablo"></tbody></table>
+      <p class="aciklama" style="margin-top:8px">Katsayı = 2,54 × çekme payı. Sapma, o kalitede yaygın olan feine göre ± fein olarak yazılmıştır.</p>
     </details>
   </details>
 
@@ -857,7 +857,7 @@
     KALITELER.forEach(function(q, i){
       var o = document.createElement("option"); o.value = i; o.textContent = q.ad + " · " + bicimK.format(q.k); sel.appendChild(o);
       var tr = document.createElement("tr"); tr.setAttribute("data-i", i);
-      tr.innerHTML = "<td>" + q.ad + "</td><td>" + q.pf + "</td>";
+      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.c) + "</td><td>" + q.pf + "</td>";
       tb.appendChild(tr);
     });
     var kayit = {}; try { kayit = JSON.parse(localStorage.getItem("kumasMaliyet.incelik") || "{}"); } catch(h){}
