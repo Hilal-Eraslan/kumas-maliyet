@@ -306,7 +306,7 @@
   </details>
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine İnceliği (E) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'de saydıysan: ilmek × katsayı<br>1 inçte saydıysan: ilmek × çekme payı<br>Katsayı = 2,54 × çekme payı<br><span>Bu kartta 1 cm'de sayıldığı için yalnızca katsayı kullanılır; çekme payıyla ya da 2,54 ile ayrıca çarpılmaz.<br>Örnek: Elastansız interlok, 1 cm'de 18 ilmek → 18 × 1,7 = 30,6, yani yaklaşık 31 fein.<br>Sapma payı hesaba girmez; çıkan sonucun ne kadar oynayabileceğini gösterir (bu örnekte 31 ±3 fein).</span>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'de saydıysan: ilmek × katsayı<br>1 inçte saydıysan: ilmek × çekme payı<br>Katsayı = 2,54 × çekme payı<br><span>Hangi kutuya yazarsan o kullanılır: 1 cm kutusu katsayıyla, 1 inç kutusu çekme payıyla çarpılır; ayrıca 2,54 ile çarpılmaz.<br>Örnek: Elastansız interlok, 1 cm'de 18 ilmek → 18 × 1,7 = 30,6, yani yaklaşık 31 fein.<br>Sapma payı hesaba girmez; çıkan sonucun ne kadar oynayabileceğini gösterir (bu örnekte 31 ±3 fein).</span>
       <div class="bkb">Bilgiler</div>
       <p class="bp"><b>Makine inceliği (fein / gauge):</b><br>Örme makinelerinde, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır.<br>28 E, 1 inçte 28 iğne olduğu anlamına gelir.<br>Yuvarlak örmede fein (fayn) denir. E ya da ( ″ ) ya da in sembolü ile gösterilir.</p>
       <p class="bp"><b>Etkiler</b><br>Örme makinelerinde makine inceliği üretimde kullanılacak iplik numarası, çalışma hızı, örgü cinsi, üretilen kumaş enini ve en çekmesini doğrudan etkiler.</p>
@@ -327,8 +327,8 @@
     <ol class="adimlar">
       <li>Kumaş kalitesini seç.</li>
       <li>Kumaşı düz bir zemine ser.</li>
-      <li>Kumaşın ön yüzünde, enine yönde 1 cm içindeki ilmek çubuklarını (may) say ve kutuya yaz.</li>
-      <li>Uygulama bu sayıyı kalite katsayısıyla çarpar, yaklaşık makine inceliğini ve sapma aralığını gösterir.</li>
+      <li>Kumaşın ön yüzünde, enine yönde 1 cm ya da 1 inç içindeki ilmek çubuklarını (may) say ve ilgili kutuya yaz.</li>
+      <li>Uygulama 1 cm'deki sayıyı katsayıyla, 1 inç'teki sayıyı çekme payıyla çarpar, yaklaşık makine inceliğini ve sapma aralığını gösterir.</li>
     </ol>
     </details>
     <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 188" role="img" aria-label="1 inç genişlikte makine inceliği"></svg>
@@ -337,6 +337,11 @@
       <div><label for="miIgne">1 cm'deki ilmek (may)</label><input id="miIgne" inputmode="decimal" value="14,5"></div>
       <div><label for="miKatsayi">× Katsayı · tablodan</label><input id="miKatsayi" class="pasif" value="1,9" readonly tabindex="-1"></div>
     </div>
+    <div class="g2" style="margin-top:8px">
+      <div><label for="miInc">1 inç'teki ilmek (may)</label><input id="miInc" inputmode="decimal"></div>
+      <div><label for="miCekme">× Çekme payı · tablodan</label><input id="miCekme" class="pasif" value="0,75" readonly tabindex="-1"></div>
+    </div>
+    <p class="aciklama" style="margin:6px 0 0">Hangi kutuya yazarsan hesap onunla yapılır; öteki kutuda karşılığı görünür (1 inç = 2,54 cm).</p>
     <div class="buyuk"><span>Makine inceliği (yaklaşık)</span><b id="miSonuc">–</b></div>
     <div class="not"><span>Sapma aralığı</span><b id="miAralik">–</b></div>
     <details class="adim-detay"><summary>Katsayı tablosu</summary>
@@ -860,7 +865,7 @@
     var svg = el("incelikSvg");
     var T = function(x, y, t, boy, kalin, renk){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + boy + '" font-weight="' + (kalin ? 700 : 400) + '" fill="' + (renk || "#1d2a14") + '" font-family="Arial">' + t + '</text>'; };
     var ok = function(x1, x2, y){ return '<line x1="' + (x1 + 3) + '" y1="' + y + '" x2="' + (x2 - 3) + '" y2="' + y + '" stroke="#1d2a14" stroke-width="1"/><path d="M' + x1 + ' ' + y + ' l6 -3.2 v6.4z M' + x2 + ' ' + y + ' l-6 -3.2 v6.4z" fill="#1d2a14"/>'; };
-    if(!fein){ svg.innerHTML = T(170, 103, "1 cm'deki may sayısını yaz", 12, false, "#6b7563"); return; }
+    if(!fein){ svg.innerHTML = T(170, 94, "1 cm'deki ya da 1 inç'teki may sayısını yaz", 12, false, "#6b7563"); return; }
     var n = Math.min(Math.max(fein, 1), 40), x0 = 20, W = 300, y0 = 46, H = 104, sp = W / n, h = sp * 1.05, kal = Math.max(1.3, sp * 0.15), igBoy = 18;
     var m = '<defs><clipPath id="miKlip"><rect x="' + x0 + '" y="64" width="' + W + '" height="86"/></clipPath></defs>';
     m += T(170, 16, "≈ " + fein + " E", 14, true) + T(170, 30, not, 10, false, "#6b7563") + ok(x0, x0 + W, 40);
@@ -889,11 +894,21 @@
     m += '</g>' + ok(x0, x0 + W, 164) + T(170, 180, "1 inç (2,54 cm)", 10, true);
     svg.innerHTML = m;
   }
+  var miKaynak = "cm";
   function incelikHesapla(){
     var sec = +el("miKalite").value, kal = KALITELER[sec] || KALITELER[0];
-    el("miKatsayi").value = bicimK.format(kal.k);
-    var may = sayi(el("miIgne").value);
-    var e = may > 0 ? may * kal.k : 0, yuv = Math.round(e);
+    el("miKatsayi").value = bicimK.format(kal.k); el("miCekme").value = bicimK.format(kal.c);
+    var e = 0, formul = "";
+    if(miKaynak === "inc"){
+      var inc = sayi(el("miInc").value);
+      el("miIgne").value = inc > 0 ? bicimK.format(Math.round(inc / 2.54 * 100) / 100) : "";
+      if(inc > 0){ e = inc * kal.c; formul = el("miInc").value + " × " + bicimK.format(kal.c); }
+    } else {
+      var may = sayi(el("miIgne").value);
+      el("miInc").value = may > 0 ? bicimK.format(Math.round(may * 2.54 * 100) / 100) : "";
+      if(may > 0){ e = may * kal.k; formul = el("miIgne").value + " × " + bicimK.format(kal.k); }
+    }
+    var yuv = Math.round(e);
     el("miSonuc").textContent = e ? "≈ " + yuv + " E" : "–";
     if(e){
       var alt = Math.round(yuv * (1 - kal.p / 100)), ust = Math.round(yuv * (1 + kal.p / 100));
@@ -901,9 +916,10 @@
     } else el("miAralik").textContent = "–";
     Array.prototype.forEach.call(document.querySelectorAll("#miTablo tr"), function(tr){ tr.classList.toggle("secili", +tr.getAttribute("data-i") === sec); });
     incelikKaydet();
-    incelikGorsel(e ? yuv : 0, e ? el("miIgne").value + " × " + bicimK.format(kal.k) + " = " + bicim2.format(e) + " ≅ " + yuv : "");
+    incelikGorsel(e ? yuv : 0, e ? formul + " = " + bicim2.format(e) + " ≅ " + yuv : "");
   }
-  el("miIgne").addEventListener("input", incelikHesapla);
+  el("miIgne").addEventListener("input", function(){ miKaynak = "cm"; incelikHesapla(); });
+  el("miInc").addEventListener("input", function(){ miKaynak = "inc"; incelikHesapla(); });
   el("miKalite").addEventListener("change", incelikHesapla);
   incelikHesapla();
 
