@@ -141,7 +141,7 @@
   .bilgi-kutu .kiyas td small{display:block;font-weight:400;color:#7d8478;font-size:10.5px;margin-top:2px}
   .kiyas .d{background:#fdf1e4}.kiyas .y{background:#e9f1fb}.kiyas th.d{background:#fbdcb8}.kiyas th.y{background:#cfe2f7}
   .tablokap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px}
-  .ktablo{min-width:560px;font-size:12px}
+  .ktablo{min-width:640px;font-size:12px}
   .ktablo th{text-align:left;font-size:11.5px;color:#5f6a58;padding:4px 3px;border-bottom:1.5px solid #cfdcc4;white-space:nowrap}
   .ktablo td{padding:4px 3px;white-space:nowrap}
   .ktablo td:first-child{white-space:normal;min-width:110px;font-weight:600}
@@ -306,7 +306,7 @@
   </details>
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine İnceliği (E) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'deki may sayısı × kalite katsayısı = ortalama sonuç ± sapma payı<br><span>Örnek: 18 may saydığın interlok için:<br>Elastansız: 18 × 1,7 = 31, ±3 :  28-34 fein</span>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'de saydıysan: ilmek × katsayı<br>1 inçte saydıysan: ilmek × çekme payı<br>Katsayı = 2,54 × çekme payı<br><span>Bu kartta 1 cm'de sayıldığı için yalnızca katsayı kullanılır; çekme payıyla ya da 2,54 ile ayrıca çarpılmaz.<br>Örnek: Elastansız interlok, 1 cm'de 18 ilmek → 18 × 1,7 = 30,6, yani yaklaşık 31 fein.<br>Sapma payı hesaba girmez; çıkan sonucun ne kadar oynayabileceğini gösterir (bu örnekte 31 ±3 fein).</span>
       <div class="bkb">Bilgiler</div>
       <p class="bp"><b>Makine inceliği (fein / gauge):</b><br>Örme makinelerinde, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır.<br>28 E, 1 inçte 28 iğne olduğu anlamına gelir.<br>Yuvarlak örmede fein (fayn) denir. E ya da ( ″ ) ya da in sembolü ile gösterilir.</p>
       <p class="bp"><b>Etkiler</b><br>Örme makinelerinde makine inceliği üretimde kullanılacak iplik numarası, çalışma hızı, örgü cinsi, üretilen kumaş enini ve en çekmesini doğrudan etkiler.</p>
@@ -331,7 +331,7 @@
       <li>Uygulama bu sayıyı kalite katsayısıyla çarpar, yaklaşık makine inceliğini ve sapma aralığını gösterir.</li>
     </ol>
     </details>
-    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 206" role="img" aria-label="1 inç genişlikte iğneler ve ilmekler"></svg>
+    <svg class="gorsel" id="incelikSvg" viewBox="0 0 340 188" role="img" aria-label="1 inç genişlikte makine inceliği"></svg>
     <div><label for="miKalite">Kumaş kalitesi</label><select id="miKalite"></select></div>
     <div class="g2" style="margin-top:8px">
       <div><label for="miIgne">1 cm'deki ilmek (may)</label><input id="miIgne" inputmode="decimal" value="14,5"></div>
@@ -340,8 +340,8 @@
     <div class="buyuk"><span>Makine inceliği (yaklaşık)</span><b id="miSonuc">–</b></div>
     <div class="not"><span>Sapma aralığı</span><b id="miAralik">–</b></div>
     <details class="adim-detay"><summary>Katsayı tablosu</summary>
-      <div class="tablokap"><table class="ktablo"><thead><tr><th>Kalite</th><th>Katsayı</th><th>18 fein</th><th>20 fein</th><th>24 fein</th><th>28 fein</th><th>32 fein</th><th>Sapma payı</th></tr></thead><tbody id="miTablo"></tbody></table></div>
-      <p class="aciklama" style="margin-top:6px">Fein sütunları: o feinde 1 cm'de sayılması beklenen may. Sapma payında yüzdenin yanındaki fein karşılığı, o kalitede yaygın olan feine göre yazılmıştır.</p>
+      <div class="tablokap"><table class="ktablo"><thead><tr><th>Kalite</th><th>Çekme payı</th><th>Katsayı<br>(2,54 × çekme payı)</th><th>18 fein</th><th>20 fein</th><th>24 fein</th><th>28 fein</th><th>32 fein</th><th>Sapma payı</th></tr></thead><tbody id="miTablo"></tbody></table></div>
+      <p class="aciklama" style="margin-top:6px">Katsayı = 2,54 × çekme payı. Fein sütunları: o feinde 1 cm'de sayılması beklenen may. Sapma payında yüzdenin yanındaki fein karşılığı, o kalitede yaygın olan feine göre yazılmıştır.</p>
     </details>
   </details>
   </details>
@@ -830,14 +830,14 @@
   function svgEl(ad, ozel, metin){ var e = document.createElementNS(SVGNS, ad); for(var k in ozel) e.setAttribute(k, ozel[k]); if(metin != null) e.textContent = metin; return e; }
   // kalite katsayıları: fein ≈ 1 cm'deki may × katsayı (sütunlar: 18, 20, 24, 28, 32 feinde beklenen may)
   var KALITELER = [
-    {ad:"Süprem", k:1.9, f:[9.5,10.5,12.5,14.5,17], p:7, pf:"±2 fein"},
-    {ad:"Süprem, elastanlı", k:1.7, f:[10.5,12,14,16.5,19], p:15, pf:"±4 fein"},
-    {ad:"Üç iplik", k:1.75, f:[10.5,11.5,13.5,16,null], p:7, pf:"±1-2 fein"},
-    {ad:"Üç iplik, elastanlı", k:1.6, f:[11.5,12.5,15,17.5,null], p:15, pf:"±3 fein"},
-    {ad:"Ribana 1x1", k:1.65, f:[11,12,14.5,null,null], p:15, pf:"±3 fein"},
-    {ad:"Ribana 1x1, elastanlı", k:1.4, f:[13,14.5,17,null,null], p:20, pf:"±4 fein"},
-    {ad:"İnterlok", k:1.7, f:[10.5,12,14,16.5,19], p:10, pf:"±3 fein"},
-    {ad:"İnterlok, elastanlı", k:1.45, f:[12.5,14,16.5,19.5,22], p:15, pf:"±4 fein"}
+    {ad:"Süprem", k:1.9, c:0.75, f:[9.5,10.5,12.5,14.5,17], p:7, pf:"±2 fein"},
+    {ad:"Süprem, elastanlı", k:1.7, c:0.67, f:[10.5,12,14,16.5,19], p:15, pf:"±4 fein"},
+    {ad:"Üç iplik", k:1.75, c:0.69, f:[10.5,11.5,13.5,16,null], p:7, pf:"±1-2 fein"},
+    {ad:"Üç iplik, elastanlı", k:1.6, c:0.63, f:[11.5,12.5,15,17.5,null], p:15, pf:"±3 fein"},
+    {ad:"Ribana 1x1", k:1.65, c:0.65, f:[11,12,14.5,null,null], p:15, pf:"±3 fein"},
+    {ad:"Ribana 1x1, elastanlı", k:1.4, c:0.55, f:[13,14.5,17,null,null], p:20, pf:"±4 fein"},
+    {ad:"İnterlok", k:1.7, c:0.67, f:[10.5,12,14,16.5,19], p:10, pf:"±3 fein"},
+    {ad:"İnterlok, elastanlı", k:1.45, c:0.57, f:[12.5,14,16.5,19.5,22], p:15, pf:"±4 fein"}
   ];
   var ESKI_SIRA = ["Süprem","Süprem, elastanlı","Üç iplik","Üç iplik, elastanlı","Ribana 1x1","Ribana 1x1, elastanlı","Kaşkorse 2x2","Kaşkorse 2x2, elastanlı","İnterlok","İnterlok, elastanlı"];
   var bicimK = new Intl.NumberFormat("tr-TR",{maximumFractionDigits:3});
@@ -846,7 +846,7 @@
     KALITELER.forEach(function(q, i){
       var o = document.createElement("option"); o.value = i; o.textContent = q.ad + " · " + bicimK.format(q.k); sel.appendChild(o);
       var tr = document.createElement("tr"); tr.setAttribute("data-i", i);
-      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.k) + "</td>" + q.f.map(function(v){ return "<td>" + (v == null ? "-" : bicimK.format(v)) + "</td>"; }).join("") + "<td>±%" + q.p + " (" + q.pf + ")</td>";
+      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.c) + "</td><td>" + bicimK.format(q.k) + "</td>" + q.f.map(function(v){ return "<td>" + (v == null ? "-" : bicimK.format(v)) + "</td>"; }).join("") + "<td>±%" + q.p + " (" + q.pf + ")</td>";
       tb.appendChild(tr);
     });
     var kayit = {}; try { kayit = JSON.parse(localStorage.getItem("kumasMaliyet.incelik") || "{}"); } catch(h){}
@@ -856,14 +856,14 @@
   })();
   function incelikKaydet(){ try { localStorage.setItem("kumasMaliyet.incelik", JSON.stringify({kaliteAd: KALITELER[+el("miKalite").value].ad})); } catch(h){} }
   // görsel: 1 inç genişlikte, bulunan fein kadar kancalı iğne ve altında ilmekler
-  function incelikGorsel(fein){
+  function incelikGorsel(fein, not){
     var svg = el("incelikSvg");
     var T = function(x, y, t, boy, kalin, renk){ return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + boy + '" font-weight="' + (kalin ? 700 : 400) + '" fill="' + (renk || "#1d2a14") + '" font-family="Arial">' + t + '</text>'; };
     var ok = function(x1, x2, y){ return '<line x1="' + (x1 + 3) + '" y1="' + y + '" x2="' + (x2 - 3) + '" y2="' + y + '" stroke="#1d2a14" stroke-width="1"/><path d="M' + x1 + ' ' + y + ' l6 -3.2 v6.4z M' + x2 + ' ' + y + ' l-6 -3.2 v6.4z" fill="#1d2a14"/>'; };
     if(!fein){ svg.innerHTML = T(170, 103, "1 cm'deki may sayısını yaz", 12, false, "#6b7563"); return; }
     var n = Math.min(Math.max(fein, 1), 40), x0 = 20, W = 300, y0 = 46, H = 104, sp = W / n, h = sp * 1.05, kal = Math.max(1.3, sp * 0.15), igBoy = 18;
     var m = '<defs><clipPath id="miKlip"><rect x="' + x0 + '" y="64" width="' + W + '" height="86"/></clipPath></defs>';
-    m += T(170, 16, "≈ " + fein + " E", 14, true) + T(170, 30, "1 inç genişlikte " + fein + " iğne → " + fein + " ilmek çubuğu", 9.5, false, "#6b7563") + ok(x0, x0 + W, 40);
+    m += T(170, 16, "≈ " + fein + " E", 14, true) + T(170, 30, not, 10, false, "#6b7563") + ok(x0, x0 + W, 40);
     var kw = n > 20 ? 1.2 : 1.6;
     for(var i = 0; i < n; i++){
       var x = x0 + sp * (i + 0.5) + 1.5, yi = y0 + 6;
@@ -884,16 +884,9 @@
     while(yb - h < y0 + H){
       var d = ilmek(x0, yb, n);
       m += '<path d="' + d + '" fill="none" stroke="#f6f8f3" stroke-width="' + (kal + 2.6).toFixed(1) + '" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#6aa3d0" stroke-width="' + kal.toFixed(1) + '" stroke-linecap="round"/>';
-      if(sira === 1){
-        var t = ilmek(x0 + sp * Math.floor(n / 2), yb, 1);
-        m += '<path d="' + t + '" fill="none" stroke="#f6f8f3" stroke-width="' + (kal * 1.15 + 2.6).toFixed(1) + '" stroke-linecap="round"/><path d="' + t + '" fill="none" stroke="#f08a24" stroke-width="' + (kal * 1.15).toFixed(1) + '" stroke-linecap="round"/>';
-      }
       yb += h * 0.78; sira++;
     }
     m += '</g>' + ok(x0, x0 + W, 164) + T(170, 180, "1 inç (2,54 cm)", 10, true);
-    [["#4b535c","iğne",90],["#f08a24","1 ilmek",170],["#6aa3d0","iplik",250]].forEach(function(l){
-      m += '<rect x="' + (l[2] - 30) + '" y="190" width="9" height="9" rx="2" fill="' + l[0] + '"/><text x="' + (l[2] - 17) + '" y="198" font-size="9.5" fill="#4f584a" font-family="Arial">' + l[1] + '</text>';
-    });
     svg.innerHTML = m;
   }
   function incelikHesapla(){
@@ -908,7 +901,7 @@
     } else el("miAralik").textContent = "–";
     Array.prototype.forEach.call(document.querySelectorAll("#miTablo tr"), function(tr){ tr.classList.toggle("secili", +tr.getAttribute("data-i") === sec); });
     incelikKaydet();
-    incelikGorsel(e ? yuv : 0);
+    incelikGorsel(e ? yuv : 0, e ? el("miIgne").value + " × " + bicimK.format(kal.k) + " = " + bicim2.format(e) + " ≅ " + yuv : "");
   }
   el("miIgne").addEventListener("input", incelikHesapla);
   el("miKalite").addEventListener("change", incelikHesapla);
