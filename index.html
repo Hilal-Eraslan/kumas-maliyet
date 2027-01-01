@@ -147,12 +147,6 @@
   .ktablo th:first-child,.ktablo td:first-child{text-align:left;white-space:normal}
   .ktablo tr.secili td{color:#375623;font-weight:700}
   .ktablo tr.secili td:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5e8f3a;margin-right:6px;vertical-align:1px}
-  .miMay{margin-top:12px;background:#f4f7f1;border-radius:12px;padding:10px}
-  .miMay b{font-size:12.5px;color:#1f2a18}
-  .miMay .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-  .miMay .g div{text-align:center;background:#fff;border-radius:8px;padding:6px 0}
-  .miMay .g small{display:block;font-size:10px;color:#7d8478}
-  .miMay .g span{font-weight:800;font-size:13px}
   .miKartlar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .miKart{border:1.5px solid #e3e7de;border-radius:14px;padding:10px;background:#fff}
   .miKart.aktif{border-color:#5e8f3a;background:#f4f9ef}
@@ -357,10 +351,9 @@
       <div class="miKart" id="miKartInc"><label for="miInc">1 inçte saydıysan</label><input id="miInc" inputmode="decimal"><div class="miCarpan" id="miCarpanInc">× <b>0,75</b> çekme payı</div></div>
     </div>
     <div class="miSonucKart"><small>Makine inceliği (yaklaşık)</small><div><b id="miSonuc">–</b><span id="miAralik"></span></div></div>
-    <details class="adim-detay"><summary>Katsayı tablosu</summary>
-      <table class="ktablo"><thead><tr><th>Kalite</th><th>Çekme payı</th><th>Katsayı</th><th>Sapma</th></tr></thead><tbody id="miTablo"></tbody></table>
-      <div class="miMay"><b id="miMayBaslik">Süprem · 1 cm'de beklenen may</b><div class="g" id="miMay"></div></div>
-      <p class="aciklama" style="margin-top:8px">Katsayı = 2,54 × çekme payı. Sapma, o kalitede yaygın olan feine göre ± fein olarak yazılmıştır. Beklenen may: o feinde 1 cm'de sayılması beklenen ilmek.</p>
+    <details class="adim-detay"><summary>Sapma payları</summary>
+      <table class="ktablo"><thead><tr><th>Kalite</th><th>Sapma</th></tr></thead><tbody id="miTablo"></tbody></table>
+      <p class="aciklama" style="margin-top:8px">Sapma, o kalitede yaygın olan feine göre ± fein olarak yazılmıştır.</p>
     </details>
   </details>
 
@@ -864,7 +857,7 @@
     KALITELER.forEach(function(q, i){
       var o = document.createElement("option"); o.value = i; o.textContent = q.ad + " · " + bicimK.format(q.k); sel.appendChild(o);
       var tr = document.createElement("tr"); tr.setAttribute("data-i", i);
-      tr.innerHTML = "<td>" + q.ad + "</td><td>" + bicimK.format(q.c) + "</td><td>" + bicimK.format(q.k) + "</td><td>" + q.pf + "</td>";
+      tr.innerHTML = "<td>" + q.ad + "</td><td>" + q.pf + "</td>";
       tb.appendChild(tr);
     });
     var kayit = {}; try { kayit = JSON.parse(localStorage.getItem("kumasMaliyet.incelik") || "{}"); } catch(h){}
@@ -881,7 +874,7 @@
     if(!fein){ svg.innerHTML = T(170, 94, "1 cm'deki ya da 1 inç'teki may sayısını yaz", 12, false, "#6b7563"); return; }
     var n = Math.min(Math.max(fein, 1), 40), x0 = 20, W = 300, y0 = 46, H = 104, sp = W / n, h = sp * 1.05, kal = Math.max(1.3, sp * 0.15), igBoy = 18;
     var m = '<defs><clipPath id="miKlip"><rect x="' + x0 + '" y="64" width="' + W + '" height="86"/></clipPath></defs>';
-    m += T(170, 16, "≈ " + fein + " E", 14, true) + T(170, 30, not, 10, false, "#6b7563") + ok(x0, x0 + W, 40);
+    m += T(170, 18, "≈ " + fein + " E", 14, true) + ok(x0, x0 + W, 36);
     var kw = n > 20 ? 1.2 : 1.6;
     for(var i = 0; i < n; i++){
       var x = x0 + sp * (i + 0.5) + 1.5, yi = y0 + 6;
@@ -913,8 +906,6 @@
     el("miCarpanCm").innerHTML = "× <b>" + bicimK.format(kal.k) + "</b> (2,54 × " + bicimK.format(kal.c) + ")";
     el("miCarpanInc").innerHTML = "× <b>" + bicimK.format(kal.c) + "</b> çekme payı";
     el("miKartCm").classList.toggle("aktif", miKaynak === "cm"); el("miKartInc").classList.toggle("aktif", miKaynak === "inc");
-    el("miMayBaslik").textContent = kal.ad + " · 1 cm'de beklenen may";
-    el("miMay").innerHTML = [18,20,24,28,32].map(function(fe, i){ return "<div><small>" + fe + " fein</small><span>" + (kal.f[i] == null ? "-" : bicimK.format(kal.f[i])) + "</span></div>"; }).join("");
     var e = 0, formul = "";
     if(miKaynak === "inc"){
       var inc = sayi(el("miInc").value);
