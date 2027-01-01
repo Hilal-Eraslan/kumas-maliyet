@@ -358,11 +358,32 @@
   </details>
 
   <details class="kart hesapkart" data-grup="makine">
+    <summary><span>Makine Çapı (D) (Pus) Hesabı <button type="button" class="bilgi-btn" data-bilgi="bilgi-pus" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-pus"><b>Nasıl hesaplanır?</b><br>Kumaş açık en (cm) × 1 cm'deki ilmek çubuğu sayısı ÷ (3,1416 × Fein) = Makine çapı (pus)<br><span>Tüp kumaşta tüp eni 2 ile çarpılır.<br>Örnek: 180 × 11 = 1.980 ÷ (3,1416 × 28) = 22,51 ≅ 23 makine çapı (pus)</span>
+      <div class="bkb">Bilgiler</div>
+      <p class="bp"><b>Makine çapı (D):</b> Yuvarlak örme makinelerinde iğne plakası silindir şeklinde olduğundan makine çapı kullanılır. Makine çapı, silindir iğne plakasının (kovanın) çapıdır. D harfi ile gösterilir, pus olarak belirtilir ve inç cinsinden hesaplanır. Yuvarlak kumaş örme makinelerinde kovan çapı 17-35 inç aralığındadır. Makine çapı, örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar.</p>
+      <p class="bp"><b>Toplam ilmek çubuğu:</b> Açık en ile 1 cm'deki ilmek çubuğu sayısının çarpımı kumaştaki toplam ilmek çubuğu sayısını, yani yaklaşık toplam iğne sayısını verir. Bu sayı pi sayısı (π) 3,14 × fein'e bölünerek makine çapı (pus) bulunur.</p>
+      <p class="bp"><b>Ön tahmin:</b> Elastanlı, ribana, interlok veya terbiye işlemi görmüş kumaşlarda bu değer gerçek makine çapından farklı çıkabilir; sonuç ortalama ve tahminidir.</p>
+    </div>
+    <div class="secim" id="pusTip">
+      <button type="button" class="aktif" data-tip="1">Açık en</button>
+      <button type="button" data-tip="2">Tüp kumaş</button>
+    </div>
+    <div class="g2">
+      <div><label for="pusEn" id="pusEnEtiket">Açık en (cm)</label><input id="pusEn" inputmode="decimal" value="180"></div>
+      <div><label for="pusIlmek">1 cm'deki ilmek çubuğu</label><input id="pusIlmek" inputmode="decimal" value="11"></div>
+      <div><label for="pusPi">pi sayısı π · sabit</label><input id="pusPi" class="pasif" value="3,14" readonly tabindex="-1"></div>
+      <div><label for="pusE">Makine inceliği (fein)</label><input id="pusE" inputmode="decimal" value="28"></div>
+    </div>
+    <div class="buyuk"><span>Makine çapı (yaklaşık)</span><b id="pusSonuc">–</b></div>
+    <p class="aciklama" style="margin-top:6px" id="pusNot"></p>
+  </details>
+
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Toplam İğne Sayısı (Yuvarlak Örme) <button type="button" class="bilgi-btn" data-bilgi="bilgi-tis" aria-label="Nasıl hesaplanır">i</button></span></summary>
     <div class="bilgi-kutu" id="bilgi-tis"><b>Nasıl hesaplanır?</b><br>Tek plakalı: TİS = D × π × E<br>Çift plakalı: TİS = D × π × E × 2<br><span>D: makine çapı (pus) · π: 3,14 · E: makine inceliği (fein).<br>Örnek 1: 3" çap, 14 E tek plakalı çorap makinesi → 3 × 3,14 × 14 = 131,88 ≅ 132 iğne<br>Örnek 2: 30" çap, 18 E çift plakalı makine → 30 × 3,14 × 18 × 2 = 3.391,2 ≅ 3.391 iğne</span>
       <div class="bkb">Bilgiler</div>
-      <p class="bp"><b>Makine çapı (D):</b> Yuvarlak örme makinesinde silindir iğne plakasının (kovanın) çapıdır. Pus olarak belirtilir ve inç cinsinden hesaplanır. Örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar.</p>
-      <p class="bp">Yuvarlak örmede iğne plakası silindir şeklinde olduğundan plaka genişliği yerine makine çapı kullanılır.</p>
+      <p class="bp"><b>Makine çapı (D):</b> Yuvarlak örme makinelerinde iğne plakası silindir şeklinde olduğundan makine çapı kullanılır. Makine çapı, silindir iğne plakasının (kovanın) çapıdır. D harfi ile gösterilir, pus olarak belirtilir ve inç cinsinden hesaplanır. Yuvarlak kumaş örme makinelerinde kovan çapı 17-35 inç aralığındadır. Makine çapı, örülebilecek en yüksek kumaş enini belirler; çap arttıkça kumaş eni de artar.</p>
       <p class="bp"><b>İğne sayısı:</b> Bir ilmeği bir iğne oluşturduğu için iğne sayısı aynı zamanda ilmek sayısını verir ve kumaş genişliğini belirleyen en önemli unsurdur.</p>
     </div>
     <p class="aciklama">Makine çapı ve inceliğinden toplam iğne sayısını bulur.</p>
@@ -373,34 +394,12 @@
     <svg class="gorsel" id="tisSvg" viewBox="0 0 340 190" role="img" aria-label="Silindir iğne plakası üstten görünüm"></svg>
     <div class="g4">
       <div><label for="tisD">Çap D (pus)</label><input id="tisD" inputmode="decimal" value="30"></div>
-      <div><label for="tisPi">π · sabit</label><input id="tisPi" class="pasif" value="3,14" readonly tabindex="-1"></div>
-      <div><label for="tisE">İncelik E (fein)</label><input id="tisE" inputmode="decimal" value="28"></div>
+      <div><label for="tisPi">pi sayısı π · sabit</label><input id="tisPi" class="pasif" value="3,14" readonly tabindex="-1"></div>
+      <div><label for="tisE">Makine inceliği (fein)</label><input id="tisE" inputmode="decimal" value="28"></div>
       <div><label for="tisCarpan">Plaka · sabit</label><input id="tisCarpan" class="pasif" value="× 1" readonly tabindex="-1"></div>
     </div>
     <div class="buyuk"><span>Toplam iğne sayısı</span><b id="tisSonuc">–</b></div>
     <p class="aciklama" style="margin-top:6px" id="tisNot"></p>
-  </details>
-
-  <details class="kart hesapkart" data-grup="makine">
-    <summary><span>Makine Çapı (Pus) Hesabı <button type="button" class="bilgi-btn" data-bilgi="bilgi-pus" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-pus"><b>Nasıl hesaplanır?</b><br>Pus = Açık en (cm) × 1 cm'deki ilmek çubuğu sayısı ÷ (3,1416 × Fayn)<br><span>Tüp kumaşta tüp eni 2 ile çarpılır.<br>Örnek: 180 × 11 = 1.980 ÷ (3,1416 × 28) = 22,51 ≅ 23 pus</span>
-      <div class="bkb">Bilgiler</div>
-      <p class="bp"><b>Toplam ilmek çubuğu:</b> Açık en ile 1 cm'deki ilmek çubuğu sayısının çarpımı kumaştaki toplam ilmek çubuğu sayısını, yani yaklaşık toplam iğne sayısını verir. Bu sayı 3,1416 × fayn'a bölünerek makine çapı (pus) bulunur.</p>
-      <p class="bp"><b>Ön tahmin:</b> Elastanlı, ribana, interlok veya terbiye işlemi görmüş kumaşlarda bu değer gerçek makine çapından farklı çıkabilir; sonuç ön tahmindir.</p>
-    </div>
-    <p class="aciklama">Kumaşın enini, 1 cm'deki ilmek çubuğu sayısını ve makine inceliğini (fayn) yaz; yaklaşık makine çapı (pus) bulunur.</p>
-    <div class="secim" id="pusTip">
-      <button type="button" class="aktif" data-tip="1">Açık en</button>
-      <button type="button" data-tip="2">Tüp kumaş</button>
-    </div>
-    <div class="g2">
-      <div><label for="pusEn" id="pusEnEtiket">Açık en (cm)</label><input id="pusEn" inputmode="decimal" value="180"></div>
-      <div><label for="pusIlmek">1 cm'deki ilmek çubuğu</label><input id="pusIlmek" inputmode="decimal" value="11"></div>
-      <div><label for="pusPi">π · sabit</label><input id="pusPi" class="pasif" value="3,1416" readonly tabindex="-1"></div>
-      <div><label for="pusE">Makine inceliği (fayn)</label><input id="pusE" inputmode="decimal" value="28"></div>
-    </div>
-    <div class="buyuk"><span>Makine çapı (yaklaşık)</span><b id="pusSonuc">–</b></div>
-    <p class="aciklama" style="margin-top:6px" id="pusNot"></p>
   </details>
 
   </div>
@@ -978,10 +977,10 @@
     var en = sayi(el("pusEn").value), il = sayi(el("pusIlmek").value), e = sayi(el("pusE").value);
     var tam = new Intl.NumberFormat("tr-TR");
     var cubuk = en * pusTip * il;
-    var pus = (en > 0 && il > 0 && e > 0) ? cubuk / (3.1416 * e) : 0;
+    var pus = (en > 0 && il > 0 && e > 0) ? cubuk / (3.14 * e) : 0;
     el("pusSonuc").textContent = pus ? Math.round(pus) + " pus" : "–";
     el("pusNot").textContent = pus ? el("pusEn").value + (pusTip === 2 ? " × 2" : "") + " × " + el("pusIlmek").value + " = " + tam.format(Math.round(cubuk)) +
-      " ilmek çubuğu (≅ iğne) · " + tam.format(Math.round(cubuk)) + " ÷ (3,1416 × " + el("pusE").value + ") = " + bicim2.format(pus) + " ≅ " + Math.round(pus) + " pus" : "";
+      " ilmek çubuğu (≅ iğne) · " + tam.format(Math.round(cubuk)) + " ÷ (3,14 × " + el("pusE").value + ") = " + bicim2.format(pus) + " ≅ " + Math.round(pus) + " makine çapı (pus)" : "";
   }
   Array.prototype.forEach.call(document.querySelectorAll("#pusTip button"), function(b){
     b.addEventListener("click", function(){
