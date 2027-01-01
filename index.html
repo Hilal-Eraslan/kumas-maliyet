@@ -306,7 +306,7 @@
   </details>
   <details class="kart hesapkart" data-grup="makine">
     <summary><span>Makine İnceliği (E) <button type="button" class="bilgi-btn" data-bilgi="bilgi-incelik" aria-label="Nasıl hesaplanır">i</button></span></summary>
-    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'de saydıysan: ilmek × katsayı<br>1 inçte saydıysan: ilmek × çekme payı<br>Katsayı = 2,54 × çekme payı<br><span>Hangi kutuya yazarsan o kullanılır: 1 cm kutusu katsayıyla, 1 inç kutusu çekme payıyla çarpılır; ayrıca 2,54 ile çarpılmaz.<br>Örnek: Elastansız interlok, 1 cm'de 18 ilmek → 18 × 1,7 = 30,6, yani yaklaşık 31 fein.<br>Sapma payı hesaba girmez; çıkan sonucun ne kadar oynayabileceğini gösterir (bu örnekte 31 ±3 fein).</span>
+    <div class="bilgi-kutu" id="bilgi-incelik"><b>Nasıl hesaplanır?</b><br>1 cm'de saydıysan: ilmek × 2,54 × çekme payı<br>1 inçte saydıysan: ilmek × çekme payı<br><span>2,54 × çekme payı = katsayı (örn. süprem: 2,54 × 0,75 ≈ 1,9).<br>Örnek, elastansız interlok 1 cm'de 18 ilmek: 18 × 1,7 (2,54 × 0,67) = 30,6 ≈ 31 E.<br>Sapma payı hesaba girmez; sonucun ne kadar oynayabileceğini gösterir (31 ±3 → 28-34 E).</span>
       <div class="bkb">Bilgiler</div>
       <p class="bp"><b>Makine inceliği (fein / gauge):</b><br>Örme makinelerinde, aynı iğne plakasında 1 inç (2,54 cm) mesafedeki iğne sayısıdır.<br>28 E, 1 inçte 28 iğne olduğu anlamına gelir.<br>Yuvarlak örmede fein (fayn) denir. E ya da ( ″ ) ya da in sembolü ile gösterilir.</p>
       <p class="bp"><b>Etkiler</b><br>Örme makinelerinde makine inceliği üretimde kullanılacak iplik numarası, çalışma hızı, örgü cinsi, üretilen kumaş enini ve en çekmesini doğrudan etkiler.</p>
@@ -335,11 +335,11 @@
     <div><label for="miKalite">Kumaş kalitesi</label><select id="miKalite"></select></div>
     <div class="g2" style="margin-top:8px">
       <div><label for="miIgne">1 cm'deki ilmek (may)</label><input id="miIgne" inputmode="decimal" value="14,5"></div>
-      <div><label for="miKatsayi">× Katsayı · tablodan</label><input id="miKatsayi" class="pasif" value="1,9" readonly tabindex="-1"></div>
+      <div><label for="miKatsayi">× 2,54 × çekme payı</label><input id="miKatsayi" class="pasif" value="1,9 (2,54 × 0,75)" readonly tabindex="-1"></div>
     </div>
     <div class="g2" style="margin-top:8px">
       <div><label for="miInc">1 inç'teki ilmek (may)</label><input id="miInc" inputmode="decimal"></div>
-      <div><label for="miCekme">× Çekme payı · tablodan</label><input id="miCekme" class="pasif" value="0,75" readonly tabindex="-1"></div>
+      <div><label for="miCekme">× Çekme payı</label><input id="miCekme" class="pasif" value="0,75" readonly tabindex="-1"></div>
     </div>
     <p class="aciklama" style="margin:6px 0 0">Hangi kutuya yazarsan hesap onunla yapılır; öteki kutuda karşılığı görünür (1 inç = 2,54 cm).</p>
     <div class="buyuk"><span>Makine inceliği (yaklaşık)</span><b id="miSonuc">–</b></div>
@@ -897,7 +897,7 @@
   var miKaynak = "cm";
   function incelikHesapla(){
     var sec = +el("miKalite").value, kal = KALITELER[sec] || KALITELER[0];
-    el("miKatsayi").value = bicimK.format(kal.k); el("miCekme").value = bicimK.format(kal.c);
+    el("miKatsayi").value = bicimK.format(kal.k) + " (2,54 × " + bicimK.format(kal.c) + ")"; el("miCekme").value = bicimK.format(kal.c);
     var e = 0, formul = "";
     if(miKaynak === "inc"){
       var inc = sayi(el("miInc").value);
@@ -906,7 +906,7 @@
     } else {
       var may = sayi(el("miIgne").value);
       el("miInc").value = may > 0 ? bicimK.format(Math.round(may * 2.54 * 100) / 100) : "";
-      if(may > 0){ e = may * kal.k; formul = el("miIgne").value + " × " + bicimK.format(kal.k); }
+      if(may > 0){ e = may * kal.k; formul = el("miIgne").value + " × " + bicimK.format(kal.k) + " (2,54 × " + bicimK.format(kal.c) + ")"; }
     }
     var yuv = Math.round(e);
     el("miSonuc").textContent = e ? "≈ " + yuv + " E" : "–";
