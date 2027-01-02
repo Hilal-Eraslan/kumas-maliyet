@@ -147,6 +147,20 @@
   .ktablo th:first-child,.ktablo td:first-child{text-align:left;white-space:normal}
   .ktablo tr.secili td{color:#375623;font-weight:700}
   .ktablo tr.secili td:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5e8f3a;margin-right:6px;vertical-align:1px}
+  .parkfiltre{margin-bottom:10px}
+  .parktablo{width:100%;border-collapse:collapse}
+  .parktablo th{font-size:11px;color:#7d8478;font-weight:700;text-align:right;padding:6px 4px;border-bottom:1px solid #e3e7de;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .parktablo th:first-child,.parktablo td:first-child{text-align:left}
+  .parktablo th:last-child{cursor:default}
+  .parktablo th.s{color:var(--y)}
+  .parktablo th i{font-style:normal}
+  .parktablo td{padding:8px 4px;text-align:right;border-bottom:1px solid #f0f2ee;font-variant-numeric:tabular-nums}
+  .parktablo td.cb{width:34%}
+  .parkbar{height:8px;border-radius:4px;background:#eef1ea;overflow:hidden}
+  .parkbar i{display:block;height:100%;background:#8dbb6e;border-radius:4px}
+  .parkalt{font-size:12px;color:#7d8478;margin:8px 0 0}
+  .parkalt b{color:#1f2a18}
+  .parkkaynak{font-size:11.5px;color:#7d8478;margin:6px 0 0}
   .miKartlar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .miKart{border:1.5px solid #e3e7de;border-radius:14px;padding:10px;background:#fff}
   .miKart.aktif{border-color:#5e8f3a;background:#f4f9ef}
@@ -400,6 +414,20 @@
     </div>
     <div class="buyuk"><span>Toplam iğne sayısı</span><b id="tisSonuc">–</b></div>
     <p class="aciklama" style="margin-top:6px" id="tisNot"></p>
+  </details>
+
+  <details class="kart hesapkart" data-grup="makine">
+    <summary><span>Yuvarlak Örme Makine Parkı</span></summary>
+    <div class="g2 parkfiltre">
+      <div><label for="parkPus">Pus</label><select id="parkPus"></select></div>
+      <div><label for="parkFein">Fein</label><select id="parkFein"></select></div>
+    </div>
+    <table class="parktablo">
+      <thead><tr><th data-sira="pus">Pus <i></i></th><th data-sira="fein">Fein <i></i></th><th data-sira="adet">Adet <i></i></th><th></th></tr></thead>
+      <tbody id="parkGovde"></tbody>
+    </table>
+    <p class="parkalt" id="parkToplam"></p>
+    <p class="parkkaynak">Kaynak: ÖRSAD sitesi · 50'den fazla makinesi olan pus / fein kombinasyonları.</p>
   </details>
 
   </div>
@@ -969,6 +997,40 @@
     });
   });
   ["tisD","tisE"].forEach(function(a){ el(a).addEventListener("input", tisHesapla); });
+
+  // ---- Yuvarlak örme makine parkı (ÖRSAD) ----
+  var PARK = [[34,32,98],[26,28,192],[30,28,1054],[32,28,1401],[34,28,495],[34,26,79],[30,24,283],[34,24,773],[30,22,88],[32,22,332],[34,22,159],[30,20,520],[32,20,925],[34,20,166],[30,18,372],[34,18,460],[36,18,169],[38,18,92],[36,17,203],[34,16,206],[34,14,100],[32,13,111],[30,12,66],[30,10,95],[34,10,160],[36,10,75],[30,7,53]];
+  var parkSira = {alan:"adet", yon:-1}, parkTam = new Intl.NumberFormat("tr-TR");
+  (function(){
+    var benzersiz = function(i, yon){ return PARK.map(function(r){ return r[i]; }).filter(function(v, k, a){ return a.indexOf(v) === k; }).sort(function(a, b){ return (a - b) * yon; }); };
+    var doldur = function(id, degerler, ek){ var s = el(id); s.innerHTML = '<option value="">Tümü</option>' + degerler.map(function(v){ return '<option value="' + v + '">' + v + ek + '</option>'; }).join(""); };
+    doldur("parkPus", benzersiz(0, 1), "″"); doldur("parkFein", benzersiz(1, -1), " fein");
+  })();
+  function parkGoster(){
+    var fp = el("parkPus").value, ff = el("parkFein").value;
+    var sat = PARK.filter(function(r){ return (!fp || r[0] === +fp) && (!ff || r[1] === +ff); });
+    var i = {pus:0, fein:1, adet:2}[parkSira.alan];
+    sat.sort(function(a, b){ return (a[i] - b[i]) * parkSira.yon || (b[2] - a[2]); });
+    var enCok = Math.max.apply(null, sat.map(function(r){ return r[2]; }).concat([1]));
+    el("parkGovde").innerHTML = sat.map(function(r){
+      return "<tr><td>" + r[0] + "″</td><td>" + r[1] + "</td><td><b>" + parkTam.format(r[2]) + "</b></td><td class=\"cb\"><div class=\"parkbar\"><i style=\"width:" + Math.round(r[2] / enCok * 100) + "%\"></i></div></td></tr>";
+    }).join("") || '<tr><td colspan="4" style="text-align:center;color:#7d8478">Bu seçimde makine yok</td></tr>';
+    var top = sat.reduce(function(t, r){ return t + r[2]; }, 0);
+    el("parkToplam").innerHTML = sat.length + " kombinasyon · Toplam <b>" + parkTam.format(top) + "</b> makine";
+    Array.prototype.forEach.call(document.querySelectorAll(".parktablo th[data-sira]"), function(th){
+      var aktif = th.getAttribute("data-sira") === parkSira.alan;
+      th.classList.toggle("s", aktif); th.querySelector("i").textContent = aktif ? (parkSira.yon < 0 ? "▼" : "▲") : "↕";
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".parktablo th[data-sira]"), function(th){
+    th.addEventListener("click", function(){
+      var a = th.getAttribute("data-sira");
+      if(parkSira.alan === a) parkSira.yon = -parkSira.yon; else { parkSira.alan = a; parkSira.yon = a === "adet" ? -1 : 1; }
+      parkGoster();
+    });
+  });
+  ["parkPus","parkFein"].forEach(function(a){ el(a).addEventListener("change", parkGoster); });
+  parkGoster();
   tisHesapla();
 
   // ---- Makine çapı (pus) ----
