@@ -101,6 +101,13 @@
   .hesapkart > summary .ozet{display:block;font-size:12px;font-weight:600;color:var(--g);margin-top:2px}
   .hesapkart details summary{font-size:12.5px;font-weight:700;color:var(--y);padding:4px 0;cursor:pointer}
   .grup-secim{grid-template-columns:repeat(3,1fr);margin:2px 0 8px}
+  .sekmeler{grid-template-columns:repeat(5,1fr)}
+  .hcip{display:flex;gap:6px;overflow-x:auto;margin:0 -8px 8px;padding:0 8px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hcip::-webkit-scrollbar{display:none}
+  .hcip button{flex:0 0 auto;border:1px solid #d5dccd;background:#fff;color:var(--y);font-weight:700;font-size:13px;padding:8px 12px;border-radius:18px;white-space:nowrap}
+  .hcip button.aktif{background:var(--y);color:#fff;border-color:var(--y)}
+  .hesapkart.tekil > summary{cursor:default}
+  .hesapkart.tekil > summary::after{display:none}
   /* Maliyet ekranı: numaralı bölümler, alt çizgili kutular */
   #sekme-maliyet .kart{box-shadow:none;border:1px solid #e3e8dd;padding:12px 13px;margin-bottom:10px;border-radius:14px}
   #sekme-maliyet .kart h2{text-transform:none;letter-spacing:0;font-size:15px;color:#1f2a18;margin-bottom:8px;display:flex;align-items:center;gap:8px}
@@ -258,7 +265,7 @@
 
   <!-- ===== HESAPLAMA SEKMESİ ===== -->
   <div class="sekme" id="sekme-hesaplama">
-  <div class="secim grup-secim" id="hesapGrup"><button type="button" data-g="kumas" class="aktif">Kumaş</button><button type="button" data-g="iplik">İplik</button><button type="button" data-g="makine">Makine</button></div>
+  <div class="hcip" id="hesapCip"></div>
   <details class="kart hesapkart" data-grup="kumas">
     <summary><span>Kumaş Eni ve Gramajı <small class="ozet" id="olcuOzet"></small></span></summary>
     <div class="g2">
@@ -464,7 +471,9 @@
   </div></div>
   <nav class="sekmeler">
     <button class="aktif" data-sekme="maliyet"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span>Maliyet</button>
-    <button data-sekme="hesaplama"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7h11l2.5 13H4z"/><circle cx="12" cy="4.5" r="2"/><path d="M9 14h6"/></svg></span>Hesaplama</button>
+    <button data-sekme="hesaplama" data-g="kumas"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="7" cy="12" rx="3" ry="7"/><path d="M7 5h11v14H7"/><path d="M18 5c1.7 0 3 3.1 3 7s-1.3 7-3 7"/></svg></span>Kumaş</button>
+    <button data-sekme="hesaplama" data-g="iplik"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10"/><path d="M8 3v18M16 3v18"/><path d="M8 7l8 3M8 11l8 3M8 15l8 3"/></svg></span>İplik</button>
+    <button data-sekme="hesaplama" data-g="makine"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></span>Makine</button>
     <button id="kayitlarBtn" type="button"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>Geçmiş</button>
   </nav>
 </div>
@@ -782,6 +791,7 @@
       Array.prototype.forEach.call(document.querySelectorAll(".sekmeler button[data-sekme]"), function(x){ x.classList.toggle("aktif", x === b); });
       Array.prototype.forEach.call(document.querySelectorAll(".sekme"), function(x){ x.classList.toggle("aktif", x.id === "sekme-" + ad); });
       el("sonucCubuk").style.display = ad === "maliyet" ? "" : "none";
+      if(b.getAttribute("data-g")) grupSec(b.getAttribute("data-g"));
       el("kaydirma").scrollTop = 0;
     });
   });
@@ -864,18 +874,41 @@
     bildir("Temizlendi · önceki hesap Geçmiş'te");
   });
   // ---- Hesaplama: Kumaş / İplik / Makine grupları ----
-  var ANAHTAR_GRUP = "kumasMaliyet.hesapGrup";
-  function grupSec(g){
-    Array.prototype.forEach.call(document.querySelectorAll("#hesapGrup button"), function(b){ b.classList.toggle("aktif", b.getAttribute("data-g") === g); });
-    Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){
-      var bu = d.getAttribute("data-grup") === g; d.style.display = bu ? "" : "none"; if(bu) d.open = true;
+  // Alt menüde Kumaş / İplik / Makine; sekmenin içinde hesap seçme düğmeleri, tek hesap görünür
+  var ANAHTAR_GRUP = "kumasMaliyet.hesapGrup", ANAHTAR_HSECIM = "kumasMaliyet.hesapSecim";
+  var HKISA = {kumas:["Eni ve gramajı","Numuneden gramaj"], iplik:["Numuneden numara","Numara dönüşümü"], makine:["İncelik","Pus","İğne sayısı","Kumaş eni","Makine parkı"]};
+  var hSecim = oku(ANAHTAR_HSECIM, {}) || {}, aktifGrup = "kumas";
+  function grupKartlari(g){ return Array.prototype.filter.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){ return d.getAttribute("data-grup") === g; }); }
+  function hesapSec(g, i){
+    var kartlar = grupKartlari(g); if(!kartlar.length) return;
+    if(!(i >= 0 && i < kartlar.length)) i = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){ d.style.display = "none"; });
+    kartlar.forEach(function(d, j){ d.classList.add("tekil"); if(j === i){ d.style.display = ""; d.open = true; } });
+    var cip = el("hesapCip");
+    Array.prototype.forEach.call(cip.children, function(b, j){
+      b.classList.toggle("aktif", j === i);
+      if(j === i) cip.scrollLeft = Math.max(0, b.offsetLeft - 8 - (cip.clientWidth - b.offsetWidth) / 2);
     });
+    hSecim[g] = i; yaz(ANAHTAR_HSECIM, hSecim);
+  }
+  function grupSec(g){
+    aktifGrup = g;
+    var kartlar = grupKartlari(g), cip = el("hesapCip");
+    cip.innerHTML = "";
+    kartlar.forEach(function(d, j){
+      var b = document.createElement("button"); b.type = "button";
+      b.textContent = (HKISA[g] && HKISA[g][j]) || d.querySelector("summary span").childNodes[0].textContent.trim();
+      b.addEventListener("click", function(){ hesapSec(g, j); el("kaydirma").scrollTop = 0; });
+      cip.appendChild(b);
+    });
+    hesapSec(g, hSecim[g] || 0);
     try { localStorage.setItem(ANAHTAR_GRUP, g); } catch(e){}
   }
-  Array.prototype.forEach.call(document.querySelectorAll("#hesapGrup button"), function(b){
-    b.addEventListener("click", function(){ grupSec(b.getAttribute("data-g")); el("kaydirma").scrollTop = 0; });
+  // Tek gösterilen hesap kapanmasın (başlığa dokununca katlanmaz)
+  Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup] > summary"), function(sm){
+    sm.addEventListener("click", function(e){ if(sm.parentNode.classList.contains("tekil")) e.preventDefault(); });
   });
-  (function(){ var g = "kumas"; try { g = localStorage.getItem(ANAHTAR_GRUP) || "kumas"; } catch(e){} grupSec(g); })();
+  (function(){ var g = "kumas"; try { g = localStorage.getItem(ANAHTAR_GRUP) || "kumas"; } catch(e){} if(!HKISA[g]) g = "kumas"; grupSec(g); })();
 
   // ---- "i" bilgi butonları: hesabın nasıl yapıldığını gösterir ----
   Array.prototype.forEach.call(document.querySelectorAll(".bilgi-btn"), function(b){
