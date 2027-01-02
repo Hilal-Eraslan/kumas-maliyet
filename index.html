@@ -417,6 +417,29 @@
   </details>
 
   <details class="kart hesapkart" data-grup="makine">
+    <summary><span>Kumaş Eni Tahmini (Pus ve Feinden) <button type="button" class="bilgi-btn" data-bilgi="bilgi-ke" aria-label="Nasıl hesaplanır">i</button></span></summary>
+    <div class="bilgi-kutu" id="bilgi-ke"><b>Nasıl hesaplanır?</b><br>Açık en = pus × fein × 3,14 ÷ 1 cm'deki çubuk sayısı<br><span>Örnek: 30 × 28 × 3,14 ÷ 14,5 ≈ 182 cm<br>Kısa yol (28 fein, 30/1 pamuk için, yaklaşık açık en):<br>Süprem: pus × 6<br>Likralı süprem: pus × 5–5,5<br>Yani 30 pus makinede süprem yaklaşık 180 cm, likralı süprem yaklaşık 150–165 cm gelir. Likra kumaşı topladığı için daha dar olur.</span>
+      <div class="bkb">Bilgiler</div>
+      <p class="bp">Pus makinenin çapıdır, yani borunun genişliği gibi düşün. Kumaş makineden çıkınca kendini toplar ve daralır, o yüzden en, makinenin çevresinden küçük çıkar.</p>
+      <p class="bp">Daha doğru sonuç için elindeki numunede 1 cm'de kaç çubuk (boyuna ilmek sırası) olduğunu say.</p>
+      <p class="bp"><b>Kısa yol ve katsayı:</b> Kısa yoldaki çarpan, kalitenin katsayısından gelir: açık en ≈ pus × 3,14 × katsayı (süprem 3,14 × 1,9 ≈ 6; likralı süprem 3,14 × 1,7 ≈ 5,3). Çubuk sayısını yazmazsan uygulama bu kısa yolu kullanır.</p>
+      <p class="bp">Bu sonuç yaklaşıktır, çünkü boya ve ram eni biraz değiştirir. Sipariş verirken tedarikçiden kullanılabilir mamul eni yazılı iste.</p>
+    </div>
+    <p class="aciklama">Pus, fein ve kumaş kalitesinden yaklaşık açık eni bulur. 1 cm'deki ya da 1 inçteki çubuk (ilmek) sayısını yazarsan sonuç daha doğru olur.</p>
+    <div><label for="keKalite">Kumaş kalitesi</label><select id="keKalite"></select></div>
+    <div class="g2" style="margin-top:8px">
+      <div><label for="keD">Pus (makine çapı)</label><input id="keD" inputmode="decimal" value="30"></div>
+      <div><label for="keE">Fein (makine inceliği)</label><input id="keE" inputmode="decimal" value="28"></div>
+    </div>
+    <div class="miKartlar">
+      <div class="miKart aktif" id="keKartCm"><label for="keCm">1 cm'de saydıysan</label><input id="keCm" inputmode="decimal" value="14,5"><div class="miCarpan">çubuk (ilmek) sayısı</div></div>
+      <div class="miKart" id="keKartInc"><label for="keInc">1 inçte saydıysan</label><input id="keInc" inputmode="decimal"><div class="miCarpan">÷ 2,54 → 1 cm'ye çevrilir</div></div>
+    </div>
+    <div class="miSonucKart"><small>Yaklaşık açık en</small><div><b id="keSonuc">–</b><span id="keTup"></span></div></div>
+    <p class="aciklama" style="margin-top:6px" id="keNot"></p>
+  </details>
+
+  <details class="kart hesapkart" data-grup="makine">
     <summary><span>Yuvarlak Örme Makine Parkı</span></summary>
     <div class="g2 parkfiltre">
       <div><label for="parkPus">Pus</label><select id="parkPus"></select></div>
@@ -1031,6 +1054,31 @@
   });
   ["parkPus","parkFein"].forEach(function(a){ el(a).addEventListener("change", parkGoster); });
   parkGoster();
+
+  // ---- Kumaş eni tahmini (pus ve feinden) ----
+  var keKaynak = "cm";
+  (function(){ var sel = el("keKalite"); KALITELER.forEach(function(q, i){ var o = document.createElement("option"); o.value = i; o.textContent = q.ad; sel.appendChild(o); }); })();
+  function keHesapla(){
+    var kal = KALITELER[+el("keKalite").value] || KALITELER[0];
+    var d = sayi(el("keD").value), e = sayi(el("keE").value), cm = 0;
+    if(keKaynak === "inc"){ var inc = sayi(el("keInc").value); cm = inc > 0 ? inc / 2.54 : 0; el("keCm").value = cm ? bicimK.format(Math.round(cm * 100) / 100) : ""; }
+    else { cm = sayi(el("keCm").value); el("keInc").value = cm > 0 ? bicimK.format(Math.round(cm * 2.54 * 100) / 100) : ""; }
+    el("keKartCm").classList.toggle("aktif", keKaynak === "cm"); el("keKartInc").classList.toggle("aktif", keKaynak === "inc");
+    var kisa = d > 0 ? d * 3.14 * kal.k : 0;
+    var en = (d > 0 && e > 0 && cm > 0) ? d * e * 3.14 / cm : 0;
+    var tam = new Intl.NumberFormat("tr-TR");
+    var sonuc = en || kisa;
+    el("keSonuc").textContent = sonuc ? "≈ " + tam.format(Math.round(sonuc)) + " cm" : "–";
+    el("keTup").textContent = sonuc ? "tüp eni ≈ " + tam.format(Math.round(sonuc / 2)) + " cm" : "";
+    var kisaYazi = d > 0 ? el("keD").value + " × 3,14 × " + bicimK.format(kal.k) + " (" + kal.ad.toLowerCase() + ") ≈ " + tam.format(Math.round(kisa)) + " cm" : "";
+    el("keNot").textContent = en ? el("keD").value + " × " + el("keE").value + " × 3,14 ÷ " + bicimK.format(Math.round(cm * 100) / 100) + " = " + bicim2.format(en) + " ≈ " + tam.format(Math.round(en)) + " cm · Kısa yol (sayım olmadan): " + kisaYazi
+      : (kisa ? "Çubuk sayısı yok, kısa yol: " + kisaYazi + ". Daha doğru sonuç için 1 cm'deki çubuk sayısını yaz." : "");
+  }
+  el("keCm").addEventListener("input", function(){ keKaynak = "cm"; keHesapla(); });
+  el("keInc").addEventListener("input", function(){ keKaynak = "inc"; keHesapla(); });
+  ["keD","keE"].forEach(function(a){ el(a).addEventListener("input", keHesapla); });
+  el("keKalite").addEventListener("change", keHesapla);
+  keHesapla();
   tisHesapla();
 
   // ---- Makine çapı (pus) ----
