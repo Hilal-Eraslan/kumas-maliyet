@@ -876,7 +876,8 @@
   // ---- Hesaplama: Kumaş / İplik / Makine grupları ----
   // Alt menüde Kumaş / İplik / Makine; sekmenin içinde hesap seçme düğmeleri, tek hesap görünür
   var ANAHTAR_GRUP = "kumasMaliyet.hesapGrup", ANAHTAR_HSECIM = "kumasMaliyet.hesapSecim";
-  var HKISA = {kumas:["Eni ve gramajı","Numuneden gramaj"], iplik:["Numuneden numara","Numara dönüşümü"], makine:["İncelik","Pus","İğne sayısı","Kumaş eni","Makine parkı"]};
+  var HKISA = {makine:["İncelik","Pus","İğne sayısı","Kumaş eni","Makine parkı"]};
+  var TEK_SAYFA = {kumas:true, iplik:true};   // bu sekmelerde düğme yok, hesapların hepsi tek sayfada açık
   var hSecim = oku(ANAHTAR_HSECIM, {}) || {}, aktifGrup = "kumas";
   function grupKartlari(g){ return Array.prototype.filter.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){ return d.getAttribute("data-grup") === g; }); }
   function hesapSec(g, i){
@@ -895,6 +896,14 @@
     aktifGrup = g;
     var kartlar = grupKartlari(g), cip = el("hesapCip");
     cip.innerHTML = "";
+    if(TEK_SAYFA[g]){
+      cip.style.display = "none";
+      Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup]"), function(d){ d.style.display = "none"; });
+      kartlar.forEach(function(d){ d.classList.add("tekil"); d.style.display = ""; d.open = true; });
+      try { localStorage.setItem(ANAHTAR_GRUP, g); } catch(e){}
+      return;
+    }
+    cip.style.display = "";
     kartlar.forEach(function(d, j){
       var b = document.createElement("button"); b.type = "button";
       b.textContent = (HKISA[g] && HKISA[g][j]) || d.querySelector("summary span").childNodes[0].textContent.trim();
@@ -908,7 +917,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#sekme-hesaplama details[data-grup] > summary"), function(sm){
     sm.addEventListener("click", function(e){ if(sm.parentNode.classList.contains("tekil")) e.preventDefault(); });
   });
-  (function(){ var g = "kumas"; try { g = localStorage.getItem(ANAHTAR_GRUP) || "kumas"; } catch(e){} if(!HKISA[g]) g = "kumas"; grupSec(g); })();
+  (function(){ var g = "kumas"; try { g = localStorage.getItem(ANAHTAR_GRUP) || "kumas"; } catch(e){} if(!HKISA[g] && !TEK_SAYFA[g]) g = "kumas"; grupSec(g); })();
 
   // ---- "i" bilgi butonları: hesabın nasıl yapıldığını gösterir ----
   Array.prototype.forEach.call(document.querySelectorAll(".bilgi-btn"), function(b){
